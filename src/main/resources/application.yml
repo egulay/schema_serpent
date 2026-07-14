@@ -1,0 +1,73 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: Schema Serpent
+
+  ai:
+    mcp:
+      server:
+        enabled: true
+        name: schema-serpent
+        version: 0.0.1-SNAPSHOT
+        protocol: streamable
+        type: sync
+        capabilities:
+          tool: true
+        streamable-http:
+          mcp-endpoint: /mcp
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/schema_serpent}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      pool-name: SchemaSerpentPool
+      minimum-idle: 1
+      maximum-pool-size: 10
+      connection-timeout: 30000
+      validation-timeout: 5000
+
+  sql:
+    init:
+      mode: never
+      schema-locations: classpath:schema-serpent.sql
+      encoding: UTF-8
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_schema: schema_serpent
+        jdbc:
+          time_zone: UTC
+    show-sql: false
+
+schema-serpent:
+  import-directory:
+    path: ${IMPORT_DIRECTORY:./import}
+    archive-path: ${IMPORT_ARCHIVE_DIRECTORY:./archive}
+    error-path: ${IMPORT_ERROR_DIRECTORY:./error}
+    log-path: ${IMPORT_LOG_DIRECTORY:./logs/imports}
+    rejected-path: ${IMPORT_REJECTED_DIRECTORY:./rejected}
+    parallelism: 8
+    queue-capacity: 256
+    chunk-size: 500
+    stability-check-interval: 1s
+    required-stable-checks: 2
+  ai:
+    provider: lm-studio
+    max-concurrent-requests: 1
+    retry-attempts: 3
+    retry-delay: 2s
+    lm-studio:
+      base-url: http://localhost:1234/v1
+      model: unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      base-url: https://api.openai.com/v1
+      model: gpt-5.2

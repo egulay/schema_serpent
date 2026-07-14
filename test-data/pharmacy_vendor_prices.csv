@@ -1,0 +1,1001 @@
+Supplier Name,Item No,Product Description,Pack / Details,Department,RRP,Net Sale,VAT %,Money
+VitaWell,VIT-000001,Vitamin C,500 mg 60 tablets; immune support supplement,Supplements,"44,70","41,60",10,TL
+VitaWell,VIT-000002,Vitamin D3,1000 IU 90 softgels; daily vitamin supplement,Supplements,"52,78","42,72",10,TL
+VitaWell,VIT-000003,Magnesium Complex,60 tablets; mineral food supplement,Supplements,"60,17","48,15",10,TL
+VitaWell,VIT-000004,Omega-3 Fish Oil,30 softgels; EPA and DHA food supplement,Supplements,"71,18","65,85",10,TL
+VitaWell,VIT-000005,Adult Multivitamin,30 tablets; daily vitamin and mineral supplement,Supplements,"76,98","65,82",10,TL
+DermaVale,DER-000006,Facial Cleansing Gel,200 ml; gentle daily facial cleanser,Dermocosmetics,"263,70","209,38",20,TL
+DermaVale,DER-000007,Moisturizing Cream,50 ml; daily face and body moisturizer,Dermocosmetics,"278,30","250,37",20,TL
+SkinHarbor,SKI-000008,Hyaluronic Acid Serum,15 ml; hydrating facial serum,Dermocosmetics,"278,43","246,58",20,TL
+SkinHarbor,SKI-000009,Mineral Sunscreen SPF 50+,face fluid 50 ml; high-protection fragrance-free sunscreen,Dermocosmetics,"294,82","270,24",20,TL
+SkinHarbor,SKI-000010,Repairing Lip Balm,4.5 g stick; protective balm for dry lips,Dermocosmetics,"295,58","277,32",20,TL
+OralSpring,ORA-000011,Fluoride Toothpaste,75 ml; daily cavity-protection toothpaste,Oral Care,"128,81","117,92",20,TL
+OralSpring,ORA-000012,Sensitive Toothpaste,75 ml; toothpaste for sensitive teeth,Oral Care,"138,82","114,53",20,TL
+OralSpring,ORA-000013,Alcohol-Free Mouthwash,250 ml; daily fresh-mint mouth rinse,Oral Care,"148,41","117,38",20,TL
+OralSpring,ORA-000014,Dental Floss,25 m; waxed dental floss,Oral Care,"151,73","132,22",20,TL
+SmileGuard,SMI-000015,Interdental Brush,0.6 mm 6 pack; soft interdental cleaning brushes,Oral Care,"161,47","146,94",20,TL
+Nurtura,NUR-000016,Gentle Baby Shampoo,200 ml; tear-free baby hair cleanser,Baby Care,"168,05","151,98",20,TL
+Nurtura,NUR-000017,Baby Wet Wipes,56 wipes; alcohol-free sensitive wipes,Baby Care,"175,85","159,37",20,TL
+Nurtura,NUR-000018,Diaper Rash Cream,50 ml; zinc-oxide protective barrier cream,Baby Care,"190,75","174,45",20,TL
+Nurtura,NUR-000019,Feeding Bottle,150 ml; BPA-free anti-colic bottle,Baby Care,"196,56","161,38",20,TL
+Nurtura,NUR-000020,Silicone Pacifier,0-6 months twin pack; orthodontic silicone pacifier,Baby Care,"200,84","163,12",20,TL
+CareSense,CAR-000021,Digital Thermometer,flexible tip; fast-reading digital thermometer,Medical Devices,"1052,68","852,39",20,TL
+VitalTrack,VIT-000022,Upper Arm Blood Pressure Monitor,standard cuff; automatic home blood-pressure monitor,Medical Devices,"1050,53","943,42",20,TL
+VitalTrack,VIT-000023,Pulse Oximeter,basic display; fingertip oxygen saturation monitor,Medical Devices,"1095,54","934,97",20,TL
+VitalTrack,VIT-000024,Nebulizer,compact model; compressor nebulizer for home use,Medical Devices,"1095,12","975,57",20,TL
+VitalTrack,VIT-000025,Blood Glucose Meter,meter only; home blood-glucose monitoring device,Medical Devices,"1094,86","911,59",20,TL
+CareAid,CAR-000026,Adhesive Bandages,20 pack; breathable assorted adhesive strips,First Aid,"259,70","242,01",20,TL
+CareAid,CAR-000027,Sterile Gauze Pads,5 x 5 cm 10 pack; individually wrapped sterile gauze,First Aid,"263,14","206,10",20,TL
+CareAid,CAR-000028,Medical Paper Tape,1.25 cm x 5 m; hypoallergenic fixation tape,First Aid,"269,86","212,87",20,TL
+FirstSure,FIR-000029,Instant Cold Pack,small; single-use cold therapy pack,First Aid,"273,75","217,12",20,TL
+FirstSure,FIR-000030,Antiseptic Skin Spray,50 ml; alcohol-free skin cleansing spray,First Aid,"288,76","248,17",20,TL
+DailyPure,DAI-000031,Anti-Dandruff Shampoo,200 ml; daily scalp-care shampoo,Personal Care,"290,06","260,32",20,TL
+DailyPure,DAI-000032,Roll-On Deodorant,50 ml; alcohol-free deodorant,Personal Care,"311,03","260,44",20,TL
+DailyPure,DAI-000033,Hand Sanitizer,50 ml; 70 percent alcohol hand cleanser,Personal Care,"313,10","247,93",20,TL
+DailyPure,DAI-000034,Feminine Hygiene Wash,200 ml; pH-balanced gentle cleansing wash,Personal Care,"327,94","295,23",20,TL
+DailyPure,DAI-000035,Disposable Face Mask,10 pack; three-layer protective face mask,Personal Care,"330,96","265,45",20,TL
+MoveWell,MOV-000036,Elastic Knee Support,small; breathable compression knee support,Orthopedic Care,"340,29","313,98",20,TL
+MoveWell,MOV-000037,Wrist Brace,left small-medium; adjustable wrist support,Orthopedic Care,"353,93","307,48",20,TL
+MoveWell,MOV-000038,Compression Socks,small-medium; graduated compression socks,Orthopedic Care,"356,83","340,43",20,TL
+MoveWell,MOV-000039,Lumbar Support Belt,small; adjustable lower-back support,Orthopedic Care,"371,14","291,85",20,TL
+MoveWell,MOV-000040,Gel Heel Cushion,small pair; shock-absorbing heel cushions,Orthopedic Care,"372,07","298,83",20,TL
+ActiveFuel,ACT-000041,Electrolyte Tablets,lemon 20 tablets; sugar-free hydration tablets,Nutrition,"370,11","294,17",10,TL
+ActiveFuel,ACT-000042,Protein Powder,vanilla 500 g; whey protein food supplement,Nutrition,"394,93","351,63",10,TL
+WellBite,WEL-000043,Herbal Tea,chamomile 20 bags; caffeine-free herbal infusion,Nutrition,"403,13","364,21",10,TL
+WellBite,WEL-000044,Sugar-Free Lozenges,honey-lemon 24 pack; soothing sugar-free lozenges,Nutrition,"404,33","383,23",10,TL
+WellBite,WEL-000045,Collagen Drink Mix,10 sachets; hydrolyzed collagen food supplement,Nutrition,"402,95","373,21",10,TL
+ComfortPlus,COM-000046,Weekly Pill Organizer,morning-evening; seven-day medication organizer,Home Health,"418,58","372,17",20,TL
+ComfortPlus,COM-000047,Digital Body Scale,basic model; tempered-glass personal scale,Home Health,"422,77","366,62",20,TL
+ComfortPlus,COM-000048,Hot Water Bottle,1 litre; rubber heat therapy bottle,Home Health,"429,39","338,48",20,TL
+ComfortPlus,COM-000049,Air Humidifier,1.5 litre; cool-mist room humidifier,Home Health,"448,35","420,08",20,TL
+DailyHealth,DAI-000050,Electric Heating Pad,30 x 40 cm; adjustable heat therapy pad,Home Health,"454,69","395,06",20,TL
+PureLife,PUR-000051,Vitamin C,1000 mg 30 tablets; immune support supplement,Supplements,"462,82","387,91",10,TL
+PureLife,PUR-000052,Vitamin D3,2000 IU 60 softgels; daily vitamin supplement,Supplements,"463,16","362,67",10,TL
+PureLife,PUR-000053,Magnesium Complex,120 tablets; mineral food supplement,Supplements,"480,79","404,48",10,TL
+PureLife,PUR-000054,Omega-3 Fish Oil,60 softgels; EPA and DHA food supplement,Supplements,"476,59","419,98",10,TL
+PureLife,PUR-000055,Adult Multivitamin,60 tablets; daily vitamin and mineral supplement,Supplements,"490,20","426,60",10,TL
+CeraLeaf,CER-000056,Facial Cleansing Gel,400 ml; gentle daily facial cleanser,Dermocosmetics,"670,14","530,30",20,TL
+DermaVale,DER-000057,Moisturizing Cream,100 ml; daily face and body moisturizer,Dermocosmetics,"687,77","576,37",20,TL
+DermaVale,DER-000058,Hyaluronic Acid Serum,30 ml; hydrating facial serum,Dermocosmetics,"711,04","631,37",20,TL
+DermaVale,DER-000059,Mineral Sunscreen SPF 50+,family lotion 150 ml; high-protection fragrance-free sunscreen,Dermocosmetics,"698,21","553,58",20,TL
+DermaVale,DER-000060,Repairing Lip Balm,10 ml tube; protective balm for dry lips,Dermocosmetics,"730,56","650,63",20,TL
+Dentiva,DEN-000061,Fluoride Toothpaste,100 ml; daily cavity-protection toothpaste,Oral Care,"534,19","467,85",20,TL
+Dentiva,DEN-000062,Sensitive Toothpaste,100 ml; toothpaste for sensitive teeth,Oral Care,"564,97","457,84",20,TL
+Dentiva,DEN-000063,Alcohol-Free Mouthwash,500 ml; daily fresh-mint mouth rinse,Oral Care,"565,45","514,54",20,TL
+OralSpring,ORA-000064,Dental Floss,50 m; waxed dental floss,Oral Care,"557,17","459,35",20,TL
+OralSpring,ORA-000065,Interdental Brush,0.8 mm 6 pack; soft interdental cleaning brushes,Oral Care,"591,92","522,49",20,TL
+BabyBloom,BAB-000066,Gentle Baby Shampoo,400 ml; tear-free baby hair cleanser,Baby Care,"594,58","473,82",20,TL
+BabyBloom,BAB-000067,Baby Wet Wipes,4 x 56 wipes; alcohol-free sensitive wipes,Baby Care,"581,47","512,69",20,TL
+BabyBloom,BAB-000068,Diaper Rash Cream,100 ml; zinc-oxide protective barrier cream,Baby Care,"608,58","538,91",20,TL
+BabyBloom,BAB-000069,Feeding Bottle,250 ml; BPA-free anti-colic bottle,Baby Care,"619,87","524,42",20,TL
+BabyBloom,BAB-000070,Silicone Pacifier,6-18 months twin pack; orthodontic silicone pacifier,Baby Care,"614,69","548,73",20,TL
+CareSense,CAR-000071,Digital Thermometer,water-resistant; fast-reading digital thermometer,Medical Devices,"1449,19","1236,54",20,TL
+CareSense,CAR-000072,Upper Arm Blood Pressure Monitor,wide-range cuff; automatic home blood-pressure monitor,Medical Devices,"1460,23","1284,39",20,TL
+CareSense,CAR-000073,Pulse Oximeter,rotating OLED display; fingertip oxygen saturation monitor,Medical Devices,"1477,03","1276,87",20,TL
+CareSense,CAR-000074,Nebulizer,adult and child kit; compressor nebulizer for home use,Medical Devices,"1497,12","1320,47",20,TL
+CareSense,CAR-000075,Blood Glucose Meter,starter kit; home blood-glucose monitoring device,Medical Devices,"1514,70","1253,96",20,TL
+SafeHeal,SAF-000076,Adhesive Bandages,40 pack; breathable assorted adhesive strips,First Aid,"661,18","533,49",20,TL
+SafeHeal,SAF-000077,Sterile Gauze Pads,7.5 x 7.5 cm 10 pack; individually wrapped sterile gauze,First Aid,"676,17","529,12",20,TL
+CareAid,CAR-000078,Medical Paper Tape,2.5 cm x 5 m; hypoallergenic fixation tape,First Aid,"688,69","597,54",20,TL
+CareAid,CAR-000079,Instant Cold Pack,medium; single-use cold therapy pack,First Aid,"692,01","542,62",20,TL
+CareAid,CAR-000080,Antiseptic Skin Spray,100 ml; alcohol-free skin cleansing spray,First Aid,"700,89","657,10",20,TL
+SoftBalance,SOF-000081,Anti-Dandruff Shampoo,400 ml; daily scalp-care shampoo,Personal Care,"725,47","604,42",20,TL
+SoftBalance,SOF-000082,Roll-On Deodorant,75 ml; alcohol-free deodorant,Personal Care,"705,20","563,55",20,TL
+SoftBalance,SOF-000083,Hand Sanitizer,250 ml; 70 percent alcohol hand cleanser,Personal Care,"744,11","600,93",20,TL
+SoftBalance,SOF-000084,Feminine Hygiene Wash,300 ml; pH-balanced gentle cleansing wash,Personal Care,"725,90","674,65",20,TL
+DailyPure,DAI-000085,Disposable Face Mask,25 pack; three-layer protective face mask,Personal Care,"728,55","685,51",20,TL
+OrthoFlex,ORT-000086,Elastic Knee Support,medium; breathable compression knee support,Orthopedic Care,"740,85","695,18",20,TL
+OrthoFlex,ORT-000087,Wrist Brace,right small-medium; adjustable wrist support,Orthopedic Care,"777,49","673,76",20,TL
+OrthoFlex,ORT-000088,Compression Socks,large-extra large; graduated compression socks,Orthopedic Care,"765,32","674,34",20,TL
+OrthoFlex,ORT-000089,Lumbar Support Belt,medium; adjustable lower-back support,Orthopedic Care,"795,96","660,58",20,TL
+OrthoFlex,ORT-000090,Gel Heel Cushion,medium pair; shock-absorbing heel cushions,Orthopedic Care,"791,22","745,16",20,TL
+NutriDaily,NUT-000091,Electrolyte Tablets,orange 20 tablets; sugar-free hydration tablets,Nutrition,"777,66","722,10",10,TL
+ActiveFuel,ACT-000092,Protein Powder,chocolate 500 g; whey protein food supplement,Nutrition,"799,75","742,72",10,TL
+ActiveFuel,ACT-000093,Herbal Tea,ginger-lemon 20 bags; caffeine-free herbal infusion,Nutrition,"799,35","720,82",10,TL
+ActiveFuel,ACT-000094,Sugar-Free Lozenges,mint 24 pack; soothing sugar-free lozenges,Nutrition,"817,86","687,21",10,TL
+ActiveFuel,ACT-000095,Collagen Drink Mix,30 sachets; hydrolyzed collagen food supplement,Nutrition,"846,39","701,99",10,TL
+CareHome,CAR-000096,Weekly Pill Organizer,four-times-daily; seven-day medication organizer,Home Health,"856,64","754,75",20,TL
+CareHome,CAR-000097,Digital Body Scale,BMI model; tempered-glass personal scale,Home Health,"827,47","778,55",20,TL
+CareHome,CAR-000098,Hot Water Bottle,2 litre; rubber heat therapy bottle,Home Health,"44,33","41,13",20,TL
+ComfortPlus,COM-000099,Air Humidifier,3 litre; cool-mist room humidifier,Home Health,"52,59","47,03",20,TL
+ComfortPlus,COM-000100,Electric Heating Pad,40 x 60 cm; adjustable heat therapy pad,Home Health,"62,79","55,59",20,TL
+BioBalance,BIO-000101,Vitamin C,1000 mg 90 tablets; immune support supplement,Supplements,"69,62","60,28",10,TL
+BioBalance,BIO-000102,Vitamin D3,oral spray 15 ml; daily vitamin supplement,Supplements,"77,95","66,41",10,TL
+BioBalance,BIO-000103,Magnesium Complex,powder 200 g; mineral food supplement,Supplements,"86,66","73,56",10,TL
+BioBalance,BIO-000104,Omega-3 Fish Oil,150 ml liquid; EPA and DHA food supplement,Supplements,"95,17","87,09",10,TL
+BioBalance,BIO-000105,Adult Multivitamin,30 effervescent tablets; daily vitamin and mineral supplement,Supplements,"101,08","87,23",10,TL
+CeraLeaf,CER-000106,Facial Cleansing Gel,travel size 100 ml; gentle daily facial cleanser,Dermocosmetics,"292,87","274,81",20,TL
+CeraLeaf,CER-000107,Moisturizing Cream,200 ml; daily face and body moisturizer,Dermocosmetics,"304,53","247,43",20,TL
+CeraLeaf,CER-000108,Hyaluronic Acid Serum,50 ml; hydrating facial serum,Dermocosmetics,"314,00","275,74",20,TL
+CeraLeaf,CER-000109,Mineral Sunscreen SPF 50+,kids lotion 100 ml; high-protection fragrance-free sunscreen,Dermocosmetics,"314,24","280,50",20,TL
+CeraLeaf,CER-000110,Repairing Lip Balm,twin pack; protective balm for dry lips,Dermocosmetics,"332,31","303,69",20,TL
+InterCare,INT-000111,Fluoride Toothpaste,2 x 75 ml; daily cavity-protection toothpaste,Oral Care,"156,26","144,39",20,TL
+InterCare,INT-000112,Sensitive Toothpaste,travel size 20 ml; toothpaste for sensitive teeth,Oral Care,"165,47","140,58",20,TL
+Dentiva,DEN-000113,Alcohol-Free Mouthwash,1000 ml; daily fresh-mint mouth rinse,Oral Care,"173,26","165,26",20,TL
+Dentiva,DEN-000114,Dental Floss,2 x 50 m; waxed dental floss,Oral Care,"181,06","172,09",20,TL
+Dentiva,DEN-000115,Interdental Brush,mixed size 8 pack; soft interdental cleaning brushes,Oral Care,"191,32","149,59",20,TL
+TinyCare,TIN-000116,Gentle Baby Shampoo,500 ml pump; tear-free baby hair cleanser,Baby Care,"193,47","153,54",20,TL
+TinyCare,TIN-000117,Baby Wet Wipes,12 x 56 wipes; alcohol-free sensitive wipes,Baby Care,"206,61","192,58",20,TL
+TinyCare,TIN-000118,Diaper Rash Cream,150 ml; zinc-oxide protective barrier cream,Baby Care,"212,14","173,06",20,TL
+TinyCare,TIN-000119,Feeding Bottle,330 ml; BPA-free anti-colic bottle,Baby Care,"223,51","207,03",20,TL
+BabyBloom,BAB-000120,Silicone Pacifier,18+ months twin pack; orthodontic silicone pacifier,Baby Care,"228,70","182,42",20,TL
+HealthMeter,HEA-000121,Digital Thermometer,large display; fast-reading digital thermometer,Medical Devices,"1073,01","858,43",20,TL
+HealthMeter,HEA-000122,Upper Arm Blood Pressure Monitor,Bluetooth model; automatic home blood-pressure monitor,Medical Devices,"1099,39","954,15",20,TL
+HealthMeter,HEA-000123,Pulse Oximeter,Bluetooth model; fingertip oxygen saturation monitor,Medical Devices,"1091,58","894,47",20,TL
+HealthMeter,HEA-000124,Nebulizer,low-noise model; compressor nebulizer for home use,Medical Devices,"1093,70","970,14",20,EUR
+HealthMeter,HEA-000125,Blood Glucose Meter,Bluetooth starter kit; home blood-glucose monitoring device,Medical Devices,"1144,42","956,99",20,EUR
+MediPatch,MED-000126,Adhesive Bandages,waterproof 30 pack; breathable assorted adhesive strips,First Aid,"282,49","257,83",20,EUR
+SafeHeal,SAF-000127,Sterile Gauze Pads,10 x 10 cm 10 pack; individually wrapped sterile gauze,First Aid,"283,48","255,47",20,EUR
+SafeHeal,SAF-000128,Medical Paper Tape,5 cm x 5 m; hypoallergenic fixation tape,First Aid,"298,81","283,33",20,EUR
+SafeHeal,SAF-000129,Instant Cold Pack,large; single-use cold therapy pack,First Aid,"303,74","241,13",20,EUR
+SafeHeal,SAF-000130,Antiseptic Skin Spray,200 ml; alcohol-free skin cleansing spray,First Aid,"305,91","267,67",20,EUR
+CareLine,CAR-000131,Anti-Dandruff Shampoo,500 ml pump; daily scalp-care shampoo,Personal Care,"318,49","257,13",20,EUR
+CareLine,CAR-000132,Roll-On Deodorant,twin pack; alcohol-free deodorant,Personal Care,"326,76","304,09",20,EUR
+CareLine,CAR-000133,Hand Sanitizer,500 ml pump; 70 percent alcohol hand cleanser,Personal Care,"333,63","302,74",20,EUR
+SoftBalance,SOF-000134,Feminine Hygiene Wash,500 ml pump; pH-balanced gentle cleansing wash,Personal Care,"339,89","317,13",20,EUR
+SoftBalance,SOF-000135,Disposable Face Mask,50 pack; three-layer protective face mask,Personal Care,"356,75","279,79",20,EUR
+FlexiCare,FLE-000136,Elastic Knee Support,large; breathable compression knee support,Orthopedic Care,"370,11","352,61",20,EUR
+FlexiCare,FLE-000137,Wrist Brace,universal; adjustable wrist support,Orthopedic Care,"366,67","292,17",20,EUR
+FlexiCare,FLE-000138,Compression Socks,travel pair; graduated compression socks,Orthopedic Care,"379,68","346,51",20,EUR
+FlexiCare,FLE-000139,Lumbar Support Belt,large; adjustable lower-back support,Orthopedic Care,"391,37","363,12",20,EUR
+FlexiCare,FLE-000140,Gel Heel Cushion,large pair; shock-absorbing heel cushions,Orthopedic Care,"404,01","370,80",20,EUR
+NutriDaily,NUT-000141,Electrolyte Tablets,berry 20 tablets; sugar-free hydration tablets,Nutrition,"406,38","329,13",10,EUR
+NutriDaily,NUT-000142,Protein Powder,unflavored 500 g; whey protein food supplement,Nutrition,"415,80","363,37",10,EUR
+NutriDaily,NUT-000143,Herbal Tea,fennel 20 bags; caffeine-free herbal infusion,Nutrition,"415,71","341,62",10,EUR
+NutriDaily,NUT-000144,Sugar-Free Lozenges,berry 24 pack; soothing sugar-free lozenges,Nutrition,"430,74","360,22",10,EUR
+NutriDaily,NUT-000145,Collagen Drink Mix,powder 300 g; hydrolyzed collagen food supplement,Nutrition,"445,84","371,96",10,EUR
+HomeWell,HOM-000146,Weekly Pill Organizer,travel compact; seven-day medication organizer,Home Health,"440,51","365,14",20,EUR
+HomeWell,HOM-000147,Digital Body Scale,Bluetooth model; tempered-glass personal scale,Home Health,"445,84","413,01",20,EUR
+CareHome,CAR-000148,Hot Water Bottle,2 litre with cover; rubber heat therapy bottle,Home Health,"467,40","398,98",20,EUR
+CareHome,CAR-000149,Air Humidifier,5 litre; cool-mist room humidifier,Home Health,"470,61","390,91",20,EUR
+CareHome,CAR-000150,Electric Heating Pad,neck and shoulder; adjustable heat therapy pad,Home Health,"488,33","444,00",20,EUR
+NutriCore,NUT-000151,Vitamin C,500 mg 60 tablets; immune support supplement,Supplements,"491,35","397,75",10,EUR
+NutriCore,NUT-000152,Vitamin D3,1000 IU 90 softgels; daily vitamin supplement,Supplements,"491,12","412,84",10,EUR
+NutriCore,NUT-000153,Magnesium Complex,60 tablets; mineral food supplement,Supplements,"515,48","464,64",10,EUR
+NutriCore,NUT-000154,Omega-3 Fish Oil,30 softgels; EPA and DHA food supplement,Supplements,"518,72","475,48",10,EUR
+BioBalance,BIO-000155,Adult Multivitamin,30 tablets; daily vitamin and mineral supplement,Supplements,"524,37","460,64",10,EUR
+AquaDerm,AQU-000156,Facial Cleansing Gel,200 ml; gentle daily facial cleanser,Dermocosmetics,"720,05","573,68",20,EUR
+AquaDerm,AQU-000157,Moisturizing Cream,50 ml; daily face and body moisturizer,Dermocosmetics,"709,06","649,56",20,EUR
+AquaDerm,AQU-000158,Hyaluronic Acid Serum,15 ml; hydrating facial serum,Dermocosmetics,"733,59","619,98",20,EUR
+AquaDerm,AQU-000159,Mineral Sunscreen SPF 50+,face fluid 50 ml; high-protection fragrance-free sunscreen,Dermocosmetics,"750,20","611,55",20,EUR
+AquaDerm,AQU-000160,Repairing Lip Balm,4.5 g stick; protective balm for dry lips,Dermocosmetics,"761,04","709,15",20,EUR
+SmileGuard,SMI-000161,Fluoride Toothpaste,75 ml; daily cavity-protection toothpaste,Oral Care,"571,72","479,28",20,EUR
+InterCare,INT-000162,Sensitive Toothpaste,75 ml; toothpaste for sensitive teeth,Oral Care,"574,12","493,12",20,EUR
+InterCare,INT-000163,Alcohol-Free Mouthwash,250 ml; daily fresh-mint mouth rinse,Oral Care,"598,79","551,39",20,EUR
+InterCare,INT-000164,Dental Floss,25 m; waxed dental floss,Oral Care,"590,40","467,41",20,EUR
+InterCare,INT-000165,Interdental Brush,0.6 mm 6 pack; soft interdental cleaning brushes,Oral Care,"617,04","591,33",20,USD
+LittleNest,LIT-000166,Gentle Baby Shampoo,200 ml; tear-free baby hair cleanser,Baby Care,"611,67","484,82",20,USD
+LittleNest,LIT-000167,Baby Wet Wipes,56 wipes; alcohol-free sensitive wipes,Baby Care,"628,51","572,75",20,USD
+LittleNest,LIT-000168,Diaper Rash Cream,50 ml; zinc-oxide protective barrier cream,Baby Care,"616,93","553,56",20,USD
+TinyCare,TIN-000169,Feeding Bottle,150 ml; BPA-free anti-colic bottle,Baby Care,"641,15","582,74",20,USD
+TinyCare,TIN-000170,Silicone Pacifier,0-6 months twin pack; orthodontic silicone pacifier,Baby Care,"642,22","533,54",20,USD
+MediPulse,MED-000171,Digital Thermometer,flexible tip; fast-reading digital thermometer,Medical Devices,"1536,27","1248,86",20,USD
+MediPulse,MED-000172,Upper Arm Blood Pressure Monitor,standard cuff; automatic home blood-pressure monitor,Medical Devices,"1501,63","1206,09",20,USD
+MediPulse,MED-000173,Pulse Oximeter,basic display; fingertip oxygen saturation monitor,Medical Devices,"1493,58","1289,08",20,USD
+MediPulse,MED-000174,Nebulizer,compact model; compressor nebulizer for home use,Medical Devices,"1499,81","1294,15",20,USD
+MediPulse,MED-000175,Blood Glucose Meter,meter only; home blood-glucose monitoring device,Medical Devices,"1544,35","1367,46",20,USD
+MediPatch,MED-000176,Adhesive Bandages,20 pack; breathable assorted adhesive strips,First Aid,"711,87","559,70",20,USD
+MediPatch,MED-000177,Sterile Gauze Pads,5 x 5 cm 10 pack; individually wrapped sterile gauze,First Aid,"697,12","658,73",20,USD
+MediPatch,MED-000178,Medical Paper Tape,1.25 cm x 5 m; hypoallergenic fixation tape,First Aid,"716,00","617,66",20,USD
+MediPatch,MED-000179,Instant Cold Pack,small; single-use cold therapy pack,First Aid,"728,83","672,78",20,USD
+MediPatch,MED-000180,Antiseptic Skin Spray,50 ml; alcohol-free skin cleansing spray,First Aid,"727,82","635,77",20,USD
+FreshKind,FRE-000181,Anti-Dandruff Shampoo,200 ml; daily scalp-care shampoo,Personal Care,"736,30","605,63",20,USD
+FreshKind,FRE-000182,Roll-On Deodorant,50 ml; alcohol-free deodorant,Personal Care,"764,43","660,69",20,USD
+CareLine,CAR-000183,Hand Sanitizer,50 ml; 70 percent alcohol hand cleanser,Personal Care,"771,41","693,28",20,USD
+CareLine,CAR-000184,Feminine Hygiene Wash,200 ml; pH-balanced gentle cleansing wash,Personal Care,"782,09","648,01",20,USD
+CareLine,CAR-000185,Disposable Face Mask,10 pack; three-layer protective face mask,Personal Care,"753,76","678,45",20,USD
+Supporta,SUP-000186,Elastic Knee Support,small; breathable compression knee support,Orthopedic Care,"762,05","703,79",20,USD
+Supporta,SUP-000187,Wrist Brace,left small-medium; adjustable wrist support,Orthopedic Care,"795,23","745,35",20,USD
+Supporta,SUP-000188,Compression Socks,small-medium; graduated compression socks,Orthopedic Care,"809,26","773,75",20,USD
+Supporta,SUP-000189,Lumbar Support Belt,small; adjustable lower-back support,Orthopedic Care,"802,16","739,47",20,USD
+FlexiCare,FLE-000190,Gel Heel Cushion,small pair; shock-absorbing heel cushions,Orthopedic Care,"816,45","766,71",20,USD
+FitBalance,FIT-000191,Electrolyte Tablets,lemon 20 tablets; sugar-free hydration tablets,Nutrition,"805,46","737,04",10,USD
+FitBalance,FIT-000192,Protein Powder,vanilla 500 g; whey protein food supplement,Nutrition,"832,42","763,66",10,USD
+FitBalance,FIT-000193,Herbal Tea,chamomile 20 bags; caffeine-free herbal infusion,Nutrition,"830,57","786,33",10,USD
+FitBalance,FIT-000194,Sugar-Free Lozenges,honey-lemon 24 pack; soothing sugar-free lozenges,Nutrition,"842,67","660,77",10,USD
+FitBalance,FIT-000195,Collagen Drink Mix,10 sachets; hydrolyzed collagen food supplement,Nutrition,"44,00","37,15",10,USD
+DailyHealth,DAI-000196,Weekly Pill Organizer,morning-evening; seven-day medication organizer,Home Health,"53,58","43,21",20,USD
+HomeWell,HOM-000197,Digital Body Scale,basic model; tempered-glass personal scale,Home Health,"61,06","48,39",20,USD
+HomeWell,HOM-000198,Hot Water Bottle,1 litre; rubber heat therapy bottle,Home Health,"71,05","62,61",20,USD
+HomeWell,HOM-000199,Air Humidifier,1.5 litre; cool-mist room humidifier,Home Health,"78,74","64,63",20,USD
+HomeWell,HOM-000200,Electric Heating Pad,30 x 40 cm; adjustable heat therapy pad,Home Health,"85,90","74,05",20,USD
+VitaWell,VIT-000201,Vitamin C,1000 mg 30 tablets; immune support supplement,Supplements,"96,05","80,97",10,USD
+VitaWell,VIT-000202,Vitamin D3,2000 IU 60 softgels; daily vitamin supplement,Supplements,"102,88","90,19",10,USD
+VitaWell,VIT-000203,Magnesium Complex,120 tablets; mineral food supplement,Supplements,"110,61","97,64",10,USD
+NutriCore,NUT-000204,Omega-3 Fish Oil,60 softgels; EPA and DHA food supplement,Supplements,"120,55","110,50",10,USD
+NutriCore,NUT-000205,Adult Multivitamin,60 tablets; daily vitamin and mineral supplement,Supplements,"129,03","122,28",10,USD
+SkinHarbor,SKI-000206,Facial Cleansing Gel,400 ml; gentle daily facial cleanser,Dermocosmetics,"323,26","310,17",20,TL
+SkinHarbor,SKI-000207,Moisturizing Cream,100 ml; daily face and body moisturizer,Dermocosmetics,"319,54","291,06",20,TL
+SkinHarbor,SKI-000208,Hyaluronic Acid Serum,30 ml; hydrating facial serum,Dermocosmetics,"329,43","298,25",20,TL
+SkinHarbor,SKI-000209,Mineral Sunscreen SPF 50+,family lotion 150 ml; high-protection fragrance-free sunscreen,Dermocosmetics,"345,08","323,18",20,TL
+SkinHarbor,SKI-000210,Repairing Lip Balm,10 ml tube; protective balm for dry lips,Dermocosmetics,"348,84","302,68",20,TL
+SmileGuard,SMI-000211,Fluoride Toothpaste,100 ml; daily cavity-protection toothpaste,Oral Care,"181,68","151,05",20,TL
+SmileGuard,SMI-000212,Sensitive Toothpaste,100 ml; toothpaste for sensitive teeth,Oral Care,"185,09","170,46",20,TL
+SmileGuard,SMI-000213,Alcohol-Free Mouthwash,500 ml; daily fresh-mint mouth rinse,Oral Care,"191,97","161,00",20,TL
+SmileGuard,SMI-000214,Dental Floss,50 m; waxed dental floss,Oral Care,"208,29","176,10",20,TL
+SmileGuard,SMI-000215,Interdental Brush,0.8 mm 6 pack; soft interdental cleaning brushes,Oral Care,"217,07","176,65",20,TL
+Nurtura,NUR-000216,Gentle Baby Shampoo,400 ml; tear-free baby hair cleanser,Baby Care,"221,63","210,74",20,TL
+Nurtura,NUR-000217,Baby Wet Wipes,4 x 56 wipes; alcohol-free sensitive wipes,Baby Care,"228,61","192,25",20,TL
+LittleNest,LIT-000218,Diaper Rash Cream,100 ml; zinc-oxide protective barrier cream,Baby Care,"238,91","219,85",20,TL
+LittleNest,LIT-000219,Feeding Bottle,250 ml; BPA-free anti-colic bottle,Baby Care,"248,97","236,16",20,TL
+LittleNest,LIT-000220,Silicone Pacifier,6-18 months twin pack; orthodontic silicone pacifier,Baby Care,"253,65","206,79",20,TL
+VitalTrack,VIT-000221,Digital Thermometer,water-resistant; fast-reading digital thermometer,Medical Devices,"1139,46","937,27",20,TL
+VitalTrack,VIT-000222,Upper Arm Blood Pressure Monitor,wide-range cuff; automatic home blood-pressure monitor,Medical Devices,"1116,42","920,92",20,TL
+VitalTrack,VIT-000223,Pulse Oximeter,rotating OLED display; fingertip oxygen saturation monitor,Medical Devices,"1124,02","1074,86",20,TL
+VitalTrack,VIT-000224,Nebulizer,adult and child kit; compressor nebulizer for home use,Medical Devices,"1135,03","950,45",20,TL
+MediPulse,MED-000225,Blood Glucose Meter,starter kit; home blood-glucose monitoring device,Medical Devices,"1163,18","1064,66",20,TL
+FirstSure,FIR-000226,Adhesive Bandages,40 pack; breathable assorted adhesive strips,First Aid,"296,77","272,54",20,TL
+FirstSure,FIR-000227,Sterile Gauze Pads,7.5 x 7.5 cm 10 pack; individually wrapped sterile gauze,First Aid,"314,09","262,81",20,TL
+FirstSure,FIR-000228,Medical Paper Tape,2.5 cm x 5 m; hypoallergenic fixation tape,First Aid,"324,19","290,17",20,TL
+FirstSure,FIR-000229,Instant Cold Pack,medium; single-use cold therapy pack,First Aid,"325,87","306,70",20,TL
+FirstSure,FIR-000230,Antiseptic Skin Spray,100 ml; alcohol-free skin cleansing spray,First Aid,"344,76","292,34",20,TL
+DailyPure,DAI-000231,Anti-Dandruff Shampoo,400 ml; daily scalp-care shampoo,Personal Care,"349,32","299,37",20,TL
+FreshKind,FRE-000232,Roll-On Deodorant,75 ml; alcohol-free deodorant,Personal Care,"354,71","316,00",20,TL
+FreshKind,FRE-000233,Hand Sanitizer,250 ml; 70 percent alcohol hand cleanser,Personal Care,"360,21","329,91",20,TL
+FreshKind,FRE-000234,Feminine Hygiene Wash,300 ml; pH-balanced gentle cleansing wash,Personal Care,"369,50","288,27",20,TL
+FreshKind,FRE-000235,Disposable Face Mask,25 pack; three-layer protective face mask,Personal Care,"370,01","340,01",20,TL
+MoveWell,MOV-000236,Elastic Knee Support,medium; breathable compression knee support,Orthopedic Care,"381,59","302,68",20,TL
+MoveWell,MOV-000237,Wrist Brace,right small-medium; adjustable wrist support,Orthopedic Care,"403,55","352,29",20,TL
+MoveWell,MOV-000238,Compression Socks,large-extra large; graduated compression socks,Orthopedic Care,"406,95","332,55",20,TL
+Supporta,SUP-000239,Lumbar Support Belt,medium; adjustable lower-back support,Orthopedic Care,"406,90","332,51",20,TL
+Supporta,SUP-000240,Gel Heel Cushion,medium pair; shock-absorbing heel cushions,Orthopedic Care,"418,16","371,24",20,TL
+WellBite,WEL-000241,Electrolyte Tablets,orange 20 tablets; sugar-free hydration tablets,Nutrition,"432,80","354,35",10,TL
+WellBite,WEL-000242,Protein Powder,chocolate 500 g; whey protein food supplement,Nutrition,"435,42","365,02",10,TL
+WellBite,WEL-000243,Herbal Tea,ginger-lemon 20 bags; caffeine-free herbal infusion,Nutrition,"449,61","431,24",10,TL
+WellBite,WEL-000244,Sugar-Free Lozenges,mint 24 pack; soothing sugar-free lozenges,Nutrition,"459,08","394,14",10,TL
+WellBite,WEL-000245,Collagen Drink Mix,30 sachets; hydrolyzed collagen food supplement,Nutrition,"471,85","448,31",10,TL
+DailyHealth,DAI-000246,Weekly Pill Organizer,four-times-daily; seven-day medication organizer,Home Health,"479,72","385,49",20,TL
+DailyHealth,DAI-000247,Digital Body Scale,BMI model; tempered-glass personal scale,Home Health,"482,77","395,99",20,TL
+DailyHealth,DAI-000248,Hot Water Bottle,2 litre; rubber heat therapy bottle,Home Health,"491,83","468,05",20,TL
+DailyHealth,DAI-000249,Air Humidifier,3 litre; cool-mist room humidifier,Home Health,"486,82","424,91",20,TL
+DailyHealth,DAI-000250,Electric Heating Pad,40 x 60 cm; adjustable heat therapy pad,Home Health,"511,49","404,38",20,TL
+PureLife,PUR-000251,Vitamin C,1000 mg 90 tablets; immune support supplement,Supplements,"521,74","477,64",10,TL
+PureLife,PUR-000252,Vitamin D3,oral spray 15 ml; daily vitamin supplement,Supplements,"520,24","453,53",10,TL
+VitaWell,VIT-000253,Magnesium Complex,powder 200 g; mineral food supplement,Supplements,"538,83","497,11",10,TL
+VitaWell,VIT-000254,Omega-3 Fish Oil,150 ml liquid; EPA and DHA food supplement,Supplements,"533,03","474,92",10,TL
+VitaWell,VIT-000255,Adult Multivitamin,30 effervescent tablets; daily vitamin and mineral supplement,Supplements,"558,66","442,20",10,TL
+DermaVale,DER-000256,Facial Cleansing Gel,travel size 100 ml; gentle daily facial cleanser,Dermocosmetics,"718,69","599,93",20,TL
+DermaVale,DER-000257,Moisturizing Cream,200 ml; daily face and body moisturizer,Dermocosmetics,"759,22","618,09",20,TL
+DermaVale,DER-000258,Hyaluronic Acid Serum,50 ml; hydrating facial serum,Dermocosmetics,"747,34","651,16",20,TL
+DermaVale,DER-000259,Mineral Sunscreen SPF 50+,kids lotion 100 ml; high-protection fragrance-free sunscreen,Dermocosmetics,"765,74","676,66",20,TL
+SkinHarbor,SKI-000260,Repairing Lip Balm,twin pack; protective balm for dry lips,Dermocosmetics,"782,07","691,71",20,TL
+OralSpring,ORA-000261,Fluoride Toothpaste,2 x 75 ml; daily cavity-protection toothpaste,Oral Care,"585,81","457,03",20,TL
+OralSpring,ORA-000262,Sensitive Toothpaste,travel size 20 ml; toothpaste for sensitive teeth,Oral Care,"615,76","560,07",20,TL
+OralSpring,ORA-000263,Alcohol-Free Mouthwash,1000 ml; daily fresh-mint mouth rinse,Oral Care,"616,19","501,46",20,TL
+OralSpring,ORA-000264,Dental Floss,2 x 50 m; waxed dental floss,Oral Care,"625,03","531,23",20,TL
+OralSpring,ORA-000265,Interdental Brush,mixed size 8 pack; soft interdental cleaning brushes,Oral Care,"625,56","531,04",20,TL
+BabyBloom,BAB-000266,Gentle Baby Shampoo,500 ml pump; tear-free baby hair cleanser,Baby Care,"629,80","574,57",20,TL
+Nurtura,NUR-000267,Baby Wet Wipes,12 x 56 wipes; alcohol-free sensitive wipes,Baby Care,"656,91","623,58",20,TL
+Nurtura,NUR-000268,Diaper Rash Cream,150 ml; zinc-oxide protective barrier cream,Baby Care,"667,28","520,65",20,TL
+Nurtura,NUR-000269,Feeding Bottle,330 ml; BPA-free anti-colic bottle,Baby Care,"654,89","619,84",20,TL
+Nurtura,NUR-000270,Silicone Pacifier,18+ months twin pack; orthodontic silicone pacifier,Baby Care,"684,58","646,21",20,TL
+CareSense,CAR-000271,Digital Thermometer,large display; fast-reading digital thermometer,Medical Devices,"1539,26","1404,30",20,TL
+CareSense,CAR-000272,Upper Arm Blood Pressure Monitor,Bluetooth model; automatic home blood-pressure monitor,Medical Devices,"1502,97","1180,26",20,TL
+CareSense,CAR-000273,Pulse Oximeter,Bluetooth model; fingertip oxygen saturation monitor,Medical Devices,"1534,67","1406,44",20,TL
+VitalTrack,VIT-000274,Nebulizer,low-noise model; compressor nebulizer for home use,Medical Devices,"1578,29","1257,91",20,TL
+VitalTrack,VIT-000275,Blood Glucose Meter,Bluetooth starter kit; home blood-glucose monitoring device,Medical Devices,"1601,56","1266,23",20,TL
+CareAid,CAR-000276,Adhesive Bandages,waterproof 30 pack; breathable assorted adhesive strips,First Aid,"726,96","606,96",20,TL
+CareAid,CAR-000277,Sterile Gauze Pads,10 x 10 cm 10 pack; individually wrapped sterile gauze,First Aid,"745,86","596,98",20,TL
+CareAid,CAR-000278,Medical Paper Tape,5 cm x 5 m; hypoallergenic fixation tape,First Aid,"735,77","649,08",20,TL
+CareAid,CAR-000279,Instant Cold Pack,large; single-use cold therapy pack,First Aid,"729,25","645,39",20,TL
+CareAid,CAR-000280,Antiseptic Skin Spray,200 ml; alcohol-free skin cleansing spray,First Aid,"763,31","690,68",20,TL
+DailyPure,DAI-000281,Anti-Dandruff Shampoo,500 ml pump; daily scalp-care shampoo,Personal Care,"751,45","606,01",20,TL
+DailyPure,DAI-000282,Roll-On Deodorant,twin pack; alcohol-free deodorant,Personal Care,"761,08","668,44",20,TL
+DailyPure,DAI-000283,Hand Sanitizer,500 ml pump; 70 percent alcohol hand cleanser,Personal Care,"798,26","676,92",20,TL
+DailyPure,DAI-000284,Feminine Hygiene Wash,500 ml pump; pH-balanced gentle cleansing wash,Personal Care,"776,77","624,13",20,TL
+DailyPure,DAI-000285,Disposable Face Mask,50 pack; three-layer protective face mask,Personal Care,"783,88","707,60",20,TL
+OrthoFlex,ORT-000286,Elastic Knee Support,large; breathable compression knee support,Orthopedic Care,"820,97","733,65",20,TL
+OrthoFlex,ORT-000287,Wrist Brace,universal; adjustable wrist support,Orthopedic Care,"810,89","674,76",20,TL
+MoveWell,MOV-000288,Compression Socks,travel pair; graduated compression socks,Orthopedic Care,"839,25","713,51",20,TL
+MoveWell,MOV-000289,Lumbar Support Belt,large; adjustable lower-back support,Orthopedic Care,"841,00","702,47",20,TL
+MoveWell,MOV-000290,Gel Heel Cushion,large pair; shock-absorbing heel cushions,Orthopedic Care,"848,61","788,31",20,TL
+ActiveFuel,ACT-000291,Electrolyte Tablets,berry 20 tablets; sugar-free hydration tablets,Nutrition,"831,84","771,50",10,TL
+ActiveFuel,ACT-000292,Protein Powder,unflavored 500 g; whey protein food supplement,Nutrition,"43,90","36,72",10,TL
+ActiveFuel,ACT-000293,Herbal Tea,fennel 20 bags; caffeine-free herbal infusion,Nutrition,"52,50","41,42",10,TL
+ActiveFuel,ACT-000294,Sugar-Free Lozenges,berry 24 pack; soothing sugar-free lozenges,Nutrition,"63,18","60,40",10,TL
+WellBite,WEL-000295,Collagen Drink Mix,powder 300 g; hydrolyzed collagen food supplement,Nutrition,"70,63","62,33",10,TL
+ComfortPlus,COM-000296,Weekly Pill Organizer,travel compact; seven-day medication organizer,Home Health,"79,82","69,20",20,TL
+ComfortPlus,COM-000297,Digital Body Scale,Bluetooth model; tempered-glass personal scale,Home Health,"85,90","75,62",20,TL
+ComfortPlus,COM-000298,Hot Water Bottle,2 litre with cover; rubber heat therapy bottle,Home Health,"93,34","85,19",20,TL
+ComfortPlus,COM-000299,Air Humidifier,5 litre; cool-mist room humidifier,Home Health,"102,83","81,99",20,TL
+ComfortPlus,COM-000300,Electric Heating Pad,neck and shoulder; adjustable heat therapy pad,Home Health,"113,46","100,34",20,TL
+BioBalance,BIO-000301,Vitamin C,500 mg 60 tablets; immune support supplement,Supplements,"120,28","104,90",10,TL
+PureLife,PUR-000302,Vitamin D3,1000 IU 90 softgels; daily vitamin supplement,Supplements,"129,50","110,97",10,TL
+PureLife,PUR-000303,Magnesium Complex,60 tablets; mineral food supplement,Supplements,"136,71","124,90",10,TL
+PureLife,PUR-000304,Omega-3 Fish Oil,30 softgels; EPA and DHA food supplement,Supplements,"144,84","136,17",10,TL
+PureLife,PUR-000305,Adult Multivitamin,30 tablets; daily vitamin and mineral supplement,Supplements,"157,21","143,28",10,TL
+CeraLeaf,CER-000306,Facial Cleansing Gel,200 ml; gentle daily facial cleanser,Dermocosmetics,"333,59","282,36",20,TL
+CeraLeaf,CER-000307,Moisturizing Cream,50 ml; daily face and body moisturizer,Dermocosmetics,"352,12","327,45",20,TL
+CeraLeaf,CER-000308,Hyaluronic Acid Serum,15 ml; hydrating facial serum,Dermocosmetics,"355,66","318,46",20,TL
+DermaVale,DER-000309,Mineral Sunscreen SPF 50+,face fluid 50 ml; high-protection fragrance-free sunscreen,Dermocosmetics,"372,25","306,96",20,TL
+DermaVale,DER-000310,Repairing Lip Balm,4.5 g stick; protective balm for dry lips,Dermocosmetics,"376,93","323,30",20,TL
+Dentiva,DEN-000311,Fluoride Toothpaste,75 ml; daily cavity-protection toothpaste,Oral Care,"206,46","177,09",20,TL
+Dentiva,DEN-000312,Sensitive Toothpaste,75 ml; toothpaste for sensitive teeth,Oral Care,"207,50","198,99",20,TL
+Dentiva,DEN-000313,Alcohol-Free Mouthwash,250 ml; daily fresh-mint mouth rinse,Oral Care,"222,79","194,82",20,TL
+Dentiva,DEN-000314,Dental Floss,25 m; waxed dental floss,Oral Care,"224,75","203,41",20,TL
+Dentiva,DEN-000315,Interdental Brush,0.6 mm 6 pack; soft interdental cleaning brushes,Oral Care,"240,62","220,40",20,TL
+BabyBloom,BAB-000316,Gentle Baby Shampoo,200 ml; tear-free baby hair cleanser,Baby Care,"240,17","213,81",20,TL
+BabyBloom,BAB-000317,Baby Wet Wipes,56 wipes; alcohol-free sensitive wipes,Baby Care,"252,39","234,55",20,TL
+BabyBloom,BAB-000318,Diaper Rash Cream,50 ml; zinc-oxide protective barrier cream,Baby Care,"265,73","215,18",20,TL
+BabyBloom,BAB-000319,Feeding Bottle,150 ml; BPA-free anti-colic bottle,Baby Care,"267,66","222,86",20,TL
+BabyBloom,BAB-000320,Silicone Pacifier,0-6 months twin pack; orthodontic silicone pacifier,Baby Care,"280,95","257,72",20,TL
+HealthMeter,HEA-000321,Digital Thermometer,flexible tip; fast-reading digital thermometer,Medical Devices,"1165,40","1088,92",20,TL
+HealthMeter,HEA-000322,Upper Arm Blood Pressure Monitor,standard cuff; automatic home blood-pressure monitor,Medical Devices,"1131,22","983,27",20,TL
+CareSense,CAR-000323,Pulse Oximeter,basic display; fingertip oxygen saturation monitor,Medical Devices,"1125,18","1018,90",20,TL
+CareSense,CAR-000324,Nebulizer,compact model; compressor nebulizer for home use,Medical Devices,"1187,44","1111,51",20,TL
+CareSense,CAR-000325,Blood Glucose Meter,meter only; home blood-glucose monitoring device,Medical Devices,"1151,01","1040,56",20,TL
+SafeHeal,SAF-000326,Adhesive Bandages,20 pack; breathable assorted adhesive strips,First Aid,"329,46","290,74",20,TL
+SafeHeal,SAF-000327,Sterile Gauze Pads,5 x 5 cm 10 pack; individually wrapped sterile gauze,First Aid,"330,03","293,87",20,TL
+SafeHeal,SAF-000328,Medical Paper Tape,1.25 cm x 5 m; hypoallergenic fixation tape,First Aid,"353,38","295,49",20,TL
+SafeHeal,SAF-000329,Instant Cold Pack,small; single-use cold therapy pack,First Aid,"352,83","294,34",20,EUR
+CareAid,CAR-000330,Antiseptic Skin Spray,50 ml; alcohol-free skin cleansing spray,First Aid,"366,75","332,35",20,EUR
+SoftBalance,SOF-000331,Anti-Dandruff Shampoo,200 ml; daily scalp-care shampoo,Personal Care,"371,08","337,91",20,EUR
+SoftBalance,SOF-000332,Roll-On Deodorant,50 ml; alcohol-free deodorant,Personal Care,"383,28","311,05",20,EUR
+SoftBalance,SOF-000333,Hand Sanitizer,50 ml; 70 percent alcohol hand cleanser,Personal Care,"388,58","305,73",20,EUR
+SoftBalance,SOF-000334,Feminine Hygiene Wash,200 ml; pH-balanced gentle cleansing wash,Personal Care,"396,01","380,05",20,EUR
+SoftBalance,SOF-000335,Disposable Face Mask,10 pack; three-layer protective face mask,Personal Care,"397,62","349,28",20,EUR
+FlexiCare,FLE-000336,Elastic Knee Support,small; breathable compression knee support,Orthopedic Care,"404,90","338,23",20,EUR
+OrthoFlex,ORT-000337,Wrist Brace,left small-medium; adjustable wrist support,Orthopedic Care,"427,35","382,80",20,EUR
+OrthoFlex,ORT-000338,Compression Socks,small-medium; graduated compression socks,Orthopedic Care,"431,16","353,23",20,EUR
+OrthoFlex,ORT-000339,Lumbar Support Belt,small; adjustable lower-back support,Orthopedic Care,"428,83","385,88",20,EUR
+OrthoFlex,ORT-000340,Gel Heel Cushion,small pair; shock-absorbing heel cushions,Orthopedic Care,"445,74","426,49",20,EUR
+NutriDaily,NUT-000341,Electrolyte Tablets,lemon 20 tablets; sugar-free hydration tablets,Nutrition,"449,57","408,85",10,EUR
+NutriDaily,NUT-000342,Protein Powder,vanilla 500 g; whey protein food supplement,Nutrition,"466,43","380,46",10,EUR
+NutriDaily,NUT-000343,Herbal Tea,chamomile 20 bags; caffeine-free herbal infusion,Nutrition,"472,64","405,95",10,EUR
+ActiveFuel,ACT-000344,Sugar-Free Lozenges,honey-lemon 24 pack; soothing sugar-free lozenges,Nutrition,"487,22","385,89",10,EUR
+ActiveFuel,ACT-000345,Collagen Drink Mix,10 sachets; hydrolyzed collagen food supplement,Nutrition,"484,78","440,22",10,EUR
+CareHome,CAR-000346,Weekly Pill Organizer,morning-evening; seven-day medication organizer,Home Health,"491,08","444,12",20,EUR
+CareHome,CAR-000347,Digital Body Scale,basic model; tempered-glass personal scale,Home Health,"509,74","430,64",20,EUR
+CareHome,CAR-000348,Hot Water Bottle,1 litre; rubber heat therapy bottle,Home Health,"518,62","443,11",20,EUR
+CareHome,CAR-000349,Air Humidifier,1.5 litre; cool-mist room humidifier,Home Health,"516,53","475,92",20,EUR
+CareHome,CAR-000350,Electric Heating Pad,30 x 40 cm; adjustable heat therapy pad,Home Health,"540,00","439,08",20,EUR
+BioBalance,BIO-000351,Vitamin C,1000 mg 30 tablets; immune support supplement,Supplements,"549,43","486,68",10,EUR
+BioBalance,BIO-000352,Vitamin D3,2000 IU 60 softgels; daily vitamin supplement,Supplements,"547,91","521,40",10,EUR
+BioBalance,BIO-000353,Magnesium Complex,120 tablets; mineral food supplement,Supplements,"549,95","445,05",10,EUR
+BioBalance,BIO-000354,Omega-3 Fish Oil,60 softgels; EPA and DHA food supplement,Supplements,"558,73","444,27",10,EUR
+BioBalance,BIO-000355,Adult Multivitamin,60 tablets; daily vitamin and mineral supplement,Supplements,"570,99","474,56",10,EUR
+AquaDerm,AQU-000356,Facial Cleansing Gel,400 ml; gentle daily facial cleanser,Dermocosmetics,"767,83","705,55",20,EUR
+AquaDerm,AQU-000357,Moisturizing Cream,100 ml; daily face and body moisturizer,Dermocosmetics,"769,47","694,50",20,EUR
+CeraLeaf,CER-000358,Hyaluronic Acid Serum,30 ml; hydrating facial serum,Dermocosmetics,"793,35","685,75",20,EUR
+CeraLeaf,CER-000359,Mineral Sunscreen SPF 50+,family lotion 150 ml; high-protection fragrance-free sunscreen,Dermocosmetics,"794,60","707,55",20,EUR
+CeraLeaf,CER-000360,Repairing Lip Balm,10 ml tube; protective balm for dry lips,Dermocosmetics,"781,35","652,46",20,EUR
+InterCare,INT-000361,Fluoride Toothpaste,100 ml; daily cavity-protection toothpaste,Oral Care,"619,97","534,80",20,EUR
+InterCare,INT-000362,Sensitive Toothpaste,100 ml; toothpaste for sensitive teeth,Oral Care,"636,72","553,75",20,EUR
+InterCare,INT-000363,Alcohol-Free Mouthwash,500 ml; daily fresh-mint mouth rinse,Oral Care,"649,81","543,36",20,EUR
+InterCare,INT-000364,Dental Floss,50 m; waxed dental floss,Oral Care,"659,19","601,38",20,EUR
+Dentiva,DEN-000365,Interdental Brush,0.8 mm 6 pack; soft interdental cleaning brushes,Oral Care,"668,13","594,45",20,EUR
+TinyCare,TIN-000366,Gentle Baby Shampoo,400 ml; tear-free baby hair cleanser,Baby Care,"664,67","583,12",20,EUR
+TinyCare,TIN-000367,Baby Wet Wipes,4 x 56 wipes; alcohol-free sensitive wipes,Baby Care,"686,29","632,05",20,EUR
+TinyCare,TIN-000368,Diaper Rash Cream,100 ml; zinc-oxide protective barrier cream,Baby Care,"669,38","594,96",20,EUR
+TinyCare,TIN-000369,Feeding Bottle,250 ml; BPA-free anti-colic bottle,Baby Care,"687,92","654,10",20,EUR
+TinyCare,TIN-000370,Silicone Pacifier,6-18 months twin pack; orthodontic silicone pacifier,Baby Care,"691,36","548,27",20,USD
+MediPulse,MED-000371,Digital Thermometer,water-resistant; fast-reading digital thermometer,Medical Devices,"1587,23","1420,46",20,USD
+HealthMeter,HEA-000372,Upper Arm Blood Pressure Monitor,wide-range cuff; automatic home blood-pressure monitor,Medical Devices,"1594,21","1470,86",20,USD
+HealthMeter,HEA-000373,Pulse Oximeter,rotating OLED display; fingertip oxygen saturation monitor,Medical Devices,"1533,93","1354,94",20,USD
+HealthMeter,HEA-000374,Nebulizer,adult and child kit; compressor nebulizer for home use,Medical Devices,"1573,36","1372,92",20,USD
+HealthMeter,HEA-000375,Blood Glucose Meter,starter kit; home blood-glucose monitoring device,Medical Devices,"1604,25","1394,56",20,USD
+MediPatch,MED-000376,Adhesive Bandages,40 pack; breathable assorted adhesive strips,First Aid,"751,72","591,41",20,USD
+MediPatch,MED-000377,Sterile Gauze Pads,7.5 x 7.5 cm 10 pack; individually wrapped sterile gauze,First Aid,"755,45","595,16",20,USD
+MediPatch,MED-000378,Medical Paper Tape,2.5 cm x 5 m; hypoallergenic fixation tape,First Aid,"775,80","647,25",20,USD
+SafeHeal,SAF-000379,Instant Cold Pack,medium; single-use cold therapy pack,First Aid,"762,67","689,29",20,USD
+SafeHeal,SAF-000380,Antiseptic Skin Spray,100 ml; alcohol-free skin cleansing spray,First Aid,"768,92","658,67",20,USD
+CareLine,CAR-000381,Anti-Dandruff Shampoo,400 ml; daily scalp-care shampoo,Personal Care,"791,86","721,01",20,USD
+CareLine,CAR-000382,Roll-On Deodorant,75 ml; alcohol-free deodorant,Personal Care,"793,54","716,97",20,USD
+CareLine,CAR-000383,Hand Sanitizer,250 ml; 70 percent alcohol hand cleanser,Personal Care,"805,39","675,30",20,USD
+CareLine,CAR-000384,Feminine Hygiene Wash,300 ml; pH-balanced gentle cleansing wash,Personal Care,"828,28","711,98",20,USD
+CareLine,CAR-000385,Disposable Face Mask,25 pack; three-layer protective face mask,Personal Care,"803,12","717,91",20,USD
+FlexiCare,FLE-000386,Elastic Knee Support,medium; breathable compression knee support,Orthopedic Care,"817,01","637,77",20,USD
+FlexiCare,FLE-000387,Wrist Brace,right small-medium; adjustable wrist support,Orthopedic Care,"851,94","807,06",20,USD
+FlexiCare,FLE-000388,Compression Socks,large-extra large; graduated compression socks,Orthopedic Care,"850,94","732,13",20,USD
+FlexiCare,FLE-000389,Lumbar Support Belt,medium; adjustable lower-back support,Orthopedic Care,"45,43","42,30",20,USD
+FlexiCare,FLE-000390,Gel Heel Cushion,medium pair; shock-absorbing heel cushions,Orthopedic Care,"52,75","44,78",20,USD
+FitBalance,FIT-000391,Electrolyte Tablets,orange 20 tablets; sugar-free hydration tablets,Nutrition,"61,34","54,32",10,USD
+FitBalance,FIT-000392,Protein Powder,chocolate 500 g; whey protein food supplement,Nutrition,"70,49","63,57",10,USD
+NutriDaily,NUT-000393,Herbal Tea,ginger-lemon 20 bags; caffeine-free herbal infusion,Nutrition,"77,41","64,48",10,USD
+NutriDaily,NUT-000394,Sugar-Free Lozenges,mint 24 pack; soothing sugar-free lozenges,Nutrition,"87,27","70,17",10,USD
+NutriDaily,NUT-000395,Collagen Drink Mix,30 sachets; hydrolyzed collagen food supplement,Nutrition,"97,31","81,52",10,USD
+HomeWell,HOM-000396,Weekly Pill Organizer,four-times-daily; seven-day medication organizer,Home Health,"105,96","85,30",20,USD
+HomeWell,HOM-000397,Digital Body Scale,BMI model; tempered-glass personal scale,Home Health,"110,95","99,10",20,USD
+HomeWell,HOM-000398,Hot Water Bottle,2 litre; rubber heat therapy bottle,Home Health,"119,59","99,38",20,USD
+HomeWell,HOM-000399,Air Humidifier,3 litre; cool-mist room humidifier,Home Health,"126,46","102,69",20,USD
+CareHome,CAR-000400,Electric Heating Pad,40 x 60 cm; adjustable heat therapy pad,Home Health,"137,88","131,28",20,USD
+NutriCore,NUT-000401,Vitamin C,1000 mg 90 tablets; immune support supplement,Supplements,"142,52","119,73",10,USD
+NutriCore,NUT-000402,Vitamin D3,oral spray 15 ml; daily vitamin supplement,Supplements,"154,63","146,49",10,USD
+NutriCore,NUT-000403,Magnesium Complex,powder 200 g; mineral food supplement,Supplements,"163,31","135,95",10,USD
+NutriCore,NUT-000404,Omega-3 Fish Oil,150 ml liquid; EPA and DHA food supplement,Supplements,"170,12","161,34",10,USD
+NutriCore,NUT-000405,Adult Multivitamin,30 effervescent tablets; daily vitamin and mineral supplement,Supplements,"175,30","152,48",10,USD
+SkinHarbor,SKI-000406,Facial Cleansing Gel,travel size 100 ml; gentle daily facial cleanser,Dermocosmetics,"365,57","300,97",20,USD
+AquaDerm,AQU-000407,Moisturizing Cream,200 ml; daily face and body moisturizer,Dermocosmetics,"379,39","301,25",20,USD
+AquaDerm,AQU-000408,Hyaluronic Acid Serum,50 ml; hydrating facial serum,Dermocosmetics,"388,51","319,35",20,USD
+AquaDerm,AQU-000409,Mineral Sunscreen SPF 50+,kids lotion 100 ml; high-protection fragrance-free sunscreen,Dermocosmetics,"395,38","324,78",20,USD
+AquaDerm,AQU-000410,Repairing Lip Balm,twin pack; protective balm for dry lips,Dermocosmetics,"403,58","316,52",20,USD
+SmileGuard,SMI-000411,Fluoride Toothpaste,2 x 75 ml; daily cavity-protection toothpaste,Oral Care,"227,85","203,47",20,TL
+SmileGuard,SMI-000412,Sensitive Toothpaste,travel size 20 ml; toothpaste for sensitive teeth,Oral Care,"231,59","183,46",20,TL
+SmileGuard,SMI-000413,Alcohol-Free Mouthwash,1000 ml; daily fresh-mint mouth rinse,Oral Care,"249,40","229,29",20,TL
+InterCare,INT-000414,Dental Floss,2 x 50 m; waxed dental floss,Oral Care,"250,34","232,17",20,TL
+InterCare,INT-000415,Interdental Brush,mixed size 8 pack; soft interdental cleaning brushes,Oral Care,"260,94","219,28",20,TL
+LittleNest,LIT-000416,Gentle Baby Shampoo,500 ml pump; tear-free baby hair cleanser,Baby Care,"273,68","234,13",20,TL
+LittleNest,LIT-000417,Baby Wet Wipes,12 x 56 wipes; alcohol-free sensitive wipes,Baby Care,"281,88","241,68",20,TL
+LittleNest,LIT-000418,Diaper Rash Cream,150 ml; zinc-oxide protective barrier cream,Baby Care,"292,86","250,99",20,TL
+LittleNest,LIT-000419,Feeding Bottle,330 ml; BPA-free anti-colic bottle,Baby Care,"297,53","279,06",20,TL
+LittleNest,LIT-000420,Silicone Pacifier,18+ months twin pack; orthodontic silicone pacifier,Baby Care,"303,99","269,78",20,TL
+MediPulse,MED-000421,Digital Thermometer,large display; fast-reading digital thermometer,Medical Devices,"1177,90","1002,87",20,TL
+MediPulse,MED-000422,Upper Arm Blood Pressure Monitor,Bluetooth model; automatic home blood-pressure monitor,Medical Devices,"1168,01","1058,02",20,TL
+MediPulse,MED-000423,Pulse Oximeter,Bluetooth model; fingertip oxygen saturation monitor,Medical Devices,"1199,44","1098,50",20,TL
+MediPulse,MED-000424,Nebulizer,low-noise model; compressor nebulizer for home use,Medical Devices,"1174,93","1002,06",20,TL
+MediPulse,MED-000425,Blood Glucose Meter,Bluetooth starter kit; home blood-glucose monitoring device,Medical Devices,"1174,10","1097,32",20,TL
+FirstSure,FIR-000426,Adhesive Bandages,waterproof 30 pack; breathable assorted adhesive strips,First Aid,"359,66","294,70",20,TL
+FirstSure,FIR-000427,Sterile Gauze Pads,10 x 10 cm 10 pack; individually wrapped sterile gauze,First Aid,"369,08","340,71",20,TL
+MediPatch,MED-000428,Medical Paper Tape,5 cm x 5 m; hypoallergenic fixation tape,First Aid,"373,96","323,33",20,TL
+MediPatch,MED-000429,Instant Cold Pack,large; single-use cold therapy pack,First Aid,"382,07","353,57",20,TL
+MediPatch,MED-000430,Antiseptic Skin Spray,200 ml; alcohol-free skin cleansing spray,First Aid,"395,08","333,72",20,TL
+FreshKind,FRE-000431,Anti-Dandruff Shampoo,500 ml pump; daily scalp-care shampoo,Personal Care,"403,98","331,44",20,TL
+FreshKind,FRE-000432,Roll-On Deodorant,twin pack; alcohol-free deodorant,Personal Care,"404,40","320,05",20,TL
+FreshKind,FRE-000433,Hand Sanitizer,500 ml pump; 70 percent alcohol hand cleanser,Personal Care,"407,47","341,73",20,TL
+FreshKind,FRE-000434,Feminine Hygiene Wash,500 ml pump; pH-balanced gentle cleansing wash,Personal Care,"413,77","389,11",20,TL
+CareLine,CAR-000435,Disposable Face Mask,50 pack; three-layer protective face mask,Personal Care,"437,54","353,93",20,TL
+Supporta,SUP-000436,Elastic Knee Support,large; breathable compression knee support,Orthopedic Care,"442,31","384,27",20,TL
+Supporta,SUP-000437,Wrist Brace,universal; adjustable wrist support,Orthopedic Care,"455,98","381,50",20,TL
+Supporta,SUP-000438,Compression Socks,travel pair; graduated compression socks,Orthopedic Care,"464,28","371,90",20,TL
+Supporta,SUP-000439,Lumbar Support Belt,large; adjustable lower-back support,Orthopedic Care,"470,59","420,65",20,TL
+Supporta,SUP-000440,Gel Heel Cushion,large pair; shock-absorbing heel cushions,Orthopedic Care,"463,95","437,49",20,TL
+WellBite,WEL-000441,Electrolyte Tablets,berry 20 tablets; sugar-free hydration tablets,Nutrition,"479,31","451,47",10,TL
+FitBalance,FIT-000442,Protein Powder,unflavored 500 g; whey protein food supplement,Nutrition,"480,58","395,10",10,TL
+FitBalance,FIT-000443,Herbal Tea,fennel 20 bags; caffeine-free herbal infusion,Nutrition,"498,95","432,99",10,TL
+FitBalance,FIT-000444,Sugar-Free Lozenges,berry 24 pack; soothing sugar-free lozenges,Nutrition,"512,06","406,57",10,TL
+FitBalance,FIT-000445,Collagen Drink Mix,powder 300 g; hydrolyzed collagen food supplement,Nutrition,"521,73","498,68",10,TL
+DailyHealth,DAI-000446,Weekly Pill Organizer,travel compact; seven-day medication organizer,Home Health,"529,15","451,18",20,TL
+DailyHealth,DAI-000447,Digital Body Scale,Bluetooth model; tempered-glass personal scale,Home Health,"540,93","494,96",20,TL
+DailyHealth,DAI-000448,Hot Water Bottle,2 litre with cover; rubber heat therapy bottle,Home Health,"548,96","485,69",20,TL
+HomeWell,HOM-000449,Air Humidifier,5 litre; cool-mist room humidifier,Home Health,"553,25","489,12",20,TL
+HomeWell,HOM-000450,Electric Heating Pad,neck and shoulder; adjustable heat therapy pad,Home Health,"558,34","516,63",20,TL
+VitaWell,VIT-000451,Vitamin C,500 mg 60 tablets; immune support supplement,Supplements,"560,05","456,52",10,TL
+VitaWell,VIT-000452,Vitamin D3,1000 IU 90 softgels; daily vitamin supplement,Supplements,"566,34","495,06",10,TL
+VitaWell,VIT-000453,Magnesium Complex,60 tablets; mineral food supplement,Supplements,"567,04","531,61",10,TL
+VitaWell,VIT-000454,Omega-3 Fish Oil,30 softgels; EPA and DHA food supplement,Supplements,"580,17","540,39",10,TL
+VitaWell,VIT-000455,Adult Multivitamin,30 tablets; daily vitamin and mineral supplement,Supplements,"582,04","455,81",10,TL
+SkinHarbor,SKI-000456,Facial Cleansing Gel,200 ml; gentle daily facial cleanser,Dermocosmetics,"789,60","751,08",20,TL
+SkinHarbor,SKI-000457,Moisturizing Cream,50 ml; daily face and body moisturizer,Dermocosmetics,"790,15","722,60",20,TL
+SkinHarbor,SKI-000458,Hyaluronic Acid Serum,15 ml; hydrating facial serum,Dermocosmetics,"819,67","714,20",20,TL
+SkinHarbor,SKI-000459,Mineral Sunscreen SPF 50+,face fluid 50 ml; high-protection fragrance-free sunscreen,Dermocosmetics,"795,40","697,64",20,TL
+SkinHarbor,SKI-000460,Repairing Lip Balm,4.5 g stick; protective balm for dry lips,Dermocosmetics,"801,90","768,82",20,TL
+OralSpring,ORA-000461,Fluoride Toothpaste,75 ml; daily cavity-protection toothpaste,Oral Care,"646,30","605,34",20,TL
+OralSpring,ORA-000462,Sensitive Toothpaste,75 ml; toothpaste for sensitive teeth,Oral Care,"658,93","519,89",20,TL
+SmileGuard,SMI-000463,Alcohol-Free Mouthwash,250 ml; daily fresh-mint mouth rinse,Oral Care,"678,48","639,91",20,TL
+SmileGuard,SMI-000464,Dental Floss,25 m; waxed dental floss,Oral Care,"657,53","604,03",20,TL
+SmileGuard,SMI-000465,Interdental Brush,0.6 mm 6 pack; soft interdental cleaning brushes,Oral Care,"692,16","569,18",20,TL
+Nurtura,NUR-000466,Gentle Baby Shampoo,200 ml; tear-free baby hair cleanser,Baby Care,"683,87","649,64",20,TL
+Nurtura,NUR-000467,Baby Wet Wipes,56 wipes; alcohol-free sensitive wipes,Baby Care,"713,39","638,47",20,TL
+Nurtura,NUR-000468,Diaper Rash Cream,50 ml; zinc-oxide protective barrier cream,Baby Care,"691,38","571,65",20,TL
+Nurtura,NUR-000469,Feeding Bottle,150 ml; BPA-free anti-colic bottle,Baby Care,"702,57","664,47",20,TL
+LittleNest,LIT-000470,Silicone Pacifier,0-6 months twin pack; orthodontic silicone pacifier,Baby Care,"705,29","607,62",20,TL
+VitalTrack,VIT-000471,Digital Thermometer,flexible tip; fast-reading digital thermometer,Medical Devices,"1545,54","1423,96",20,TL
+VitalTrack,VIT-000472,Upper Arm Blood Pressure Monitor,standard cuff; automatic home blood-pressure monitor,Medical Devices,"1583,72","1348,54",20,TL
+VitalTrack,VIT-000473,Pulse Oximeter,basic display; fingertip oxygen saturation monitor,Medical Devices,"1586,50","1456,99",20,TL
+VitalTrack,VIT-000474,Nebulizer,compact model; compressor nebulizer for home use,Medical Devices,"1606,53","1295,35",20,TL
+VitalTrack,VIT-000475,Blood Glucose Meter,meter only; home blood-glucose monitoring device,Medical Devices,"1634,80","1343,74",20,TL
+CareAid,CAR-000476,Adhesive Bandages,20 pack; breathable assorted adhesive strips,First Aid,"786,54","742,59",20,TL
+FirstSure,FIR-000477,Sterile Gauze Pads,5 x 5 cm 10 pack; individually wrapped sterile gauze,First Aid,"771,73","659,07",20,TL
+FirstSure,FIR-000478,Medical Paper Tape,1.25 cm x 5 m; hypoallergenic fixation tape,First Aid,"806,14","772,54",20,TL
+FirstSure,FIR-000479,Instant Cold Pack,small; single-use cold therapy pack,First Aid,"816,17","711,53",20,TL
+FirstSure,FIR-000480,Antiseptic Skin Spray,50 ml; alcohol-free skin cleansing spray,First Aid,"797,66","713,08",20,TL
+DailyPure,DAI-000481,Anti-Dandruff Shampoo,200 ml; daily scalp-care shampoo,Personal Care,"814,13","762,10",20,TL
+DailyPure,DAI-000482,Roll-On Deodorant,50 ml; alcohol-free deodorant,Personal Care,"808,02","755,49",20,TL
+DailyPure,DAI-000483,Hand Sanitizer,50 ml; 70 percent alcohol hand cleanser,Personal Care,"841,10","680,20",20,TL
+FreshKind,FRE-000484,Feminine Hygiene Wash,200 ml; pH-balanced gentle cleansing wash,Personal Care,"843,47","693,66",20,TL
+FreshKind,FRE-000485,Disposable Face Mask,10 pack; three-layer protective face mask,Personal Care,"847,70","761,57",20,TL
+MoveWell,MOV-000486,Elastic Knee Support,small; breathable compression knee support,Orthopedic Care,"44,00","38,91",20,TL
+MoveWell,MOV-000487,Wrist Brace,left small-medium; adjustable wrist support,Orthopedic Care,"52,51","45,92",20,TL
+MoveWell,MOV-000488,Compression Socks,small-medium; graduated compression socks,Orthopedic Care,"61,30","55,08",20,TL
+MoveWell,MOV-000489,Lumbar Support Belt,small; adjustable lower-back support,Orthopedic Care,"69,98","56,52",20,TL
+MoveWell,MOV-000490,Gel Heel Cushion,small pair; shock-absorbing heel cushions,Orthopedic Care,"77,39","71,95",20,TL
+WellBite,WEL-000491,Electrolyte Tablets,lemon 20 tablets; sugar-free hydration tablets,Nutrition,"85,84","75,14",10,TL
+WellBite,WEL-000492,Protein Powder,vanilla 500 g; whey protein food supplement,Nutrition,"94,09","84,70",10,TL
+WellBite,WEL-000493,Herbal Tea,chamomile 20 bags; caffeine-free herbal infusion,Nutrition,"103,27","92,27",10,TL
+WellBite,WEL-000494,Sugar-Free Lozenges,honey-lemon 24 pack; soothing sugar-free lozenges,Nutrition,"110,18","96,73",10,TL
+WellBite,WEL-000495,Collagen Drink Mix,10 sachets; hydrolyzed collagen food supplement,Nutrition,"121,53","112,92",10,TL
+ComfortPlus,COM-000496,Weekly Pill Organizer,morning-evening; seven-day medication organizer,Home Health,"130,88","107,49",20,TL
+ComfortPlus,COM-000497,Digital Body Scale,basic model; tempered-glass personal scale,Home Health,"137,76","115,36",20,TL
+DailyHealth,DAI-000498,Hot Water Bottle,1 litre; rubber heat therapy bottle,Home Health,"143,81","124,08",20,TL
+DailyHealth,DAI-000499,Air Humidifier,1.5 litre; cool-mist room humidifier,Home Health,"153,99","135,09",20,TL
+DailyHealth,DAI-000500,Electric Heating Pad,30 x 40 cm; adjustable heat therapy pad,Home Health,"163,55","142,80",20,TL
+PureLife,PUR-000501,Vitamin C,1000 mg 30 tablets; immune support supplement,Supplements,"172,66","153,19",10,TL
+PureLife,PUR-000502,Vitamin D3,2000 IU 60 softgels; daily vitamin supplement,Supplements,"176,70","163,63",10,TL
+PureLife,PUR-000503,Magnesium Complex,120 tablets; mineral food supplement,Supplements,"187,94","168,96",10,TL
+PureLife,PUR-000504,Omega-3 Fish Oil,60 softgels; EPA and DHA food supplement,Supplements,"192,27","166,68",10,TL
+VitaWell,VIT-000505,Adult Multivitamin,60 tablets; daily vitamin and mineral supplement,Supplements,"203,79","172,68",10,TL
+DermaVale,DER-000506,Facial Cleansing Gel,400 ml; gentle daily facial cleanser,Dermocosmetics,"387,11","303,69",20,TL
+DermaVale,DER-000507,Moisturizing Cream,100 ml; daily face and body moisturizer,Dermocosmetics,"398,47","324,95",20,TL
+DermaVale,DER-000508,Hyaluronic Acid Serum,30 ml; hydrating facial serum,Dermocosmetics,"414,10","392,82",20,TL
+DermaVale,DER-000509,Mineral Sunscreen SPF 50+,family lotion 150 ml; high-protection fragrance-free sunscreen,Dermocosmetics,"424,68","388,46",20,TL
+DermaVale,DER-000510,Repairing Lip Balm,10 ml tube; protective balm for dry lips,Dermocosmetics,"418,85","357,63",20,TL
+Dentiva,DEN-000511,Fluoride Toothpaste,100 ml; daily cavity-protection toothpaste,Oral Care,"253,36","201,87",20,TL
+OralSpring,ORA-000512,Sensitive Toothpaste,100 ml; toothpaste for sensitive teeth,Oral Care,"266,49","210,75",20,TL
+OralSpring,ORA-000513,Alcohol-Free Mouthwash,500 ml; daily fresh-mint mouth rinse,Oral Care,"265,45","254,48",20,TL
+OralSpring,ORA-000514,Dental Floss,50 m; waxed dental floss,Oral Care,"278,36","252,15",20,TL
+OralSpring,ORA-000515,Interdental Brush,0.8 mm 6 pack; soft interdental cleaning brushes,Oral Care,"286,86","229,16",20,TL
+BabyBloom,BAB-000516,Gentle Baby Shampoo,400 ml; tear-free baby hair cleanser,Baby Care,"302,25","244,56",20,TL
+BabyBloom,BAB-000517,Baby Wet Wipes,4 x 56 wipes; alcohol-free sensitive wipes,Baby Care,"300,22","241,30",20,TL
+BabyBloom,BAB-000518,Diaper Rash Cream,100 ml; zinc-oxide protective barrier cream,Baby Care,"317,56","258,25",20,TL
+Nurtura,NUR-000519,Feeding Bottle,250 ml; BPA-free anti-colic bottle,Baby Care,"324,53","306,68",20,TL
+Nurtura,NUR-000520,Silicone Pacifier,6-18 months twin pack; orthodontic silicone pacifier,Baby Care,"336,02","282,50",20,TL
+CareSense,CAR-000521,Digital Thermometer,water-resistant; fast-reading digital thermometer,Medical Devices,"1167,40","1011,16",20,TL
+CareSense,CAR-000522,Upper Arm Blood Pressure Monitor,wide-range cuff; automatic home blood-pressure monitor,Medical Devices,"1217,45","952,74",20,TL
+CareSense,CAR-000523,Pulse Oximeter,rotating OLED display; fingertip oxygen saturation monitor,Medical Devices,"1180,68","1133,05",20,TL
+CareSense,CAR-000524,Nebulizer,adult and child kit; compressor nebulizer for home use,Medical Devices,"1224,15","1060,64",20,TL
+CareSense,CAR-000525,Blood Glucose Meter,starter kit; home blood-glucose monitoring device,Medical Devices,"1250,25","1141,73",20,TL
+CareAid,CAR-000526,Adhesive Bandages,40 pack; breathable assorted adhesive strips,First Aid,"378,64","361,62",20,TL
+CareAid,CAR-000527,Sterile Gauze Pads,7.5 x 7.5 cm 10 pack; individually wrapped sterile gauze,First Aid,"384,83","364,26",20,TL
+CareAid,CAR-000528,Medical Paper Tape,2.5 cm x 5 m; hypoallergenic fixation tape,First Aid,"403,41","376,93",20,TL
+CareAid,CAR-000529,Instant Cold Pack,medium; single-use cold therapy pack,First Aid,"402,73","353,86",20,TL
+CareAid,CAR-000530,Antiseptic Skin Spray,100 ml; alcohol-free skin cleansing spray,First Aid,"419,25","390,29",20,TL
+SoftBalance,SOF-000531,Anti-Dandruff Shampoo,400 ml; daily scalp-care shampoo,Personal Care,"416,06","335,35",20,TL
+SoftBalance,SOF-000532,Roll-On Deodorant,75 ml; alcohol-free deodorant,Personal Care,"420,98","344,22",20,TL
+DailyPure,DAI-000533,Hand Sanitizer,250 ml; 70 percent alcohol hand cleanser,Personal Care,"431,91","376,99",20,TL
+DailyPure,DAI-000534,Feminine Hygiene Wash,300 ml; pH-balanced gentle cleansing wash,Personal Care,"438,60","354,22",20,EUR
+DailyPure,DAI-000535,Disposable Face Mask,25 pack; three-layer protective face mask,Personal Care,"447,81","382,34",20,EUR
+OrthoFlex,ORT-000536,Elastic Knee Support,medium; breathable compression knee support,Orthopedic Care,"468,64","372,20",20,EUR
+OrthoFlex,ORT-000537,Wrist Brace,right small-medium; adjustable wrist support,Orthopedic Care,"478,89","388,26",20,EUR
+OrthoFlex,ORT-000538,Compression Socks,large-extra large; graduated compression socks,Orthopedic Care,"486,16","465,48",20,EUR
+OrthoFlex,ORT-000539,Lumbar Support Belt,medium; adjustable lower-back support,Orthopedic Care,"492,39","415,68",20,EUR
+MoveWell,MOV-000540,Gel Heel Cushion,medium pair; shock-absorbing heel cushions,Orthopedic Care,"486,86","454,94",20,EUR
+ActiveFuel,ACT-000541,Electrolyte Tablets,orange 20 tablets; sugar-free hydration tablets,Nutrition,"503,28","423,23",10,EUR
+ActiveFuel,ACT-000542,Protein Powder,chocolate 500 g; whey protein food supplement,Nutrition,"514,09","407,80",10,EUR
+ActiveFuel,ACT-000543,Herbal Tea,ginger-lemon 20 bags; caffeine-free herbal infusion,Nutrition,"532,88","500,39",10,EUR
+ActiveFuel,ACT-000544,Sugar-Free Lozenges,mint 24 pack; soothing sugar-free lozenges,Nutrition,"533,01","495,07",10,EUR
+ActiveFuel,ACT-000545,Collagen Drink Mix,30 sachets; hydrolyzed collagen food supplement,Nutrition,"529,43","482,56",10,EUR
+CareHome,CAR-000546,Weekly Pill Organizer,four-times-daily; seven-day medication organizer,Home Health,"554,11","487,20",20,EUR
+ComfortPlus,COM-000547,Digital Body Scale,BMI model; tempered-glass personal scale,Home Health,"549,31","444,98",20,EUR
+ComfortPlus,COM-000548,Hot Water Bottle,2 litre; rubber heat therapy bottle,Home Health,"558,20","469,73",20,EUR
+ComfortPlus,COM-000549,Air Humidifier,3 litre; cool-mist room humidifier,Home Health,"571,90","509,42",20,EUR
+ComfortPlus,COM-000550,Electric Heating Pad,40 x 60 cm; adjustable heat therapy pad,Home Health,"582,16","491,84",20,EUR
+BioBalance,BIO-000551,Vitamin C,1000 mg 90 tablets; immune support supplement,Supplements,"600,45","493,25",10,EUR
+BioBalance,BIO-000552,Vitamin D3,oral spray 15 ml; daily vitamin supplement,Supplements,"583,53","479,10",10,EUR
+BioBalance,BIO-000553,Magnesium Complex,powder 200 g; mineral food supplement,Supplements,"599,52","524,23",10,EUR
+PureLife,PUR-000554,Omega-3 Fish Oil,150 ml liquid; EPA and DHA food supplement,Supplements,"619,36","526,22",10,EUR
+PureLife,PUR-000555,Adult Multivitamin,30 effervescent tablets; daily vitamin and mineral supplement,Supplements,"606,06","474,79",10,EUR
+CeraLeaf,CER-000556,Facial Cleansing Gel,travel size 100 ml; gentle daily facial cleanser,Dermocosmetics,"793,64","680,57",20,EUR
+CeraLeaf,CER-000557,Moisturizing Cream,200 ml; daily face and body moisturizer,Dermocosmetics,"813,98","771,29",20,EUR
+CeraLeaf,CER-000558,Hyaluronic Acid Serum,50 ml; hydrating facial serum,Dermocosmetics,"840,86","716,20",20,EUR
+CeraLeaf,CER-000559,Mineral Sunscreen SPF 50+,kids lotion 100 ml; high-protection fragrance-free sunscreen,Dermocosmetics,"846,81","798,17",20,EUR
+CeraLeaf,CER-000560,Repairing Lip Balm,twin pack; protective balm for dry lips,Dermocosmetics,"859,10","673,65",20,EUR
+Dentiva,DEN-000561,Fluoride Toothpaste,2 x 75 ml; daily cavity-protection toothpaste,Oral Care,"686,09","631,21",20,EUR
+Dentiva,DEN-000562,Sensitive Toothpaste,travel size 20 ml; toothpaste for sensitive teeth,Oral Care,"691,10","654,82",20,EUR
+Dentiva,DEN-000563,Alcohol-Free Mouthwash,1000 ml; daily fresh-mint mouth rinse,Oral Care,"694,99","594,85",20,EUR
+Dentiva,DEN-000564,Dental Floss,2 x 50 m; waxed dental floss,Oral Care,"695,19","641,37",20,EUR
+Dentiva,DEN-000565,Interdental Brush,mixed size 8 pack; soft interdental cleaning brushes,Oral Care,"708,90","629,88",20,EUR
+TinyCare,TIN-000566,Gentle Baby Shampoo,500 ml pump; tear-free baby hair cleanser,Baby Care,"696,92","595,92",20,EUR
+TinyCare,TIN-000567,Baby Wet Wipes,12 x 56 wipes; alcohol-free sensitive wipes,Baby Care,"721,13","682,50",20,EUR
+BabyBloom,BAB-000568,Diaper Rash Cream,150 ml; zinc-oxide protective barrier cream,Baby Care,"740,80","683,54",20,EUR
+BabyBloom,BAB-000569,Feeding Bottle,330 ml; BPA-free anti-colic bottle,Baby Care,"755,32","699,76",20,EUR
+BabyBloom,BAB-000570,Silicone Pacifier,18+ months twin pack; orthodontic silicone pacifier,Baby Care,"739,99","586,08",20,EUR
+HealthMeter,HEA-000571,Digital Thermometer,large display; fast-reading digital thermometer,Medical Devices,"1573,15","1387,41",20,EUR
+HealthMeter,HEA-000572,Upper Arm Blood Pressure Monitor,Bluetooth model; automatic home blood-pressure monitor,Medical Devices,"1573,11","1360,89",20,EUR
+HealthMeter,HEA-000573,Pulse Oximeter,Bluetooth model; fingertip oxygen saturation monitor,Medical Devices,"1660,24","1429,72",20,EUR
+HealthMeter,HEA-000574,Nebulizer,low-noise model; compressor nebulizer for home use,Medical Devices,"1622,21","1324,33",20,EUR
+CareSense,CAR-000575,Blood Glucose Meter,Bluetooth starter kit; home blood-glucose monitoring device,Medical Devices,"1619,25","1514,36",20,USD
+SafeHeal,SAF-000576,Adhesive Bandages,waterproof 30 pack; breathable assorted adhesive strips,First Aid,"803,86","659,05",20,USD
+SafeHeal,SAF-000577,Sterile Gauze Pads,10 x 10 cm 10 pack; individually wrapped sterile gauze,First Aid,"821,28","718,95",20,USD
+SafeHeal,SAF-000578,Medical Paper Tape,5 cm x 5 m; hypoallergenic fixation tape,First Aid,"830,06","653,73",20,USD
+SafeHeal,SAF-000579,Instant Cold Pack,large; single-use cold therapy pack,First Aid,"831,12","763,67",20,USD
+SafeHeal,SAF-000580,Antiseptic Skin Spray,200 ml; alcohol-free skin cleansing spray,First Aid,"826,60","710,66",20,USD
+CareLine,CAR-000581,Anti-Dandruff Shampoo,500 ml pump; daily scalp-care shampoo,Personal Care,"825,17","760,98",20,USD
+SoftBalance,SOF-000582,Roll-On Deodorant,twin pack; alcohol-free deodorant,Personal Care,"827,66","668,57",20,USD
+SoftBalance,SOF-000583,Hand Sanitizer,500 ml pump; 70 percent alcohol hand cleanser,Personal Care,"44,03","34,43",20,USD
+SoftBalance,SOF-000584,Feminine Hygiene Wash,500 ml pump; pH-balanced gentle cleansing wash,Personal Care,"53,15","46,29",20,USD
+SoftBalance,SOF-000585,Disposable Face Mask,50 pack; three-layer protective face mask,Personal Care,"61,11","52,56",20,USD
+FlexiCare,FLE-000586,Elastic Knee Support,large; breathable compression knee support,Orthopedic Care,"68,62","54,06",20,USD
+FlexiCare,FLE-000587,Wrist Brace,universal; adjustable wrist support,Orthopedic Care,"79,67","63,39",20,USD
+FlexiCare,FLE-000588,Compression Socks,travel pair; graduated compression socks,Orthopedic Care,"87,59","70,42",20,USD
+OrthoFlex,ORT-000589,Lumbar Support Belt,large; adjustable lower-back support,Orthopedic Care,"94,65","79,23",20,USD
+OrthoFlex,ORT-000590,Gel Heel Cushion,large pair; shock-absorbing heel cushions,Orthopedic Care,"101,00","88,60",20,USD
+NutriDaily,NUT-000591,Electrolyte Tablets,berry 20 tablets; sugar-free hydration tablets,Nutrition,"112,73","94,64",10,USD
+NutriDaily,NUT-000592,Protein Powder,unflavored 500 g; whey protein food supplement,Nutrition,"117,51","91,78",10,USD
+NutriDaily,NUT-000593,Herbal Tea,fennel 20 bags; caffeine-free herbal infusion,Nutrition,"125,64","110,57",10,USD
+NutriDaily,NUT-000594,Sugar-Free Lozenges,berry 24 pack; soothing sugar-free lozenges,Nutrition,"139,69","129,69",10,USD
+NutriDaily,NUT-000595,Collagen Drink Mix,powder 300 g; hydrolyzed collagen food supplement,Nutrition,"148,21","117,71",10,USD
+CareHome,CAR-000596,Weekly Pill Organizer,travel compact; seven-day medication organizer,Home Health,"155,52","133,31",20,USD
+CareHome,CAR-000597,Digital Body Scale,Bluetooth model; tempered-glass personal scale,Home Health,"162,71","128,33",20,USD
+CareHome,CAR-000598,Hot Water Bottle,2 litre with cover; rubber heat therapy bottle,Home Health,"171,61","164,43",20,USD
+CareHome,CAR-000599,Air Humidifier,5 litre; cool-mist room humidifier,Home Health,"180,00","142,64",20,USD
+CareHome,CAR-000600,Electric Heating Pad,neck and shoulder; adjustable heat therapy pad,Home Health,"186,11","146,43",20,USD
+NutriCore,NUT-000601,Vitamin C,500 mg 60 tablets; immune support supplement,Supplements,"190,75","168,07",10,USD
+NutriCore,NUT-000602,Vitamin D3,1000 IU 90 softgels; daily vitamin supplement,Supplements,"201,13","161,10",10,USD
+BioBalance,BIO-000603,Magnesium Complex,60 tablets; mineral food supplement,Supplements,"210,52","167,88",10,USD
+BioBalance,BIO-000604,Omega-3 Fish Oil,30 softgels; EPA and DHA food supplement,Supplements,"221,56","191,49",10,USD
+BioBalance,BIO-000605,Adult Multivitamin,30 tablets; daily vitamin and mineral supplement,Supplements,"225,82","204,06",10,USD
+AquaDerm,AQU-000606,Facial Cleansing Gel,200 ml; gentle daily facial cleanser,Dermocosmetics,"422,19","387,35",20,USD
+AquaDerm,AQU-000607,Moisturizing Cream,50 ml; daily face and body moisturizer,Dermocosmetics,"428,46","336,90",20,USD
+AquaDerm,AQU-000608,Hyaluronic Acid Serum,15 ml; hydrating facial serum,Dermocosmetics,"431,83","404,86",20,USD
+AquaDerm,AQU-000609,Mineral Sunscreen SPF 50+,face fluid 50 ml; high-protection fragrance-free sunscreen,Dermocosmetics,"435,47","397,48",20,USD
+CeraLeaf,CER-000610,Repairing Lip Balm,4.5 g stick; protective balm for dry lips,Dermocosmetics,"449,35","407,15",20,USD
+InterCare,INT-000611,Fluoride Toothpaste,75 ml; daily cavity-protection toothpaste,Oral Care,"281,24","241,30",20,USD
+InterCare,INT-000612,Sensitive Toothpaste,75 ml; toothpaste for sensitive teeth,Oral Care,"285,70","224,92",20,USD
+InterCare,INT-000613,Alcohol-Free Mouthwash,250 ml; daily fresh-mint mouth rinse,Oral Care,"293,24","276,16",20,USD
+InterCare,INT-000614,Dental Floss,25 m; waxed dental floss,Oral Care,"297,13","260,15",20,USD
+InterCare,INT-000615,Interdental Brush,0.6 mm 6 pack; soft interdental cleaning brushes,Oral Care,"311,23","247,71",20,USD
+LittleNest,LIT-000616,Gentle Baby Shampoo,200 ml; tear-free baby hair cleanser,Baby Care,"313,76","280,37",20,TL
+TinyCare,TIN-000617,Baby Wet Wipes,56 wipes; alcohol-free sensitive wipes,Baby Care,"329,49","263,98",20,TL
+TinyCare,TIN-000618,Diaper Rash Cream,50 ml; zinc-oxide protective barrier cream,Baby Care,"337,67","304,08",20,TL
+TinyCare,TIN-000619,Feeding Bottle,150 ml; BPA-free anti-colic bottle,Baby Care,"337,20","274,48",20,TL
+TinyCare,TIN-000620,Silicone Pacifier,0-6 months twin pack; orthodontic silicone pacifier,Baby Care,"353,71","336,07",20,TL
+MediPulse,MED-000621,Digital Thermometer,flexible tip; fast-reading digital thermometer,Medical Devices,"1208,19","1043,23",20,TL
+MediPulse,MED-000622,Upper Arm Blood Pressure Monitor,standard cuff; automatic home blood-pressure monitor,Medical Devices,"1230,50","1155,06",20,TL
+MediPulse,MED-000623,Pulse Oximeter,basic display; fingertip oxygen saturation monitor,Medical Devices,"1254,91","1177,89",20,TL
+HealthMeter,HEA-000624,Nebulizer,compact model; compressor nebulizer for home use,Medical Devices,"1268,22","1042,68",20,TL
+HealthMeter,HEA-000625,Blood Glucose Meter,meter only; home blood-glucose monitoring device,Medical Devices,"1248,00","1181,87",20,TL
+MediPatch,MED-000626,Adhesive Bandages,20 pack; breathable assorted adhesive strips,First Aid,"401,23","337,82",20,TL
+MediPatch,MED-000627,Sterile Gauze Pads,5 x 5 cm 10 pack; individually wrapped sterile gauze,First Aid,"414,00","349,80",20,TL
+MediPatch,MED-000628,Medical Paper Tape,1.25 cm x 5 m; hypoallergenic fixation tape,First Aid,"414,77","356,01",20,TL
+MediPatch,MED-000629,Instant Cold Pack,small; single-use cold therapy pack,First Aid,"436,96","410,94",20,TL
+MediPatch,MED-000630,Antiseptic Skin Spray,50 ml; alcohol-free skin cleansing spray,First Aid,"435,03","413,57",20,TL
+CareLine,CAR-000631,Anti-Dandruff Shampoo,200 ml; daily scalp-care shampoo,Personal Care,"456,65","424,77",20,TL
+CareLine,CAR-000632,Roll-On Deodorant,50 ml; alcohol-free deodorant,Personal Care,"462,01","435,92",20,TL
+CareLine,CAR-000633,Hand Sanitizer,50 ml; 70 percent alcohol hand cleanser,Personal Care,"461,69","420,54",20,TL
+CareLine,CAR-000634,Feminine Hygiene Wash,200 ml; pH-balanced gentle cleansing wash,Personal Care,"471,61","394,74",20,TL
+CareLine,CAR-000635,Disposable Face Mask,10 pack; three-layer protective face mask,Personal Care,"488,96","463,05",20,TL
+Supporta,SUP-000636,Elastic Knee Support,small; breathable compression knee support,Orthopedic Care,"481,98","424,49",20,TL
+Supporta,SUP-000637,Wrist Brace,left small-medium; adjustable wrist support,Orthopedic Care,"485,37","396,03",20,TL
+FlexiCare,FLE-000638,Compression Socks,small-medium; graduated compression socks,Orthopedic Care,"509,57","473,64",20,TL
+FlexiCare,FLE-000639,Lumbar Support Belt,small; adjustable lower-back support,Orthopedic Care,"523,09","434,97",20,TL
+FlexiCare,FLE-000640,Gel Heel Cushion,small pair; shock-absorbing heel cushions,Orthopedic Care,"516,54","454,44",20,TL
+FitBalance,FIT-000641,Electrolyte Tablets,lemon 20 tablets; sugar-free hydration tablets,Nutrition,"529,13","459,34",10,TL
+FitBalance,FIT-000642,Protein Powder,vanilla 500 g; whey protein food supplement,Nutrition,"537,79","497,61",10,TL
+FitBalance,FIT-000643,Herbal Tea,chamomile 20 bags; caffeine-free herbal infusion,Nutrition,"558,73","461,21",10,TL
+FitBalance,FIT-000644,Sugar-Free Lozenges,honey-lemon 24 pack; soothing sugar-free lozenges,Nutrition,"557,71","507,88",10,TL
+NutriDaily,NUT-000645,Collagen Drink Mix,10 sachets; hydrolyzed collagen food supplement,Nutrition,"559,11","512,70",10,TL
+HomeWell,HOM-000646,Weekly Pill Organizer,morning-evening; seven-day medication organizer,Home Health,"563,90","530,90",20,TL
+HomeWell,HOM-000647,Digital Body Scale,basic model; tempered-glass personal scale,Home Health,"578,52","510,07",20,TL
+HomeWell,HOM-000648,Hot Water Bottle,1 litre; rubber heat therapy bottle,Home Health,"583,83","531,26",20,TL
+HomeWell,HOM-000649,Air Humidifier,1.5 litre; cool-mist room humidifier,Home Health,"595,53","489,10",20,TL
+HomeWell,HOM-000650,Electric Heating Pad,30 x 40 cm; adjustable heat therapy pad,Home Health,"608,15","556,12",20,TL
+VitaWell,VIT-000651,Vitamin C,1000 mg 30 tablets; immune support supplement,Supplements,"622,16","487,80",10,TL
+NutriCore,NUT-000652,Vitamin D3,2000 IU 60 softgels; daily vitamin supplement,Supplements,"625,79","596,00",10,TL
+NutriCore,NUT-000653,Magnesium Complex,120 tablets; mineral food supplement,Supplements,"635,55","569,21",10,TL
+NutriCore,NUT-000654,Omega-3 Fish Oil,60 softgels; EPA and DHA food supplement,Supplements,"634,95","498,56",10,TL
+NutriCore,NUT-000655,Adult Multivitamin,60 tablets; daily vitamin and mineral supplement,Supplements,"658,37","630,98",10,TL
+SkinHarbor,SKI-000656,Facial Cleansing Gel,400 ml; gentle daily facial cleanser,Dermocosmetics,"837,25","732,30",20,TL
+SkinHarbor,SKI-000657,Moisturizing Cream,100 ml; daily face and body moisturizer,Dermocosmetics,"830,07","796,60",20,TL
+SkinHarbor,SKI-000658,Hyaluronic Acid Serum,30 ml; hydrating facial serum,Dermocosmetics,"867,53","685,31",20,TL
+AquaDerm,AQU-000659,Mineral Sunscreen SPF 50+,family lotion 150 ml; high-protection fragrance-free sunscreen,Dermocosmetics,"845,75","735,32",20,TL
+AquaDerm,AQU-000660,Repairing Lip Balm,10 ml tube; protective balm for dry lips,Dermocosmetics,"874,17","738,70",20,TL
+SmileGuard,SMI-000661,Fluoride Toothpaste,100 ml; daily cavity-protection toothpaste,Oral Care,"700,67","566,14",20,TL
+SmileGuard,SMI-000662,Sensitive Toothpaste,100 ml; toothpaste for sensitive teeth,Oral Care,"689,41","583,10",20,TL
+SmileGuard,SMI-000663,Alcohol-Free Mouthwash,500 ml; daily fresh-mint mouth rinse,Oral Care,"701,97","606,48",20,TL
+SmileGuard,SMI-000664,Dental Floss,50 m; waxed dental floss,Oral Care,"729,89","589,13",20,TL
+SmileGuard,SMI-000665,Interdental Brush,0.8 mm 6 pack; soft interdental cleaning brushes,Oral Care,"746,20","688,17",20,TL
+LittleNest,LIT-000666,Gentle Baby Shampoo,400 ml; tear-free baby hair cleanser,Baby Care,"720,13","676,86",20,TL
+LittleNest,LIT-000667,Baby Wet Wipes,4 x 56 wipes; alcohol-free sensitive wipes,Baby Care,"727,93","627,48",20,TL
+LittleNest,LIT-000668,Diaper Rash Cream,100 ml; zinc-oxide protective barrier cream,Baby Care,"752,72","683,33",20,TL
+LittleNest,LIT-000669,Feeding Bottle,250 ml; BPA-free anti-colic bottle,Baby Care,"746,54","705,30",20,TL
+LittleNest,LIT-000670,Silicone Pacifier,6-18 months twin pack; orthodontic silicone pacifier,Baby Care,"757,76","663,00",20,TL
+VitalTrack,VIT-000671,Digital Thermometer,water-resistant; fast-reading digital thermometer,Medical Devices,"1597,53","1519,58",20,TL
+VitalTrack,VIT-000672,Upper Arm Blood Pressure Monitor,wide-range cuff; automatic home blood-pressure monitor,Medical Devices,"1609,01","1487,28",20,TL
+MediPulse,MED-000673,Pulse Oximeter,rotating OLED display; fingertip oxygen saturation monitor,Medical Devices,"1605,61","1520,47",20,TL
+MediPulse,MED-000674,Nebulizer,adult and child kit; compressor nebulizer for home use,Medical Devices,"1672,90","1385,78",20,TL
+MediPulse,MED-000675,Blood Glucose Meter,starter kit; home blood-glucose monitoring device,Medical Devices,"1643,31","1308,02",20,TL
+FirstSure,FIR-000676,Adhesive Bandages,40 pack; breathable assorted adhesive strips,First Aid,"828,24","738,62",20,TL
+FirstSure,FIR-000677,Sterile Gauze Pads,7.5 x 7.5 cm 10 pack; individually wrapped sterile gauze,First Aid,"839,38","789,49",20,TL
+FirstSure,FIR-000678,Medical Paper Tape,2.5 cm x 5 m; hypoallergenic fixation tape,First Aid,"839,57","678,86",20,TL
+FirstSure,FIR-000679,Instant Cold Pack,medium; single-use cold therapy pack,First Aid,"842,44","714,01",20,TL
+MediPatch,MED-000680,Antiseptic Skin Spray,100 ml; alcohol-free skin cleansing spray,First Aid,"45,72","39,02",20,TL
+FreshKind,FRE-000681,Anti-Dandruff Shampoo,400 ml; daily scalp-care shampoo,Personal Care,"52,71","46,31",20,TL
+FreshKind,FRE-000682,Roll-On Deodorant,75 ml; alcohol-free deodorant,Personal Care,"60,47","55,03",20,TL
+FreshKind,FRE-000683,Hand Sanitizer,250 ml; 70 percent alcohol hand cleanser,Personal Care,"68,85","63,62",20,TL
+FreshKind,FRE-000684,Feminine Hygiene Wash,300 ml; pH-balanced gentle cleansing wash,Personal Care,"76,85","71,86",20,TL
+FreshKind,FRE-000685,Disposable Face Mask,25 pack; three-layer protective face mask,Personal Care,"87,94","73,76",20,TL
+MoveWell,MOV-000686,Elastic Knee Support,medium; breathable compression knee support,Orthopedic Care,"96,24","84,98",20,TL
+Supporta,SUP-000687,Wrist Brace,right small-medium; adjustable wrist support,Orthopedic Care,"104,09","91,42",20,TL
+Supporta,SUP-000688,Compression Socks,large-extra large; graduated compression socks,Orthopedic Care,"109,31","88,45",20,TL
+Supporta,SUP-000689,Lumbar Support Belt,medium; adjustable lower-back support,Orthopedic Care,"117,83","103,08",20,TL
+Supporta,SUP-000690,Gel Heel Cushion,medium pair; shock-absorbing heel cushions,Orthopedic Care,"126,32","100,48",20,TL
+WellBite,WEL-000691,Electrolyte Tablets,orange 20 tablets; sugar-free hydration tablets,Nutrition,"137,93","117,32",10,TL
+WellBite,WEL-000692,Protein Powder,chocolate 500 g; whey protein food supplement,Nutrition,"142,08","124,74",10,TL
+WellBite,WEL-000693,Herbal Tea,ginger-lemon 20 bags; caffeine-free herbal infusion,Nutrition,"156,28","141,94",10,TL
+FitBalance,FIT-000694,Sugar-Free Lozenges,mint 24 pack; soothing sugar-free lozenges,Nutrition,"162,04","129,47",10,TL
+FitBalance,FIT-000695,Collagen Drink Mix,30 sachets; hydrolyzed collagen food supplement,Nutrition,"172,05","161,07",10,TL
+DailyHealth,DAI-000696,Weekly Pill Organizer,four-times-daily; seven-day medication organizer,Home Health,"180,37","152,30",20,TL
+DailyHealth,DAI-000697,Digital Body Scale,BMI model; tempered-glass personal scale,Home Health,"190,64","161,77",20,TL
+DailyHealth,DAI-000698,Hot Water Bottle,2 litre; rubber heat therapy bottle,Home Health,"200,11","177,46",20,TL
+DailyHealth,DAI-000699,Air Humidifier,3 litre; cool-mist room humidifier,Home Health,"199,15","162,91",20,TL
+DailyHealth,DAI-000700,Electric Heating Pad,40 x 60 cm; adjustable heat therapy pad,Home Health,"213,39","187,13",20,TL
+VitaWell,VIT-000701,Vitamin C,1000 mg 90 tablets; immune support supplement,Supplements,"216,82","169,30",10,TL
+VitaWell,VIT-000702,Vitamin D3,oral spray 15 ml; daily vitamin supplement,Supplements,"226,85","182,07",10,TL
+VitaWell,VIT-000703,Magnesium Complex,powder 200 g; mineral food supplement,Supplements,"242,17","201,77",10,TL
+VitaWell,VIT-000704,Omega-3 Fish Oil,150 ml liquid; EPA and DHA food supplement,Supplements,"250,78","209,82",10,TL
+VitaWell,VIT-000705,Adult Multivitamin,30 effervescent tablets; daily vitamin and mineral supplement,Supplements,"248,55","223,32",10,TL
+DermaVale,DER-000706,Facial Cleansing Gel,travel size 100 ml; gentle daily facial cleanser,Dermocosmetics,"452,21","431,86",20,TL
+DermaVale,DER-000707,Moisturizing Cream,200 ml; daily face and body moisturizer,Dermocosmetics,"460,30","425,73",20,TL
+SkinHarbor,SKI-000708,Hyaluronic Acid Serum,50 ml; hydrating facial serum,Dermocosmetics,"451,84","417,43",20,TL
+SkinHarbor,SKI-000709,Mineral Sunscreen SPF 50+,kids lotion 100 ml; high-protection fragrance-free sunscreen,Dermocosmetics,"471,63","420,86",20,TL
+SkinHarbor,SKI-000710,Repairing Lip Balm,twin pack; protective balm for dry lips,Dermocosmetics,"471,00","394,53",20,TL
+OralSpring,ORA-000711,Fluoride Toothpaste,2 x 75 ml; daily cavity-protection toothpaste,Oral Care,"310,39","251,39",20,TL
+OralSpring,ORA-000712,Sensitive Toothpaste,travel size 20 ml; toothpaste for sensitive teeth,Oral Care,"310,45","294,00",20,TL
+OralSpring,ORA-000713,Alcohol-Free Mouthwash,1000 ml; daily fresh-mint mouth rinse,Oral Care,"312,62","275,99",20,TL
+OralSpring,ORA-000714,Dental Floss,2 x 50 m; waxed dental floss,Oral Care,"329,46","315,21",20,TL
+SmileGuard,SMI-000715,Interdental Brush,mixed size 8 pack; soft interdental cleaning brushes,Oral Care,"336,38","319,36",20,TL
+Nurtura,NUR-000716,Gentle Baby Shampoo,500 ml pump; tear-free baby hair cleanser,Baby Care,"345,30","329,22",20,TL
+Nurtura,NUR-000717,Baby Wet Wipes,12 x 56 wipes; alcohol-free sensitive wipes,Baby Care,"351,39","284,21",20,TL
+Nurtura,NUR-000718,Diaper Rash Cream,150 ml; zinc-oxide protective barrier cream,Baby Care,"357,29","322,47",20,TL
+Nurtura,NUR-000719,Feeding Bottle,330 ml; BPA-free anti-colic bottle,Baby Care,"375,03","337,36",20,TL
+Nurtura,NUR-000720,Silicone Pacifier,18+ months twin pack; orthodontic silicone pacifier,Baby Care,"382,08","333,91",20,TL
+CareSense,CAR-000721,Digital Thermometer,large display; fast-reading digital thermometer,Medical Devices,"1258,53","1019,52",20,TL
+VitalTrack,VIT-000722,Upper Arm Blood Pressure Monitor,Bluetooth model; automatic home blood-pressure monitor,Medical Devices,"1234,67","1129,89",20,TL
+VitalTrack,VIT-000723,Pulse Oximeter,Bluetooth model; fingertip oxygen saturation monitor,Medical Devices,"1250,39","1052,61",20,TL
+VitalTrack,VIT-000724,Nebulizer,low-noise model; compressor nebulizer for home use,Medical Devices,"1236,24","1151,62",20,TL
+VitalTrack,VIT-000725,Blood Glucose Meter,Bluetooth starter kit; home blood-glucose monitoring device,Medical Devices,"1242,66","1076,26",20,TL
+CareAid,CAR-000726,Adhesive Bandages,waterproof 30 pack; breathable assorted adhesive strips,First Aid,"439,32","409,55",20,TL
+CareAid,CAR-000727,Sterile Gauze Pads,10 x 10 cm 10 pack; individually wrapped sterile gauze,First Aid,"429,93","342,13",20,TL
+CareAid,CAR-000728,Medical Paper Tape,5 cm x 5 m; hypoallergenic fixation tape,First Aid,"434,77","400,17",20,TL
+FirstSure,FIR-000729,Instant Cold Pack,large; single-use cold therapy pack,First Aid,"449,09","392,12",20,TL
+FirstSure,FIR-000730,Antiseptic Skin Spray,200 ml; alcohol-free skin cleansing spray,First Aid,"452,34","356,09",20,TL
+DailyPure,DAI-000731,Anti-Dandruff Shampoo,500 ml pump; daily scalp-care shampoo,Personal Care,"461,84","403,98",20,TL
+DailyPure,DAI-000732,Roll-On Deodorant,twin pack; alcohol-free deodorant,Personal Care,"487,73","452,30",20,TL
+DailyPure,DAI-000733,Hand Sanitizer,500 ml pump; 70 percent alcohol hand cleanser,Personal Care,"488,80","457,18",20,TL
+DailyPure,DAI-000734,Feminine Hygiene Wash,500 ml pump; pH-balanced gentle cleansing wash,Personal Care,"506,71","443,73",20,TL
+DailyPure,DAI-000735,Disposable Face Mask,50 pack; three-layer protective face mask,Personal Care,"506,76","472,07",20,TL
+MoveWell,MOV-000736,Elastic Knee Support,large; breathable compression knee support,Orthopedic Care,"518,70","426,80",20,TL
+MoveWell,MOV-000737,Wrist Brace,universal; adjustable wrist support,Orthopedic Care,"516,73","489,45",20,TL
+MoveWell,MOV-000738,Compression Socks,travel pair; graduated compression socks,Orthopedic Care,"534,84","421,79",20,TL
+MoveWell,MOV-000739,Lumbar Support Belt,large; adjustable lower-back support,Orthopedic Care,"544,47","457,94",20,EUR
+MoveWell,MOV-000740,Gel Heel Cushion,large pair; shock-absorbing heel cushions,Orthopedic Care,"545,36","475,92",20,EUR
+ActiveFuel,ACT-000741,Electrolyte Tablets,berry 20 tablets; sugar-free hydration tablets,Nutrition,"555,76","499,54",10,EUR
+ActiveFuel,ACT-000742,Protein Powder,unflavored 500 g; whey protein food supplement,Nutrition,"550,53","528,39",10,EUR
+WellBite,WEL-000743,Herbal Tea,fennel 20 bags; caffeine-free herbal infusion,Nutrition,"582,57","506,97",10,EUR
+WellBite,WEL-000744,Sugar-Free Lozenges,berry 24 pack; soothing sugar-free lozenges,Nutrition,"570,03","547,11",10,EUR
+WellBite,WEL-000745,Collagen Drink Mix,powder 300 g; hydrolyzed collagen food supplement,Nutrition,"578,05","469,70",10,EUR
+ComfortPlus,COM-000746,Weekly Pill Organizer,travel compact; seven-day medication organizer,Home Health,"595,36","512,35",20,EUR
+ComfortPlus,COM-000747,Digital Body Scale,Bluetooth model; tempered-glass personal scale,Home Health,"606,39","522,40",20,EUR
+ComfortPlus,COM-000748,Hot Water Bottle,2 litre with cover; rubber heat therapy bottle,Home Health,"626,74","597,38",20,EUR
+ComfortPlus,COM-000749,Air Humidifier,5 litre; cool-mist room humidifier,Home Health,"630,31","523,24",20,EUR
+DailyHealth,DAI-000750,Electric Heating Pad,neck and shoulder; adjustable heat therapy pad,Home Health,"623,29","491,33",20,EUR
+PureLife,PUR-000751,Vitamin C,500 mg 60 tablets; immune support supplement,Supplements,"643,59","577,36",10,EUR
+PureLife,PUR-000752,Vitamin D3,1000 IU 90 softgels; daily vitamin supplement,Supplements,"639,69","526,87",10,EUR
+PureLife,PUR-000753,Magnesium Complex,60 tablets; mineral food supplement,Supplements,"662,35","572,28",10,EUR
+PureLife,PUR-000754,Omega-3 Fish Oil,30 softgels; EPA and DHA food supplement,Supplements,"653,93","537,12",10,EUR
+PureLife,PUR-000755,Adult Multivitamin,30 tablets; daily vitamin and mineral supplement,Supplements,"680,34","587,17",10,EUR
+CeraLeaf,CER-000756,Facial Cleansing Gel,200 ml; gentle daily facial cleanser,Dermocosmetics,"851,51","796,65",20,EUR
+DermaVale,DER-000757,Moisturizing Cream,50 ml; daily face and body moisturizer,Dermocosmetics,"865,22","704,79",20,EUR
+DermaVale,DER-000758,Hyaluronic Acid Serum,15 ml; hydrating facial serum,Dermocosmetics,"859,51","695,79",20,EUR
+DermaVale,DER-000759,Mineral Sunscreen SPF 50+,face fluid 50 ml; high-protection fragrance-free sunscreen,Dermocosmetics,"899,31","714,88",20,EUR
+DermaVale,DER-000760,Repairing Lip Balm,4.5 g stick; protective balm for dry lips,Dermocosmetics,"914,74","752,60",20,EUR
+Dentiva,DEN-000761,Fluoride Toothpaste,75 ml; daily cavity-protection toothpaste,Oral Care,"705,97","617,27",20,EUR
+Dentiva,DEN-000762,Sensitive Toothpaste,75 ml; toothpaste for sensitive teeth,Oral Care,"727,50","588,01",20,EUR
+Dentiva,DEN-000763,Alcohol-Free Mouthwash,250 ml; daily fresh-mint mouth rinse,Oral Care,"753,27","591,09",20,EUR
+OralSpring,ORA-000764,Dental Floss,25 m; waxed dental floss,Oral Care,"748,33","688,63",20,EUR
+OralSpring,ORA-000765,Interdental Brush,0.6 mm 6 pack; soft interdental cleaning brushes,Oral Care,"749,35","641,56",20,EUR
+BabyBloom,BAB-000766,Gentle Baby Shampoo,200 ml; tear-free baby hair cleanser,Baby Care,"755,98","659,73",20,EUR
+BabyBloom,BAB-000767,Baby Wet Wipes,56 wipes; alcohol-free sensitive wipes,Baby Care,"765,17","614,28",20,EUR
+BabyBloom,BAB-000768,Diaper Rash Cream,50 ml; zinc-oxide protective barrier cream,Baby Care,"797,34","629,96",20,EUR
+BabyBloom,BAB-000769,Feeding Bottle,150 ml; BPA-free anti-colic bottle,Baby Care,"784,29","671,23",20,EUR
+BabyBloom,BAB-000770,Silicone Pacifier,0-6 months twin pack; orthodontic silicone pacifier,Baby Care,"784,66","620,29",20,EUR
+CareSense,CAR-000771,Digital Thermometer,flexible tip; fast-reading digital thermometer,Medical Devices,"1651,60","1525,51",20,EUR
+CareSense,CAR-000772,Upper Arm Blood Pressure Monitor,standard cuff; automatic home blood-pressure monitor,Medical Devices,"1668,69","1539,71",20,EUR
+CareSense,CAR-000773,Pulse Oximeter,basic display; fingertip oxygen saturation monitor,Medical Devices,"1677,35","1404,96",20,EUR
+CareSense,CAR-000774,Nebulizer,compact model; compressor nebulizer for home use,Medical Devices,"1677,66","1539,40",20,EUR
+CareSense,CAR-000775,Blood Glucose Meter,meter only; home blood-glucose monitoring device,Medical Devices,"1711,06","1338,83",20,EUR
+SafeHeal,SAF-000776,Adhesive Bandages,20 pack; breathable assorted adhesive strips,First Aid,"843,78","705,59",20,EUR
+SafeHeal,SAF-000777,Sterile Gauze Pads,5 x 5 cm 10 pack; individually wrapped sterile gauze,First Aid,"46,09","38,26",20,EUR
+CareAid,CAR-000778,Medical Paper Tape,1.25 cm x 5 m; hypoallergenic fixation tape,First Aid,"52,31","42,62",20,EUR
+CareAid,CAR-000779,Instant Cold Pack,small; single-use cold therapy pack,First Aid,"63,11","52,71",20,EUR
+CareAid,CAR-000780,Antiseptic Skin Spray,50 ml; alcohol-free skin cleansing spray,First Aid,"69,51","56,20",20,USD
+SoftBalance,SOF-000781,Anti-Dandruff Shampoo,200 ml; daily scalp-care shampoo,Personal Care,"77,48","67,56",20,USD
+SoftBalance,SOF-000782,Roll-On Deodorant,50 ml; alcohol-free deodorant,Personal Care,"85,13","74,51",20,USD
+SoftBalance,SOF-000783,Hand Sanitizer,50 ml; 70 percent alcohol hand cleanser,Personal Care,"94,53","89,73",20,USD
+SoftBalance,SOF-000784,Feminine Hygiene Wash,200 ml; pH-balanced gentle cleansing wash,Personal Care,"103,45","95,25",20,USD
+DailyPure,DAI-000785,Disposable Face Mask,10 pack; three-layer protective face mask,Personal Care,"113,35","102,55",20,USD
+OrthoFlex,ORT-000786,Elastic Knee Support,small; breathable compression knee support,Orthopedic Care,"119,68","96,50",20,USD
+OrthoFlex,ORT-000787,Wrist Brace,left small-medium; adjustable wrist support,Orthopedic Care,"126,00","105,19",20,USD
+OrthoFlex,ORT-000788,Compression Socks,small-medium; graduated compression socks,Orthopedic Care,"137,34","112,77",20,USD
+OrthoFlex,ORT-000789,Lumbar Support Belt,small; adjustable lower-back support,Orthopedic Care,"144,73","115,89",20,USD
+OrthoFlex,ORT-000790,Gel Heel Cushion,small pair; shock-absorbing heel cushions,Orthopedic Care,"150,46","135,24",20,USD
+NutriDaily,NUT-000791,Electrolyte Tablets,lemon 20 tablets; sugar-free hydration tablets,Nutrition,"161,65","143,56",10,USD
+ActiveFuel,ACT-000792,Protein Powder,vanilla 500 g; whey protein food supplement,Nutrition,"168,88","155,60",10,USD
+ActiveFuel,ACT-000793,Herbal Tea,chamomile 20 bags; caffeine-free herbal infusion,Nutrition,"182,17","163,95",10,USD
+ActiveFuel,ACT-000794,Sugar-Free Lozenges,honey-lemon 24 pack; soothing sugar-free lozenges,Nutrition,"186,86","158,69",10,USD
+ActiveFuel,ACT-000795,Collagen Drink Mix,10 sachets; hydrolyzed collagen food supplement,Nutrition,"197,60","186,18",10,USD
+CareHome,CAR-000796,Weekly Pill Organizer,morning-evening; seven-day medication organizer,Home Health,"201,08","173,13",20,USD
+CareHome,CAR-000797,Digital Body Scale,basic model; tempered-glass personal scale,Home Health,"213,87","196,77",20,USD
+CareHome,CAR-000798,Hot Water Bottle,1 litre; rubber heat therapy bottle,Home Health,"219,46","171,38",20,USD
+ComfortPlus,COM-000799,Air Humidifier,1.5 litre; cool-mist room humidifier,Home Health,"228,78","211,70",20,USD
+ComfortPlus,COM-000800,Electric Heating Pad,30 x 40 cm; adjustable heat therapy pad,Home Health,"237,28","226,94",20,USD
+BioBalance,BIO-000801,Vitamin C,1000 mg 30 tablets; immune support supplement,Supplements,"245,63","219,70",10,USD
+BioBalance,BIO-000802,Vitamin D3,2000 IU 60 softgels; daily vitamin supplement,Supplements,"251,83","202,89",10,USD
+BioBalance,BIO-000803,Magnesium Complex,120 tablets; mineral food supplement,Supplements,"267,70","212,95",10,USD
+BioBalance,BIO-000804,Omega-3 Fish Oil,60 softgels; EPA and DHA food supplement,Supplements,"271,38","215,69",10,USD
+BioBalance,BIO-000805,Adult Multivitamin,60 tablets; daily vitamin and mineral supplement,Supplements,"275,96","222,40",10,USD
+CeraLeaf,CER-000806,Facial Cleansing Gel,400 ml; gentle daily facial cleanser,Dermocosmetics,"462,09","381,65",20,USD
+CeraLeaf,CER-000807,Moisturizing Cream,100 ml; daily face and body moisturizer,Dermocosmetics,"486,42","457,07",20,USD
+CeraLeaf,CER-000808,Hyaluronic Acid Serum,30 ml; hydrating facial serum,Dermocosmetics,"486,84","386,97",20,USD
+CeraLeaf,CER-000809,Mineral Sunscreen SPF 50+,family lotion 150 ml; high-protection fragrance-free sunscreen,Dermocosmetics,"490,21","413,91",20,USD
+CeraLeaf,CER-000810,Repairing Lip Balm,10 ml tube; protective balm for dry lips,Dermocosmetics,"496,90","396,82",20,USD
+InterCare,INT-000811,Fluoride Toothpaste,100 ml; daily cavity-protection toothpaste,Oral Care,"332,76","282,58",20,USD
+InterCare,INT-000812,Sensitive Toothpaste,100 ml; toothpaste for sensitive teeth,Oral Care,"337,33","273,93",20,USD
+Dentiva,DEN-000813,Alcohol-Free Mouthwash,500 ml; daily fresh-mint mouth rinse,Oral Care,"352,09","297,05",20,USD
+Dentiva,DEN-000814,Dental Floss,50 m; waxed dental floss,Oral Care,"345,59","315,73",20,USD
+Dentiva,DEN-000815,Interdental Brush,0.8 mm 6 pack; soft interdental cleaning brushes,Oral Care,"353,99","335,70",20,USD
+TinyCare,TIN-000816,Gentle Baby Shampoo,400 ml; tear-free baby hair cleanser,Baby Care,"370,62","295,79",20,USD
+TinyCare,TIN-000817,Baby Wet Wipes,4 x 56 wipes; alcohol-free sensitive wipes,Baby Care,"387,46","355,65",20,USD
+TinyCare,TIN-000818,Diaper Rash Cream,100 ml; zinc-oxide protective barrier cream,Baby Care,"394,21","361,44",20,USD
+TinyCare,TIN-000819,Feeding Bottle,250 ml; BPA-free anti-colic bottle,Baby Care,"386,91","308,92",20,USD
+BabyBloom,BAB-000820,Silicone Pacifier,6-18 months twin pack; orthodontic silicone pacifier,Baby Care,"397,61","367,25",20,USD
+HealthMeter,HEA-000821,Digital Thermometer,water-resistant; fast-reading digital thermometer,Medical Devices,"1279,54","1099,04",20,TL
+HealthMeter,HEA-000822,Upper Arm Blood Pressure Monitor,wide-range cuff; automatic home blood-pressure monitor,Medical Devices,"1274,19","1050,84",20,TL
+HealthMeter,HEA-000823,Pulse Oximeter,rotating OLED display; fingertip oxygen saturation monitor,Medical Devices,"1283,63","1026,02",20,TL
+HealthMeter,HEA-000824,Nebulizer,adult and child kit; compressor nebulizer for home use,Medical Devices,"1314,85","1147,52",20,TL
+HealthMeter,HEA-000825,Blood Glucose Meter,starter kit; home blood-glucose monitoring device,Medical Devices,"1268,83","1186,86",20,TL
+MediPatch,MED-000826,Adhesive Bandages,40 pack; breathable assorted adhesive strips,First Aid,"444,50","410,04",20,TL
+SafeHeal,SAF-000827,Sterile Gauze Pads,7.5 x 7.5 cm 10 pack; individually wrapped sterile gauze,First Aid,"453,72","391,44",20,TL
+SafeHeal,SAF-000828,Medical Paper Tape,2.5 cm x 5 m; hypoallergenic fixation tape,First Aid,"473,50","410,58",20,TL
+SafeHeal,SAF-000829,Instant Cold Pack,medium; single-use cold therapy pack,First Aid,"482,45","395,79",20,TL
+SafeHeal,SAF-000830,Antiseptic Skin Spray,100 ml; alcohol-free skin cleansing spray,First Aid,"476,30","425,88",20,TL
+CareLine,CAR-000831,Anti-Dandruff Shampoo,400 ml; daily scalp-care shampoo,Personal Care,"499,48","447,52",20,TL
+CareLine,CAR-000832,Roll-On Deodorant,75 ml; alcohol-free deodorant,Personal Care,"513,32","430,58",20,TL
+CareLine,CAR-000833,Hand Sanitizer,250 ml; 70 percent alcohol hand cleanser,Personal Care,"501,73","478,49",20,TL
+SoftBalance,SOF-000834,Feminine Hygiene Wash,300 ml; pH-balanced gentle cleansing wash,Personal Care,"527,71","419,34",20,TL
+SoftBalance,SOF-000835,Disposable Face Mask,25 pack; three-layer protective face mask,Personal Care,"531,40","492,01",20,TL
+FlexiCare,FLE-000836,Elastic Knee Support,medium; breathable compression knee support,Orthopedic Care,"546,16","447,37",20,TL
+FlexiCare,FLE-000837,Wrist Brace,right small-medium; adjustable wrist support,Orthopedic Care,"540,04","502,37",20,TL
+FlexiCare,FLE-000838,Compression Socks,large-extra large; graduated compression socks,Orthopedic Care,"561,86","457,10",20,TL
+FlexiCare,FLE-000839,Lumbar Support Belt,medium; adjustable lower-back support,Orthopedic Care,"562,66","480,02",20,TL
+FlexiCare,FLE-000840,Gel Heel Cushion,medium pair; shock-absorbing heel cushions,Orthopedic Care,"566,25","530,18",20,TL
+NutriDaily,NUT-000841,Electrolyte Tablets,orange 20 tablets; sugar-free hydration tablets,Nutrition,"576,78","484,59",10,TL
+NutriDaily,NUT-000842,Protein Powder,chocolate 500 g; whey protein food supplement,Nutrition,"588,41","546,05",10,TL
+NutriDaily,NUT-000843,Herbal Tea,ginger-lemon 20 bags; caffeine-free herbal infusion,Nutrition,"601,95","538,87",10,TL
+NutriDaily,NUT-000844,Sugar-Free Lozenges,mint 24 pack; soothing sugar-free lozenges,Nutrition,"590,92","513,15",10,TL
+NutriDaily,NUT-000845,Collagen Drink Mix,30 sachets; hydrolyzed collagen food supplement,Nutrition,"602,31","510,84",10,TL
+HomeWell,HOM-000846,Weekly Pill Organizer,four-times-daily; seven-day medication organizer,Home Health,"627,86","529,67",20,TL
+HomeWell,HOM-000847,Digital Body Scale,BMI model; tempered-glass personal scale,Home Health,"623,27","543,67",20,TL
+CareHome,CAR-000848,Hot Water Bottle,2 litre; rubber heat therapy bottle,Home Health,"647,63","507,78",20,TL
+CareHome,CAR-000849,Air Humidifier,3 litre; cool-mist room humidifier,Home Health,"660,09","614,95",20,TL
+CareHome,CAR-000850,Electric Heating Pad,40 x 60 cm; adjustable heat therapy pad,Home Health,"655,79","545,64",20,TL
+NutriCore,NUT-000851,Vitamin C,1000 mg 90 tablets; immune support supplement,Supplements,"669,75","641,79",10,TL
+NutriCore,NUT-000852,Vitamin D3,oral spray 15 ml; daily vitamin supplement,Supplements,"670,20","535,57",10,TL
+NutriCore,NUT-000853,Magnesium Complex,powder 200 g; mineral food supplement,Supplements,"687,87","591,59",10,TL
+NutriCore,NUT-000854,Omega-3 Fish Oil,150 ml liquid; EPA and DHA food supplement,Supplements,"702,47","613,66",10,TL
+BioBalance,BIO-000855,Adult Multivitamin,30 effervescent tablets; daily vitamin and mineral supplement,Supplements,"685,29","615,57",10,TL
+AquaDerm,AQU-000856,Facial Cleansing Gel,travel size 100 ml; gentle daily facial cleanser,Dermocosmetics,"879,66","772,08",20,TL
+AquaDerm,AQU-000857,Moisturizing Cream,200 ml; daily face and body moisturizer,Dermocosmetics,"906,78","739,11",20,TL
+AquaDerm,AQU-000858,Hyaluronic Acid Serum,50 ml; hydrating facial serum,Dermocosmetics,"919,59","878,84",20,TL
+AquaDerm,AQU-000859,Mineral Sunscreen SPF 50+,kids lotion 100 ml; high-protection fragrance-free sunscreen,Dermocosmetics,"917,28","871,66",20,TL
+AquaDerm,AQU-000860,Repairing Lip Balm,twin pack; protective balm for dry lips,Dermocosmetics,"914,48","743,06",20,TL
+SmileGuard,SMI-000861,Fluoride Toothpaste,2 x 75 ml; daily cavity-protection toothpaste,Oral Care,"755,13","639,10",20,TL
+InterCare,INT-000862,Sensitive Toothpaste,travel size 20 ml; toothpaste for sensitive teeth,Oral Care,"740,25","684,60",20,TL
+InterCare,INT-000863,Alcohol-Free Mouthwash,1000 ml; daily fresh-mint mouth rinse,Oral Care,"767,36","707,41",20,TL
+InterCare,INT-000864,Dental Floss,2 x 50 m; waxed dental floss,Oral Care,"778,10","672,23",20,TL
+InterCare,INT-000865,Interdental Brush,mixed size 8 pack; soft interdental cleaning brushes,Oral Care,"770,65","702,23",20,TL
+LittleNest,LIT-000866,Gentle Baby Shampoo,500 ml pump; tear-free baby hair cleanser,Baby Care,"789,21","673,38",20,TL
+LittleNest,LIT-000867,Baby Wet Wipes,12 x 56 wipes; alcohol-free sensitive wipes,Baby Care,"808,92","671,70",20,TL
+LittleNest,LIT-000868,Diaper Rash Cream,150 ml; zinc-oxide protective barrier cream,Baby Care,"786,78","629,29",20,TL
+TinyCare,TIN-000869,Feeding Bottle,330 ml; BPA-free anti-colic bottle,Baby Care,"807,39","700,16",20,TL
+TinyCare,TIN-000870,Silicone Pacifier,18+ months twin pack; orthodontic silicone pacifier,Baby Care,"829,32","781,56",20,TL
+MediPulse,MED-000871,Digital Thermometer,large display; fast-reading digital thermometer,Medical Devices,"1712,38","1567,08",20,TL
+MediPulse,MED-000872,Upper Arm Blood Pressure Monitor,Bluetooth model; automatic home blood-pressure monitor,Medical Devices,"1649,32","1445,49",20,TL
+MediPulse,MED-000873,Pulse Oximeter,Bluetooth model; fingertip oxygen saturation monitor,Medical Devices,"1672,24","1386,26",20,TL
+MediPulse,MED-000874,Nebulizer,low-noise model; compressor nebulizer for home use,Medical Devices,"911,87","836,92",20,TL
+MediPulse,MED-000875,Blood Glucose Meter,Bluetooth starter kit; home blood-glucose monitoring device,Medical Devices,"924,93","796,49",20,TL
+MediPatch,MED-000876,Adhesive Bandages,waterproof 30 pack; breathable assorted adhesive strips,First Aid,"60,55","57,33",20,TL
+MediPatch,MED-000877,Sterile Gauze Pads,10 x 10 cm 10 pack; individually wrapped sterile gauze,First Aid,"70,80","59,29",20,TL
+MediPatch,MED-000878,Medical Paper Tape,5 cm x 5 m; hypoallergenic fixation tape,First Aid,"79,47","69,38",20,TL
+MediPatch,MED-000879,Instant Cold Pack,large; single-use cold therapy pack,First Aid,"88,74","84,39",20,TL
+MediPatch,MED-000880,Antiseptic Skin Spray,200 ml; alcohol-free skin cleansing spray,First Aid,"96,12","88,74",20,TL
+FreshKind,FRE-000881,Anti-Dandruff Shampoo,500 ml pump; daily scalp-care shampoo,Personal Care,"103,05","96,06",20,TL
+FreshKind,FRE-000882,Roll-On Deodorant,twin pack; alcohol-free deodorant,Personal Care,"112,21","95,72",20,TL
+CareLine,CAR-000883,Hand Sanitizer,500 ml pump; 70 percent alcohol hand cleanser,Personal Care,"118,40","98,85",20,TL
+CareLine,CAR-000884,Feminine Hygiene Wash,500 ml pump; pH-balanced gentle cleansing wash,Personal Care,"128,20","100,56",20,TL
+CareLine,CAR-000885,Disposable Face Mask,50 pack; three-layer protective face mask,Personal Care,"134,00","122,76",20,TL
+Supporta,SUP-000886,Elastic Knee Support,large; breathable compression knee support,Orthopedic Care,"146,28","115,26",20,TL
+Supporta,SUP-000887,Wrist Brace,universal; adjustable wrist support,Orthopedic Care,"155,64","122,88",20,TL
+Supporta,SUP-000888,Compression Socks,travel pair; graduated compression socks,Orthopedic Care,"160,46","133,87",20,TL
+Supporta,SUP-000889,Lumbar Support Belt,large; adjustable lower-back support,Orthopedic Care,"168,67","153,58",20,TL
+FlexiCare,FLE-000890,Gel Heel Cushion,large pair; shock-absorbing heel cushions,Orthopedic Care,"175,39","163,59",20,TL
+FitBalance,FIT-000891,Electrolyte Tablets,berry 20 tablets; sugar-free hydration tablets,Nutrition,"186,31","151,54",10,TL
+FitBalance,FIT-000892,Protein Powder,unflavored 500 g; whey protein food supplement,Nutrition,"199,15","182,98",10,TL
+FitBalance,FIT-000893,Herbal Tea,fennel 20 bags; caffeine-free herbal infusion,Nutrition,"207,98","195,18",10,TL
+FitBalance,FIT-000894,Sugar-Free Lozenges,berry 24 pack; soothing sugar-free lozenges,Nutrition,"207,61","164,34",10,TL
+FitBalance,FIT-000895,Collagen Drink Mix,powder 300 g; hydrolyzed collagen food supplement,Nutrition,"215,86","183,55",10,TL
+DailyHealth,DAI-000896,Weekly Pill Organizer,travel compact; seven-day medication organizer,Home Health,"228,86","201,62",20,TL
+HomeWell,HOM-000897,Digital Body Scale,Bluetooth model; tempered-glass personal scale,Home Health,"232,83","201,46",20,TL
+HomeWell,HOM-000898,Hot Water Bottle,2 litre with cover; rubber heat therapy bottle,Home Health,"249,70","235,96",20,TL
+HomeWell,HOM-000899,Air Humidifier,5 litre; cool-mist room humidifier,Home Health,"255,45","201,58",20,TL
+HomeWell,HOM-000900,Electric Heating Pad,neck and shoulder; adjustable heat therapy pad,Home Health,"258,32","231,78",20,TL
+VitaWell,VIT-000901,Vitamin C,500 mg 60 tablets; immune support supplement,Supplements,"275,53","221,66",10,TL
+VitaWell,VIT-000902,Vitamin D3,1000 IU 90 softgels; daily vitamin supplement,Supplements,"282,35","232,81",10,TL
+VitaWell,VIT-000903,Magnesium Complex,60 tablets; mineral food supplement,Supplements,"284,91","258,78",10,TL
+NutriCore,NUT-000904,Omega-3 Fish Oil,30 softgels; EPA and DHA food supplement,Supplements,"292,18","243,74",10,TL
+NutriCore,NUT-000905,Adult Multivitamin,30 tablets; daily vitamin and mineral supplement,Supplements,"297,18","261,44",10,TL
+SkinHarbor,SKI-000906,Facial Cleansing Gel,200 ml; gentle daily facial cleanser,Dermocosmetics,"500,64","455,97",20,TL
+SkinHarbor,SKI-000907,Moisturizing Cream,50 ml; daily face and body moisturizer,Dermocosmetics,"511,92","491,08",20,TL
+SkinHarbor,SKI-000908,Hyaluronic Acid Serum,15 ml; hydrating facial serum,Dermocosmetics,"507,79","396,60",20,TL
+SkinHarbor,SKI-000909,Mineral Sunscreen SPF 50+,face fluid 50 ml; high-protection fragrance-free sunscreen,Dermocosmetics,"508,82","457,72",20,TL
+SkinHarbor,SKI-000910,Repairing Lip Balm,4.5 g stick; protective balm for dry lips,Dermocosmetics,"531,96","461,32",20,TL
+SmileGuard,SMI-000911,Fluoride Toothpaste,75 ml; daily cavity-protection toothpaste,Oral Care,"351,84","284,51",20,TL
+SmileGuard,SMI-000912,Sensitive Toothpaste,75 ml; toothpaste for sensitive teeth,Oral Care,"365,82","331,68",20,TL
+SmileGuard,SMI-000913,Alcohol-Free Mouthwash,250 ml; daily fresh-mint mouth rinse,Oral Care,"379,54","344,30",20,TL
+SmileGuard,SMI-000914,Dental Floss,25 m; waxed dental floss,Oral Care,"378,26","347,16",20,TL
+SmileGuard,SMI-000915,Interdental Brush,0.6 mm 6 pack; soft interdental cleaning brushes,Oral Care,"383,70","353,10",20,TL
+Nurtura,NUR-000916,Gentle Baby Shampoo,200 ml; tear-free baby hair cleanser,Baby Care,"389,35","354,27",20,TL
+Nurtura,NUR-000917,Baby Wet Wipes,56 wipes; alcohol-free sensitive wipes,Baby Care,"409,88","371,15",20,TL
+LittleNest,LIT-000918,Diaper Rash Cream,50 ml; zinc-oxide protective barrier cream,Baby Care,"419,96","402,04",20,TL
+LittleNest,LIT-000919,Feeding Bottle,150 ml; BPA-free anti-colic bottle,Baby Care,"430,74","352,30",20,TL
+LittleNest,LIT-000920,Silicone Pacifier,0-6 months twin pack; orthodontic silicone pacifier,Baby Care,"426,29","389,98",20,TL
+VitalTrack,VIT-000921,Digital Thermometer,flexible tip; fast-reading digital thermometer,Medical Devices,"1294,90","1027,87",20,TL
+VitalTrack,VIT-000922,Upper Arm Blood Pressure Monitor,standard cuff; automatic home blood-pressure monitor,Medical Devices,"1286,79","1098,96",20,TL
+VitalTrack,VIT-000923,Pulse Oximeter,basic display; fingertip oxygen saturation monitor,Medical Devices,"1310,80","1172,58",20,TL
+VitalTrack,VIT-000924,Nebulizer,compact model; compressor nebulizer for home use,Medical Devices,"1306,35","1253,15",20,TL
+MediPulse,MED-000925,Blood Glucose Meter,meter only; home blood-glucose monitoring device,Medical Devices,"1346,34","1146,73",20,TL
+FirstSure,FIR-000926,Adhesive Bandages,20 pack; breathable assorted adhesive strips,First Aid,"468,95","413,26",20,TL
+FirstSure,FIR-000927,Sterile Gauze Pads,5 x 5 cm 10 pack; individually wrapped sterile gauze,First Aid,"483,62","432,73",20,TL
+FirstSure,FIR-000928,Medical Paper Tape,1.25 cm x 5 m; hypoallergenic fixation tape,First Aid,"485,94","431,24",20,TL
+FirstSure,FIR-000929,Instant Cold Pack,small; single-use cold therapy pack,First Aid,"505,65","395,80",20,TL
+FirstSure,FIR-000930,Antiseptic Skin Spray,50 ml; alcohol-free skin cleansing spray,First Aid,"515,53","437,16",20,TL
+DailyPure,DAI-000931,Anti-Dandruff Shampoo,200 ml; daily scalp-care shampoo,Personal Care,"523,95","430,31",20,TL
+FreshKind,FRE-000932,Roll-On Deodorant,50 ml; alcohol-free deodorant,Personal Care,"526,80","440,28",20,TL
+FreshKind,FRE-000933,Hand Sanitizer,50 ml; 70 percent alcohol hand cleanser,Personal Care,"545,48","494,04",20,TL
+FreshKind,FRE-000934,Feminine Hygiene Wash,200 ml; pH-balanced gentle cleansing wash,Personal Care,"538,37","441,25",20,TL
+FreshKind,FRE-000935,Disposable Face Mask,10 pack; three-layer protective face mask,Personal Care,"546,81","454,74",20,TL
+MoveWell,MOV-000936,Elastic Knee Support,small; breathable compression knee support,Orthopedic Care,"551,79","490,98",20,TL
+MoveWell,MOV-000937,Wrist Brace,left small-medium; adjustable wrist support,Orthopedic Care,"573,35","455,01",20,TL
+MoveWell,MOV-000938,Compression Socks,small-medium; graduated compression socks,Orthopedic Care,"588,50","550,24",20,TL
+Supporta,SUP-000939,Lumbar Support Belt,small; adjustable lower-back support,Orthopedic Care,"591,52","480,80",20,TL
+Supporta,SUP-000940,Gel Heel Cushion,small pair; shock-absorbing heel cushions,Orthopedic Care,"585,24","497,39",20,TL
+WellBite,WEL-000941,Electrolyte Tablets,lemon 20 tablets; sugar-free hydration tablets,Nutrition,"615,61","550,51",10,TL
+WellBite,WEL-000942,Protein Powder,vanilla 500 g; whey protein food supplement,Nutrition,"608,99","556,09",10,TL
+WellBite,WEL-000943,Herbal Tea,chamomile 20 bags; caffeine-free herbal infusion,Nutrition,"608,79","507,54",10,TL
+WellBite,WEL-000944,Sugar-Free Lozenges,honey-lemon 24 pack; soothing sugar-free lozenges,Nutrition,"637,23","570,43",10,EUR
+WellBite,WEL-000945,Collagen Drink Mix,10 sachets; hydrolyzed collagen food supplement,Nutrition,"653,78","611,29",10,EUR
+DailyHealth,DAI-000946,Weekly Pill Organizer,morning-evening; seven-day medication organizer,Home Health,"655,66","626,77",20,EUR
+DailyHealth,DAI-000947,Digital Body Scale,basic model; tempered-glass personal scale,Home Health,"660,70","619,45",20,EUR
+DailyHealth,DAI-000948,Hot Water Bottle,1 litre; rubber heat therapy bottle,Home Health,"673,51","614,51",20,EUR
+DailyHealth,DAI-000949,Air Humidifier,1.5 litre; cool-mist room humidifier,Home Health,"665,72","621,58",20,EUR
+DailyHealth,DAI-000950,Electric Heating Pad,30 x 40 cm; adjustable heat therapy pad,Home Health,"672,43","629,47",20,EUR
+PureLife,PUR-000951,Vitamin C,1000 mg 30 tablets; immune support supplement,Supplements,"696,71","596,35",10,EUR
+PureLife,PUR-000952,Vitamin D3,2000 IU 60 softgels; daily vitamin supplement,Supplements,"686,01","549,69",10,EUR
+VitaWell,VIT-000953,Magnesium Complex,120 tablets; mineral food supplement,Supplements,"688,21","601,20",10,EUR
+VitaWell,VIT-000954,Omega-3 Fish Oil,60 softgels; EPA and DHA food supplement,Supplements,"711,97","657,80",10,EUR
+VitaWell,VIT-000955,Adult Multivitamin,60 tablets; daily vitamin and mineral supplement,Supplements,"710,32","637,63",10,EUR
+DermaVale,DER-000956,Facial Cleansing Gel,400 ml; gentle daily facial cleanser,Dermocosmetics,"896,78","782,51",20,EUR
+DermaVale,DER-000957,Moisturizing Cream,100 ml; daily face and body moisturizer,Dermocosmetics,"935,93","761,93",20,EUR
+DermaVale,DER-000958,Hyaluronic Acid Serum,30 ml; hydrating facial serum,Dermocosmetics,"906,55","844,89",20,EUR
+DermaVale,DER-000959,Mineral Sunscreen SPF 50+,family lotion 150 ml; high-protection fragrance-free sunscreen,Dermocosmetics,"918,01","829,22",20,EUR
+SkinHarbor,SKI-000960,Repairing Lip Balm,10 ml tube; protective balm for dry lips,Dermocosmetics,"939,05","732,58",20,EUR
+OralSpring,ORA-000961,Fluoride Toothpaste,100 ml; daily cavity-protection toothpaste,Oral Care,"757,14","625,29",20,EUR
+OralSpring,ORA-000962,Sensitive Toothpaste,100 ml; toothpaste for sensitive teeth,Oral Care,"781,88","672,59",20,EUR
+OralSpring,ORA-000963,Alcohol-Free Mouthwash,500 ml; daily fresh-mint mouth rinse,Oral Care,"769,23","732,96",20,EUR
+OralSpring,ORA-000964,Dental Floss,50 m; waxed dental floss,Oral Care,"811,18","704,57",20,EUR
+OralSpring,ORA-000965,Interdental Brush,0.8 mm 6 pack; soft interdental cleaning brushes,Oral Care,"819,56","671,47",20,EUR
+BabyBloom,BAB-000966,Gentle Baby Shampoo,400 ml; tear-free baby hair cleanser,Baby Care,"829,16","779,26",20,EUR
+Nurtura,NUR-000967,Baby Wet Wipes,4 x 56 wipes; alcohol-free sensitive wipes,Baby Care,"823,35","675,14",20,EUR
+Nurtura,NUR-000968,Diaper Rash Cream,100 ml; zinc-oxide protective barrier cream,Baby Care,"823,10","700,18",20,EUR
+Nurtura,NUR-000969,Feeding Bottle,250 ml; BPA-free anti-colic bottle,Baby Care,"849,24","718,30",20,EUR
+Nurtura,NUR-000970,Silicone Pacifier,6-18 months twin pack; orthodontic silicone pacifier,Baby Care,"827,93","698,48",20,EUR
+CareSense,CAR-000971,Digital Thermometer,water-resistant; fast-reading digital thermometer,Medical Devices,"877,80","789,61",20,EUR
+CareSense,CAR-000972,Upper Arm Blood Pressure Monitor,wide-range cuff; automatic home blood-pressure monitor,Medical Devices,"925,13","769,92",20,EUR
+CareSense,CAR-000973,Pulse Oximeter,rotating OLED display; fingertip oxygen saturation monitor,Medical Devices,"898,12","727,07",20,EUR
+VitalTrack,VIT-000974,Nebulizer,adult and child kit; compressor nebulizer for home use,Medical Devices,"940,65","816,96",20,EUR
+VitalTrack,VIT-000975,Blood Glucose Meter,starter kit; home blood-glucose monitoring device,Medical Devices,"941,81","791,48",20,EUR
+CareAid,CAR-000976,Adhesive Bandages,40 pack; breathable assorted adhesive strips,First Aid,"86,85","77,72",20,EUR
+CareAid,CAR-000977,Sterile Gauze Pads,7.5 x 7.5 cm 10 pack; individually wrapped sterile gauze,First Aid,"92,87","79,73",20,EUR
+CareAid,CAR-000978,Medical Paper Tape,2.5 cm x 5 m; hypoallergenic fixation tape,First Aid,"104,82","90,24",20,EUR
+CareAid,CAR-000979,Instant Cold Pack,medium; single-use cold therapy pack,First Aid,"113,13","105,50",20,EUR
+CareAid,CAR-000980,Antiseptic Skin Spray,100 ml; alcohol-free skin cleansing spray,First Aid,"122,70","103,86",20,EUR
+DailyPure,DAI-000981,Anti-Dandruff Shampoo,400 ml; daily scalp-care shampoo,Personal Care,"129,63","109,74",20,EUR
+DailyPure,DAI-000982,Roll-On Deodorant,75 ml; alcohol-free deodorant,Personal Care,"134,30","111,76",20,EUR
+DailyPure,DAI-000983,Hand Sanitizer,250 ml; 70 percent alcohol hand cleanser,Personal Care,"148,21","128,32",20,EUR
+DailyPure,DAI-000984,Feminine Hygiene Wash,300 ml; pH-balanced gentle cleansing wash,Personal Care,"149,84","125,53",20,EUR
+DailyPure,DAI-000985,Disposable Face Mask,25 pack; three-layer protective face mask,Personal Care,"159,47","139,25",20,USD
+OrthoFlex,ORT-000986,Elastic Knee Support,medium; breathable compression knee support,Orthopedic Care,"169,07","150,52",20,USD
+OrthoFlex,ORT-000987,Wrist Brace,right small-medium; adjustable wrist support,Orthopedic Care,"177,23","166,22",20,USD
+MoveWell,MOV-000988,Compression Socks,large-extra large; graduated compression socks,Orthopedic Care,"188,39","154,55",20,USD
+MoveWell,MOV-000989,Lumbar Support Belt,medium; adjustable lower-back support,Orthopedic Care,"196,83","156,00",20,USD
+MoveWell,MOV-000990,Gel Heel Cushion,medium pair; shock-absorbing heel cushions,Orthopedic Care,"205,62","162,40",20,USD
+ActiveFuel,ACT-000991,Electrolyte Tablets,orange 20 tablets; sugar-free hydration tablets,Nutrition,"210,33","193,87",10,USD
+ActiveFuel,ACT-000992,Protein Powder,chocolate 500 g; whey protein food supplement,Nutrition,"216,54","201,02",10,USD
+ActiveFuel,ACT-000993,Herbal Tea,ginger-lemon 20 bags; caffeine-free herbal infusion,Nutrition,"233,78","219,65",10,USD
+ActiveFuel,ACT-000994,Sugar-Free Lozenges,mint 24 pack; soothing sugar-free lozenges,Nutrition,"233,17","186,77",10,USD
+WellBite,WEL-000995,Collagen Drink Mix,30 sachets; hydrolyzed collagen food supplement,Nutrition,"248,53","208,09",10,USD
+ComfortPlus,COM-000996,Weekly Pill Organizer,four-times-daily; seven-day medication organizer,Home Health,"259,16","224,37",20,USD
+ComfortPlus,COM-000997,Digital Body Scale,BMI model; tempered-glass personal scale,Home Health,"258,47","201,91",20,USD
+ComfortPlus,COM-000998,Hot Water Bottle,2 litre; rubber heat therapy bottle,Home Health,"267,02","235,06",20,USD
+ComfortPlus,COM-000999,Air Humidifier,3 litre; cool-mist room humidifier,Home Health,"276,49","248,95",20,USD
+ComfortPlus,COM-001000,Electric Heating Pad,40 x 60 cm; adjustable heat therapy pad,Home Health,"283,39","237,68",20,USD
