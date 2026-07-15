@@ -138,7 +138,7 @@ public class JdbcVendorPriceReportRepository implements VendorPriceReportReposit
         if (filter.logic() != null) {
             return filter.conditions().stream()
                     .map(child -> "(" + filterSql(child, plan, parameters, counter, having) + ")")
-                    .collect(java.util.stream.Collectors.joining(" " + filter.logic().name() + " "));
+                    .collect(joining(" " + filter.logic().name() + " "));
         }
         val expression = having
                 ? metricSql(plan.metricsByAlias().get(filter.metricAlias()))
@@ -177,10 +177,15 @@ public class JdbcVendorPriceReportRepository implements VendorPriceReportReposit
                 val value = convert(filter.valueType(), filter.field().apiName(), filter.value());
                 parameters.addValue(parameter, value);
                 yield expression + " " + sqlOperator(filter.operator()) + " :" + parameter
-                        + (filter.operator() == FilterOperator.LIKE || filter.operator() == FilterOperator.ILIKE
-                        ? " ESCAPE '\\\\'" : "");
+                        + patternEscapeClause(filter.operator());
             }
         };
+    }
+
+    static String patternEscapeClause(FilterOperator operator) {
+        return operator == FilterOperator.LIKE || operator == FilterOperator.ILIKE
+                ? " ESCAPE E'\\\\'"
+                : "";
     }
 
     private void appendOrderBy(StringBuilder sql, ReportQueryPlan plan) {

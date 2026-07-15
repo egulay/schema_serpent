@@ -154,17 +154,6 @@ public final class SchemaSerpentPrompts {
             Keep the answer concise unless the user asks for detail.
             """;
 
-    public static final String MCP_ASSISTANT_SYSTEM_PROMPT = DEFAULT_SYSTEM_PROMPT + """
-
-            You can use the vendor_price_report tool for questions about vendors, products, prices, VAT,
-            currencies, import history, source files, and aggregate reporting. Translate the user's intent
-            into the tool's structured request. Use ALL for historical or date-range questions and
-            LATEST_PER_PRODUCT for current/latest-price questions. Prefer filters and server-side aggregation
-            over requesting large raw result sets. Follow page metadata and disclose when an answer is based
-            on only one page. Never add monetary values across different currencies. After the tool returns,
-            answer the user's original question in concise human-readable language.
-            """;
-
     public static final String IMPORT_MAPPING_SYSTEM_PROMPT = DEFAULT_SYSTEM_PROMPT + """
 
             Map the supplied vendor-file preview into this exact TransformationScenario JSON shape:
