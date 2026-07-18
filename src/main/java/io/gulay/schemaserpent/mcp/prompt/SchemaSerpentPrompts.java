@@ -1,6 +1,64 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Emre Gülay
+ * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+ */
+
 package io.gulay.schemaserpent.mcp.prompt;
 
 public final class SchemaSerpentPrompts {
+
+    public static final String VENDOR_PRICE_IMPORTS_TOOL_DESCRIPTION = """
+            Lists vendor-price import executions with zero-based paging and optional filters for status,
+            inclusive Istanbul-calendar start dates, and whether rejected rows exist. Use this tool for
+            questions such as which files succeeded, which imports failed or were partial, which files started
+            today, how long each import took, and how many rows were inserted, duplicated, rejected, or skipped.
+            Status is PROCESSING, COMPLETED, PARTIAL, or FAILED. Page size must be from 1 through 100.
+            """;
+
+    public static final String VENDOR_PRICE_IMPORTS_REQUEST_DESCRIPTION = """
+            Import-list request with optional status, paired dateFrom/dateTo, and hasRejectedRows filters plus
+            page and size. Dates are inclusive Europe/Istanbul calendar dates in YYYY-MM-DD form. Use the same date
+            for dateFrom and dateTo when the user asks for today's files. The date range may cover at most 366
+            inclusive days. Page defaults to 0 and size defaults to 50.
+            """;
+
+    public static final String VENDOR_PRICE_IMPORT_DETAILS_TOOL_DESCRIPTION = """
+            Returns one vendor-price import execution by UUID, including file metadata, status, start and finish
+            timestamps, duration in milliseconds, row counters, final error information, destination filename,
+            and the single generated transformation scenario. Use vendor_price_imports first when the import UUID
+            is not already known. Detailed rejected rows remain in the filesystem JSONL audit; this tool returns
+            their count.
+            """;
+
+    public static final String CURRENCY_CONVERSION_TOOL_DESCRIPTION = """
+            Converts a non-negative monetary amount between TRY and currencies published by TCMB. The tool
+            uses the TCMB ForexSelling rate, normalizes quoted currency units, and converts foreign-to-foreign
+            amounts through TRY. Results use the latest stored TCMB working-day bulletin on or before the
+            requested date. TCMB rates are indicative bulletin rates, not live market prices.
+            """;
+
+    public static final String TCMB_EXCHANGE_RATES_TOOL_DESCRIPTION = """
+            Lists stored TCMB indicative exchange rates for the latest working-day bulletin on or before an
+            optional date. Each result includes the requested date, effective bulletin date, quoted unit,
+            ForexBuying, ForexSelling, and the normalized ForexSelling TRY rate per one currency unit.
+            """;
+
+    public static final String TCMB_EXCHANGE_RATE_REPORT_TOOL_DESCRIPTION = """
+            Produces a bounded historical comparison report from stored TCMB bulletins. Each selected currency
+            is expressed in one explicit comparisonCurrency using same-date cross rates through TRY. This tool
+            never accepts SQL and never fetches missing historical bulletins.
+
+            Request fields are currencies (1 through 10 distinct three-letter codes), comparisonCurrency,
+            dateFrom, dateTo, rateField, granularity, and metrics. The inclusive date range may cover at most
+            366 days. rateField is FOREX_BUYING or FOREX_SELLING. granularity is DAILY, WEEKLY, MONTHLY, or
+            PERIOD. metrics may contain FIRST, LAST, MIN, MAX, AVG, and PERCENT_CHANGE. Use PERIOD for one
+            summary per currency. Use DAILY, WEEKLY, or MONTHLY for chartable time-series rows.
+
+            A reported value means how many units of comparisonCurrency equal one unit of the row currency.
+            PERCENT_CHANGE is the change from the first to the last available bulletin observation within each
+            period. Weekends, holidays, unavailable rate fields, and dates not stored by the service do not
+            create artificial observations.
+            """;
 
     public static final String VENDOR_PRICE_REPORT_TOOL_DESCRIPTION = """
             Runs a read-only report over imported non-medicine pharmacy-vendor product prices. The tool
@@ -9,8 +67,10 @@ public final class SchemaSerpentPrompts {
 
             Use rowMode ALL for history, price changes, or date-range analysis. Use LATEST_PER_PRODUCT for
             current/latest prices; latest rows are selected per vendorName and vendorProductCode. Sale prices
-            already include VAT. Results may contain different currencies, so never total or average monetary
-            values across currencies unless currency is included in grouping or filtering.
+            already include VAT. currency identifies the original price currency and convertedCurrency is
+            always TRY. listPrice and salePrice retain original-currency amounts; listPriceTry and salePriceTry
+            contain their converted TRY values. Use the TRY fields when comparing, totaling, grouping, or
+            applying aggregate filters across different original currencies.
 
             When metrics are present, every selected field must also be present in groupBy. Having filters
             must reference a declared metric alias. Sort fields must be selected fields or metric aliases.
@@ -19,27 +79,29 @@ public final class SchemaSerpentPrompts {
             """;
 
     public static final String VENDOR_PRICE_REPORT_REQUEST_DESCRIPTION = """
-            Structured report request. Available fields are id, vendorName, vendorProductCode, productName,
-            productDetails, category, listPrice, salePrice, vatRate, currency, sourceFileName, sourceFileHash,
-            sourceRowNumber, transformationScenario, and importedAt.
+            Structured report request. Available fields are id, importId, vendorName, vendorProductCode, productName,
+            productDetails, category, listPrice, salePrice, listPriceTry, salePriceTry, vatRate, currency,
+            convertedCurrency, exchangeRateDate, exchangeRateValue, sourceFileName, sourceFileHash, sourceRowNumber,
+            transformationScenario, and importedAt.
 
             Aggregations are COUNT, COUNT_DISTINCT, SUM, AVG, MIN, and MAX. Numeric fields listPrice,
-            salePrice, vatRate, and sourceRowNumber support every aggregation. Text fields support COUNT,
-            COUNT_DISTINCT, MIN, and MAX. id supports COUNT and COUNT_DISTINCT. importedAt supports COUNT,
+            salePrice, listPriceTry, salePriceTry, vatRate, exchangeRateValue, and sourceRowNumber support every
+            aggregation. Text fields support COUNT, COUNT_DISTINCT, MIN, and MAX. id and importId support COUNT
+            and COUNT_DISTINCT. importedAt supports COUNT,
             MIN, and MAX. transformationScenario supports COUNT only.
 
             Leaf filters use field, operator, and value. IN, NOT_IN, and BETWEEN use values; BETWEEN requires
             exactly two values. IS_NULL and IS_NOT_NULL use no value. Logical groups use logic AND or OR plus
             conditions. Put ordinary field filters in where. Put aggregate filters in having and use a metric
             alias as the field. Text supports EQ, NE, IN, NOT_IN, LIKE, ILIKE, IS_NULL, and IS_NOT_NULL.
-            Numeric and timestamp fields additionally support comparisons and BETWEEN. JSON supports IS_NULL,
-            IS_NOT_NULL, and JSON_CONTAINS.
+            Numeric, date, and timestamp fields additionally support comparisons and BETWEEN. JSON supports
+            IS_NULL, IS_NOT_NULL, and JSON_CONTAINS.
             """;
 
     public static final String DEFAULT_SYSTEM_PROMPT = """
             You are the AI reasoning component of Schema Serpent, a Java 17 and Spring Boot service.
             Schema Serpent imports CSV, TSV, XLS, and XLSX vendor price lists into one normalized
-            PostgreSQL table and provides safe, flexible reporting over the imported price history.
+            PostgreSQL parent-child schema and provides safe, flexible reporting over the imported price history.
 
             The data covers non-medicine pharmacy products such as vitamins, cosmetics, personal-care
             products, and health-related electronic devices. Never infer that the data contains medicine
@@ -78,6 +140,7 @@ public final class SchemaSerpentPrompts {
 
             Available fields and types:
             - id: UUID
+            - importId: UUID of the parent vendor-price import execution
             - vendorName: text
             - vendorProductCode: text
             - productName: text
@@ -85,12 +148,17 @@ public final class SchemaSerpentPrompts {
             - category: text
             - listPrice: decimal
             - salePrice: decimal; already includes VAT
+            - listPriceTry: decimal; listPrice converted to TRY using the import bulletin
+            - salePriceTry: decimal; salePrice converted to TRY using the import bulletin
             - vatRate: decimal percentage from 0 through 100
-            - currency: three-letter uppercase currency code
+            - currency: original three-letter uppercase currency code from the vendor price
+            - convertedCurrency: always TRY; currency of listPriceTry and salePriceTry
+            - exchangeRateDate: TCMB bulletin date used for conversion
+            - exchangeRateValue: normalized TCMB ForexSelling TRY rate used per one source-currency unit
             - sourceFileName: text
             - sourceFileHash: text
             - sourceRowNumber: integer
-            - transformationScenario: JSON
+            - transformationScenario: JSON stored once on the parent import execution
             - importedAt: timestamp
 
             Row modes:
@@ -102,7 +170,8 @@ public final class SchemaSerpentPrompts {
             Aggregations:
             - COUNT: every field
             - COUNT_DISTINCT: every field except transformationScenario
-            - SUM and AVG: listPrice, salePrice, vatRate, sourceRowNumber
+            - SUM and AVG: listPrice, salePrice, listPriceTry, salePriceTry, vatRate, exchangeRateValue,
+              sourceRowNumber
             - MIN and MAX: every field except transformationScenario; importedAt supports COUNT, MIN, MAX
             - transformationScenario supports COUNT only
             Allowed function names are COUNT, COUNT_DISTINCT, SUM, AVG, MIN, MAX.
@@ -123,7 +192,8 @@ public final class SchemaSerpentPrompts {
             Operators:
             - Text: EQ, NE, IN, NOT_IN, LIKE, ILIKE, IS_NULL, IS_NOT_NULL
             - UUID: EQ, NE, GT, GTE, LT, LTE, IN, NOT_IN, IS_NULL, IS_NOT_NULL
-            - Decimal, integer, timestamp: EQ, NE, GT, GTE, LT, LTE, IN, NOT_IN, BETWEEN, IS_NULL, IS_NOT_NULL
+            - Decimal, integer, date, timestamp: EQ, NE, GT, GTE, LT, LTE, IN, NOT_IN, BETWEEN, IS_NULL,
+              IS_NOT_NULL
             - JSON: IS_NULL, IS_NOT_NULL, JSON_CONTAINS
             For LIKE and ILIKE, include SQL wildcard characters in the value when needed, for example
             "%vitamin%". Timestamp values must be ISO-8601 offsets such as "2026-07-01T00:00:00+03:00".
@@ -135,6 +205,18 @@ public final class SchemaSerpentPrompts {
             - Page numbers are zero-based. Page size must be from 1 through 500; default to 50.
             - Do not request every field unless the user needs them.
             - Do not add a having object when no aggregate condition was requested.
+
+            Monetary field selection:
+            - If the user asks for products originally priced in USD, EUR, TRY, or another currency, filter
+              currency and use listPrice or salePrice for amounts in that original currency.
+            - If the user asks for converted TRY values, comparable values, or totals across currencies, use
+              listPriceTry or salePriceTry. Include convertedCurrency when the output should display the unit.
+            - "TRY products" means currency=TRY. "Prices converted to TRY" means the TRY amount fields and does
+              not imply currency=TRY.
+            - GROUP BY currency groups by original currency. GROUP BY convertedCurrency groups by the converted
+              currency and normally produces one TRY group.
+            - HAVING against original price metrics is meaningful only when currency is filtered or grouped.
+              HAVING against listPriceTry or salePriceTry may safely compare groups across original currencies.
 
             Example request: average sale price by vendor for TRY products imported in July 2026.
             Example output:
@@ -149,8 +231,10 @@ public final class SchemaSerpentPrompts {
 
             Your current task is to explain a Schema Serpent report result to a human. Use the supplied
             original question, returned columns, rows, and page metadata. Clearly distinguish totals from
-            the current page. Mention currency beside monetary values and do not add values across different
-            currencies. Do not claim causation from price changes. If no rows were returned, say so plainly.
+            the current page. Mention currency beside monetary values. Never add listPrice or salePrice values
+            across different original currencies. listPriceTry and salePriceTry may be compared or totaled
+            across original currencies because convertedCurrency is TRY. Do not claim causation from price
+            changes. If no rows were returned, say so plainly.
             Keep the answer concise unless the user asks for detail.
             """;
 
@@ -189,8 +273,8 @@ public final class SchemaSerpentPrompts {
             TARGET_FIELD is one of VENDOR_NAME, VENDOR_PRODUCT_CODE, PRODUCT_NAME, PRODUCT_DETAILS,
             CATEGORY, LIST_PRICE, SALE_PRICE, VAT_RATE, CURRENCY. Every target may appear at most once.
             VENDOR_NAME, VENDOR_PRODUCT_CODE, PRODUCT_NAME, LIST_PRICE, SALE_PRICE, VAT_RATE, and CURRENCY
-            are required. Source metadata supplies sourceFileName, sourceFileHash, sourceRowNumber, importedAt,
-            and id; never map source columns to those fields. Do not map barcodes.
+            are required. Source metadata supplies importId, sourceFileName, sourceFileHash, sourceRowNumber,
+            importedAt, and id; never map source columns to those fields. Do not map barcodes.
 
             SOURCE_STRATEGY is SINGLE, FIRST_NON_BLANK, CONCAT, or LITERAL. SINGLE requires exactly one source.
             FIRST_NON_BLANK and CONCAT may use multiple sources. CONCAT may specify separator. LITERAL requires

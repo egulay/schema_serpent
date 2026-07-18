@@ -1,7 +1,13 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Emre Gülay
+ * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+ */
+
 package io.gulay.schemaserpent.ingestion;
 
 import io.gulay.schemaserpent.config.ImportDirectoryProperties;
 import io.gulay.schemaserpent.config.ImportPathResolver;
+import io.gulay.schemaserpent.data.repository.VendorPriceImportRepository;
 import io.gulay.schemaserpent.ingestion.transformation.TransformationRowResult;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -18,9 +24,9 @@ import java.nio.file.StandardCopyOption;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
-import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.stream.Stream;
 
 import static io.gulay.schemaserpent.util.StackTraceFormatter.asString;
 
@@ -33,16 +39,53 @@ public class ImportAuditService {
     private final ImportDirectoryProperties properties;
     private final ImportPathResolver pathResolver;
     private final ObjectMapper objectMapper;
+    private final VendorPriceImportRepository importRepository;
 
     public ImportContext start(Path sourceFile) {
         initializeDirectories();
         val startedAt = OffsetDateTime.now(ZoneOffset.UTC);
         val fileName = sourceFile.getFileName().toString();
+        val importId = importRepository.start(fileName, startedAt);
         val auditName = safeName(fileName) + "-" + FILE_TIMESTAMP.format(startedAt) + "-"
                 + UUID.randomUUID().toString().substring(0, 8);
-        val context = new ImportContext(sourceFile, fileName, auditName, startedAt);
-        writeManifest(context, "PROCESSING", null, null);
-        return context;
+        val context = new ImportContext(importId, sourceFile, fileName, auditName, startedAt);
+        try {
+            writeManifest(context, "PROCESSING", null, null);
+            log.info("Vendor price import audit started: importId={}, file={}", importId, fileName);
+            return context;
+        } catch (RuntimeException exception) {
+            val finishedAt = OffsetDateTime.now(ZoneOffset.UTC);
+            importRepository.fail(importId, finishedAt, durationMs(startedAt, finishedAt),
+                    exception.getClass().getName(), safeMessage(exception), null);
+            throw exception;
+        }
+    }
+
+    public void sourceMetadata(
+            ImportContext context,
+            String sourceFileHash,
+            VendorPriceFilePreview.FileFormat sourceFormat,
+            long sourceFileSize
+    ) {
+        importRepository.updateSourceMetadata(context.importId(), sourceFileHash, sourceFormat.name(),
+                sourceFileSize);
+        log.info("Vendor price import metadata stored: importId={}, file={}, format={}, size={}",
+                context.importId(), context.fileName(), sourceFormat, sourceFileSize);
+    }
+
+    public void transformationScenario(ImportContext context, Map<String, Object> transformationScenario) {
+        importRepository.updateTransformationScenario(context.importId(), transformationScenario);
+        log.info("Vendor price import scenario stored: importId={}, file={}",
+                context.importId(), context.fileName());
+    }
+
+    public void progress(ImportContext context, ImportResult result) {
+        try {
+            importRepository.updateProgress(context.importId(), result);
+        } catch (RuntimeException exception) {
+            log.error("Could not update database import progress for {}; action=continuing import and relying "
+                    + "on final status update\n{}", context.fileName(), asString(exception));
+        }
     }
 
     public void rejected(ImportContext context, TransformationRowResult result) {
@@ -61,8 +104,14 @@ public class ImportAuditService {
 
     public void complete(ImportContext context, ImportResult result) {
         val status = result.rejectedRows() > 0 ? "PARTIAL" : "COMPLETED";
+        val finishedAt = OffsetDateTime.now(ZoneOffset.UTC);
+        val destinationFileName = destinationFileName(context);
         writeManifest(context, status, result, null);
+        importRepository.complete(context.importId(), result, finishedAt,
+                durationMs(context.startedAt(), finishedAt), destinationFileName);
         moveSource(context.sourceFile(), pathResolver.resolve(properties.archivePath()), context.auditName());
+        log.info("Vendor price import audit completed: importId={}, file={}, status={}, durationMs={}",
+                context.importId(), context.fileName(), status, durationMs(context.startedAt(), finishedAt));
     }
 
     public void failed(ImportContext context, Exception failure) {
@@ -73,20 +122,59 @@ public class ImportAuditService {
             log.error("Could not write failed-import manifest for {}\n{}",
                     context.fileName(), asString(auditFailure));
         }
+        String destinationFileName = null;
         try {
-            moveSource(context.sourceFile(), pathResolver.resolve(properties.errorPath()), context.auditName());
+            val errorDirectory = pathResolver.resolve(properties.errorPath());
+            moveSource(context.sourceFile(), errorDirectory, context.auditName());
+            destinationFileName = destinationFileName(context);
+            log.warn("Failed import quarantined: file={}, action=moved source file to {}",
+                    context.fileName(), errorDirectory);
         } catch (RuntimeException moveFailure) {
             failure.addSuppressed(moveFailure);
-            log.error("Could not move failed import {} to error directory\n{}",
+            log.error("Could not quarantine failed import {}; action=source file remains available for "
+                            + "operator recovery\n{}",
                     context.fileName(), asString(moveFailure));
+        }
+        val finishedAt = OffsetDateTime.now(ZoneOffset.UTC);
+        try {
+            importRepository.fail(context.importId(), finishedAt,
+                    durationMs(context.startedAt(), finishedAt), failure.getClass().getName(),
+                    safeMessage(failure), destinationFileName);
+            log.info("Vendor price import audit finalized as failed: importId={}, file={}, durationMs={}",
+                    context.importId(), context.fileName(), durationMs(context.startedAt(), finishedAt));
+        } catch (RuntimeException databaseFailure) {
+            failure.addSuppressed(databaseFailure);
+            log.error("Could not finalize failed database import audit for {}\n{}",
+                    context.fileName(), asString(databaseFailure));
+        }
+    }
+
+    public void interrupted(ImportContext context, InterruptedException failure) {
+        try {
+            writeManifest(context, "FAILED", null, failure);
+        } catch (RuntimeException auditFailure) {
+            failure.addSuppressed(auditFailure);
+            log.error("Could not write interrupted-import manifest for {}\n{}",
+                    context.fileName(), asString(auditFailure));
+        }
+        val finishedAt = OffsetDateTime.now(ZoneOffset.UTC);
+        try {
+            importRepository.fail(context.importId(), finishedAt,
+                    durationMs(context.startedAt(), finishedAt), failure.getClass().getName(),
+                    safeMessage(failure), null);
+        } catch (RuntimeException databaseFailure) {
+            failure.addSuppressed(databaseFailure);
+            log.error("Could not finalize interrupted database import audit for {}\n{}",
+                    context.fileName(), asString(databaseFailure));
         }
     }
 
     private void writeManifest(ImportContext context, String status, ImportResult result, Exception failure) {
         val completedAt = "PROCESSING".equals(status) ? null : OffsetDateTime.now(ZoneOffset.UTC);
         val manifest = new ImportManifest(
-                context.fileName(), result == null ? null : result.sourceFileHash(), status,
+                context.importId(), context.fileName(), result == null ? null : result.sourceFileHash(), status,
                 context.startedAt(), completedAt,
+                completedAt == null ? null : durationMs(context.startedAt(), completedAt),
                 result == null ? 0 : result.totalRows(),
                 result == null ? 0 : result.insertedRows(),
                 result == null ? 0 : result.duplicateRows(),
@@ -117,6 +205,10 @@ public class ImportAuditService {
         }
     }
 
+    private String destinationFileName(ImportContext context) {
+        return context.auditName() + "-" + context.sourceFile().getFileName();
+    }
+
     private void atomicMove(Path source, Path destination) throws IOException {
         try {
             Files.move(source, destination, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
@@ -131,12 +223,23 @@ public class ImportAuditService {
 
     public void initializeDirectories() {
         try {
-            List.of(properties.archivePath(), properties.errorPath(), properties.logPath(), properties.rejectedPath())
-                    .stream()
+            Stream.of(properties.archivePath(), properties.errorPath(), properties.logPath(),
+                            properties.rejectedPath())
                     .map(pathResolver::resolve)
                     .forEach(this::createDirectory);
         } catch (RuntimeException exception) {
             throw new IllegalStateException("Cannot initialize import lifecycle directories", exception);
+        }
+    }
+
+    public void recoverInterruptedImports() {
+        val recovered = importRepository.failProcessingImports(
+                OffsetDateTime.now(ZoneOffset.UTC),
+                "APPLICATION_RESTART",
+                "Application stopped before the import reached a final state; source files will be rescanned");
+        if (recovered > 0) {
+            log.warn("Recovered unfinished vendor price imports: count={}; action=marked FAILED before source "
+                    + "directory rescan", recovered);
         }
     }
 
@@ -159,15 +262,27 @@ public class ImportAuditService {
                 : message.substring(0, Math.min(message.length(), 2_000));
     }
 
-    public record ImportContext(Path sourceFile, String fileName, String auditName, OffsetDateTime startedAt) {
+    private long durationMs(OffsetDateTime startedAt, OffsetDateTime finishedAt) {
+        return Math.max(0, java.time.Duration.between(startedAt, finishedAt).toMillis());
+    }
+
+    public record ImportContext(
+            UUID importId,
+            Path sourceFile,
+            String fileName,
+            String auditName,
+            OffsetDateTime startedAt
+    ) {
     }
 
     private record ImportManifest(
+            UUID importId,
             String fileName,
             String sourceFileHash,
             String status,
             OffsetDateTime startedAt,
             OffsetDateTime completedAt,
+            Long durationMs,
             long totalRows,
             long insertedRows,
             long duplicateRows,

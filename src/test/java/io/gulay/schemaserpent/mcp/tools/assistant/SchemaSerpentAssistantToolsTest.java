@@ -1,3 +1,8 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Emre Gülay
+ * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+ */
+
 package io.gulay.schemaserpent.mcp.tools.assistant;
 
 import io.gulay.schemaserpent.mcp.client.AiService;
@@ -27,9 +32,10 @@ class SchemaSerpentAssistantToolsTest {
     @Test
     void explainsReportWithOriginalQuestionAndJson() {
         val call = new CapturingAiService();
-        new SchemaSerpentAssistantTools(call)
+        val result = new SchemaSerpentAssistantTools(call)
                 .explainReport("What changed?", "{\"rows\":[]}");
 
+        assertEquals("response-1", result);
         assertTrue(call.systemPrompts.get(0).contains("explain a Schema Serpent report"));
         assertTrue(call.userPrompts.get(0).contains("What changed?"));
         assertTrue(call.userPrompts.get(0).contains("{\"rows\":[]}"));
@@ -40,10 +46,12 @@ class SchemaSerpentAssistantToolsTest {
         val call = new CapturingAiService();
         val tools = new SchemaSerpentAssistantTools(call);
 
-        tools.generateImportMapping("prices.csv", "{\"headers\":[]}");
-        tools.validateImportMapping("{\"headers\":[]}", "{\"mappings\":[]}");
+        val generated = tools.generateImportMapping("prices.csv", "{\"headers\":[]}");
+        val validated = tools.validateImportMapping("{\"headers\":[]}", "{\"mappings\":[]}");
 
         assertEquals(2, call.systemPrompts.size());
+        assertEquals("response-1", generated);
+        assertEquals("response-2", validated);
         assertTrue(call.systemPrompts.get(0).contains("TransformationScenario"));
         assertTrue(call.systemPrompts.get(1).contains("review a proposed file transformation"));
     }

@@ -1,3 +1,8 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Emre Gülay
+ * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+ */
+
 package io.gulay.schemaserpent.mcp.prompt;
 
 import lombok.val;
@@ -73,5 +78,30 @@ class SchemaSerpentPromptsTest {
         assertTrue(SchemaSerpentPrompts.REPORT_QUERY_SYSTEM_PROMPT.contains("must never emit SQL"));
         assertTrue(SchemaSerpentPrompts.IMPORT_MAPPING_SYSTEM_PROMPT.contains("Return exactly one JSON object"));
         assertTrue(SchemaSerpentPrompts.TRANSFORMATION_SCENARIO_REPAIR_SYSTEM_PROMPT.contains("complete"));
+    }
+
+    @Test
+    void reportPromptsDistinguishOriginalAndConvertedCurrencies() {
+        val queryPrompt = SchemaSerpentPrompts.REPORT_QUERY_SYSTEM_PROMPT;
+
+        assertTrue(queryPrompt.contains("currency=TRY"));
+        assertTrue(queryPrompt.contains("Prices converted to TRY"));
+        assertTrue(queryPrompt.contains("GROUP BY currency groups by original currency"));
+        assertTrue(queryPrompt.contains("HAVING against listPriceTry or salePriceTry"));
+        assertTrue(SchemaSerpentPrompts.REPORT_RESULT_SYSTEM_PROMPT.contains("convertedCurrency is TRY"));
+    }
+
+    @Test
+    void importToolPromptsDescribeStatusDatesDurationAndRejectedCounts() {
+        val listDescription = SchemaSerpentPrompts.VENDOR_PRICE_IMPORTS_TOOL_DESCRIPTION;
+        val detailsDescription = SchemaSerpentPrompts.VENDOR_PRICE_IMPORT_DETAILS_TOOL_DESCRIPTION;
+
+        assertTrue(listDescription.contains("PROCESSING"));
+        assertTrue(listDescription.contains("which files started"));
+        assertTrue(SchemaSerpentPrompts.VENDOR_PRICE_IMPORTS_REQUEST_DESCRIPTION.contains("today's files"));
+        assertTrue(listDescription.contains("rejected"));
+        assertTrue(detailsDescription.contains("duration in milliseconds"));
+        assertTrue(detailsDescription.contains("single generated transformation scenario"));
+        assertTrue(detailsDescription.contains("filesystem JSONL"));
     }
 }

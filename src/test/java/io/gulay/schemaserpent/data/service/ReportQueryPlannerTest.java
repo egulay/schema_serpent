@@ -1,3 +1,8 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Emre Gülay
+ * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+ */
+
 package io.gulay.schemaserpent.data.service;
 
 import io.gulay.schemaserpent.data.report.ReportQueryRequest;
@@ -8,6 +13,7 @@ import java.util.List;
 
 import static io.gulay.schemaserpent.data.report.ReportQueryRequest.FilterOperator.EQ;
 import static io.gulay.schemaserpent.data.report.ReportQueryRequest.FilterOperator.IS_NOT_NULL;
+import static io.gulay.schemaserpent.data.report.ReportQueryRequest.FilterOperator.GT;
 import static io.gulay.schemaserpent.data.report.ReportQueryRequest.LogicalOperator.AND;
 import static io.gulay.schemaserpent.data.report.ReportQueryRequest.Aggregation.AVG;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
@@ -56,5 +62,22 @@ class ReportQueryPlannerTest {
 
         assertNotNull(plan.where());
         assertNull(plan.having());
+    }
+
+    @Test
+    void supportsGroupingAndHavingWithConvertedTryValues() {
+        val having = new ReportQueryRequest.Filter(
+                null, List.of(), "averageSalePriceTry", GT, 100, List.of());
+        val request = new ReportQueryRequest(
+                ReportQueryRequest.RowMode.ALL,
+                List.of("currency", "convertedCurrency"),
+                List.of(new ReportQueryRequest.Metric(AVG, "salePriceTry", "averageSalePriceTry")),
+                List.of("currency", "convertedCurrency"),
+                null,
+                having,
+                List.of(),
+                new ReportQueryRequest.Page(0, 50));
+
+        assertDoesNotThrow(() -> planner.plan(request));
     }
 }

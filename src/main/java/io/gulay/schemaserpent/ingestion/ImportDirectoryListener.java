@@ -1,3 +1,8 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Emre Gülay
+ * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+ */
+
 package io.gulay.schemaserpent.ingestion;
 
 import io.gulay.schemaserpent.config.ImportDirectoryProperties;
@@ -50,6 +55,7 @@ public class ImportDirectoryListener {
         try {
             Files.createDirectories(directory);
             auditService.initializeDirectories();
+            auditService.recoverInterruptedImports();
             executor = createExecutor();
             watchService = FileSystems.getDefault().newWatchService();
             directory.register(watchService, StandardWatchEventKinds.ENTRY_CREATE);
@@ -129,10 +135,20 @@ public class ImportDirectoryListener {
             auditService.complete(importContext, result);
         } catch (InterruptedException exception) {
             Thread.currentThread().interrupt();
-        } catch (Exception exception) {
-            log.error("Vendor price file processing failed: {}\n{}", file, asString(exception));
             if (importContext != null) {
+                auditService.interrupted(importContext, exception);
+            }
+            log.warn("Vendor price file processing interrupted: {}; action=leaving source file in place "
+                    + "for retry after restart", file);
+        } catch (Exception exception) {
+            if (importContext != null) {
+                log.error("Vendor price file processing failed: {}; action=writing FAILED audit manifest "
+                        + "and moving source file to the error directory\n{}", file, asString(exception));
                 auditService.failed(importContext, exception);
+            } else {
+                log.error("Vendor price file processing failed before audit initialization: {}; "
+                        + "action=leaving source file in place for operator recovery\n{}",
+                        file, asString(exception));
             }
         } finally {
             scheduledFiles.remove(file);
@@ -199,7 +215,8 @@ public class ImportDirectoryListener {
             try {
                 currentWatchService.close();
             } catch (IOException exception) {
-                log.warn("Could not close import directory watch service", exception);
+                log.warn("Could not close import directory watch service; action=continuing executor shutdown\n{}",
+                        asString(exception));
             }
         }
         shutdownExecutor();
@@ -218,6 +235,7 @@ public class ImportDirectoryListener {
         } catch (InterruptedException exception) {
             currentExecutor.shutdownNow();
             Thread.currentThread().interrupt();
+            log.warn("Interrupted while waiting for import workers to stop; action=forcing executor shutdown");
         }
     }
 

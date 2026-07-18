@@ -1,3 +1,8 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Emre Gülay
+ * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+ */
+
 package io.gulay.schemaserpent.data.service;
 
 import io.gulay.schemaserpent.data.report.ReportField;
@@ -9,6 +14,7 @@ import org.springframework.stereotype.Component;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.function.Function;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -123,10 +129,10 @@ public class ReportQueryPlanner {
                     .map(child -> filter(child, metrics, having, depth + 1, counter)).toList(),
                     null, null, null, null, null, List.of());
         }
-        if (!hasText(filter.field()) || filter.operator() == null
-                || filter.conditions() != null && !filter.conditions().isEmpty()) {
+        if (!hasText(filter.field()) || filter.operator() == null) {
             throw new IllegalArgumentException("A filter condition requires field and operator");
         }
+        val operator = Objects.requireNonNull(filter.operator());
 
         val metric = having ? metrics.get(filter.field()) : null;
         if (having && metric == null) {
@@ -135,25 +141,25 @@ public class ReportQueryPlanner {
         val field = having ? metric.field() : ReportField.fromApiName(filter.field());
         val valueType = having ? metricValueType(metric) : field.valueType();
         val metricAlias = having ? metric.alias() : null;
-        if (!ReportField.supports(valueType, filter.operator())) {
-            throw new IllegalArgumentException(filter.operator() + " is not supported for " + filter.field());
+        if (!ReportField.supports(valueType, operator)) {
+            throw new IllegalArgumentException(operator + " is not supported for " + filter.field());
         }
-        validateOperands(filter);
-        return new PlannedFilter(null, List.of(), field, valueType, metricAlias, filter.operator(),
+        validateOperands(filter, operator);
+        return new PlannedFilter(null, List.of(), field, valueType, metricAlias, operator,
                 filter.value(), filter.values() == null ? List.of() : List.copyOf(filter.values()));
     }
 
-    private void validateOperands(Filter filter) {
-        switch (filter.operator()) {
+    private void validateOperands(Filter filter, FilterOperator operator) {
+        switch (operator) {
             case IS_NULL, IS_NOT_NULL -> {
                 if (hasMeaningfulValue(filter.value())
                         || filter.values() != null && !filter.values().isEmpty()) {
-                    throw new IllegalArgumentException(filter.operator() + " does not accept values");
+                    throw new IllegalArgumentException(operator + " does not accept values");
                 }
             }
             case IN, NOT_IN -> {
                 if (filter.values() == null || filter.values().isEmpty() || filter.values().size() > 500) {
-                    throw new IllegalArgumentException(filter.operator() + " requires 1 to 500 values");
+                    throw new IllegalArgumentException(operator + " requires 1 to 500 values");
                 }
             }
             case BETWEEN -> {
@@ -163,7 +169,7 @@ public class ReportQueryPlanner {
             }
             default -> {
                 if (filter.value() == null) {
-                    throw new IllegalArgumentException(filter.operator() + " requires a value");
+                    throw new IllegalArgumentException(operator + " requires a value");
                 }
             }
         }

@@ -1,3 +1,8 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Emre Gülay
+ * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+ */
+
 package io.gulay.schemaserpent.ingestion.transformation;
 
 import lombok.RequiredArgsConstructor;
@@ -57,7 +62,7 @@ public class TransformationEngine {
             return new TransformationRowResult(row.rowNumber(), Status.SKIPPED, null, List.of(), List.of());
         }
 
-        val values = new EnumMap<TargetField, Object>(TargetField.class);
+        val values = new EnumMap<>(TargetField.class);
         val errors = new ArrayList<String>();
         scenario.mappings().forEach(mapping -> {
             try {
@@ -91,19 +96,15 @@ public class TransformationEngine {
     }
 
     private Object sourceValue(FieldMapping mapping, SourceRow row) {
-        if (mapping.sourceStrategy() == SourceStrategy.LITERAL) {
-            return mapping.literal();
-        }
-        val sourceValues = mapping.sources().stream()
-                .map(source -> value(row, source))
-                .toList();
         return switch (mapping.sourceStrategy()) {
-            case SINGLE -> sourceValues.get(0);
-            case FIRST_NON_BLANK -> sourceValues.stream()
+            case SINGLE -> value(row, mapping.sources().get(0));
+            case FIRST_NON_BLANK -> mapping.sources().stream()
+                    .map(source -> value(row, source))
                     .filter(value -> value != null && !value.isBlank())
                     .findFirst()
                     .orElse(null);
-            case CONCAT -> sourceValues.stream()
+            case CONCAT -> mapping.sources().stream()
+                    .map(source -> value(row, source))
                     .filter(value -> value != null && !value.isBlank())
                     .collect(Collectors.joining(mapping.separator() == null ? " " : mapping.separator()));
             case LITERAL -> mapping.literal();

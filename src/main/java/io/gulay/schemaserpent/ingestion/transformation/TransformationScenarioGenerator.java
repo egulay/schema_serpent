@@ -1,3 +1,8 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Emre Gülay
+ * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+ */
+
 package io.gulay.schemaserpent.ingestion.transformation;
 
 import io.gulay.schemaserpent.ingestion.VendorPriceFilePreview;
@@ -84,7 +89,7 @@ public class TransformationScenarioGenerator {
     private TransformationScenario parseAndValidate(
             VendorPriceFilePreview preview,
             String responseJson
-    ) throws Exception {
+    ) {
         val parsedScenario = objectMapper.readValue(limitedResponse(responseJson), TransformationScenario.class);
         val scenario = canonicalizeSourceNames(parsedScenario, preview.headers());
         validatePreviewMetadata(preview, scenario);

@@ -1,3 +1,8 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Emre Gülay
+ * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+ */
+
 package io.gulay.schemaserpent.data.model;
 
 import jakarta.persistence.Column;
@@ -5,12 +10,14 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Positive;
@@ -20,12 +27,10 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
 
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
-import java.util.Map;
+import java.time.LocalDate;
 import java.util.UUID;
 
 @Entity
@@ -34,7 +39,7 @@ import java.util.UUID;
         schema = "schema_serpent",
         uniqueConstraints = @UniqueConstraint(
                 name = "uq_vendor_price_source_row",
-                columnNames = {"source_file_hash", "source_row_number"}
+                columnNames = {"import_id", "source_row_number"}
         )
 )
 @Getter
@@ -49,14 +54,22 @@ public class VendorPriceModel {
     @Column(name = "id", nullable = false, updatable = false)
     private UUID id;
 
+    @NotNull
+    @Column(name = "import_id", nullable = false)
+    private UUID importId;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "import_id", nullable = false, insertable = false, updatable = false)
+    private VendorPriceImportModel importExecution;
+
     @NotBlank
     @Size(max = 255)
-    @Column(name = "vendor_name", nullable = false, length = 255)
+    @Column(name = "vendor_name", nullable = false)
     private String vendorName;
 
     @NotBlank
     @Size(max = 255)
-    @Column(name = "vendor_product_code", nullable = false, length = 255)
+    @Column(name = "vendor_product_code", nullable = false)
     private String vendorProductCode;
 
     @NotBlank
@@ -69,7 +82,7 @@ public class VendorPriceModel {
     private String productDetails;
 
     @Size(max = 255)
-    @Column(name = "category", length = 255)
+    @Column(name = "category")
     private String category;
 
     @NotNull
@@ -94,24 +107,33 @@ public class VendorPriceModel {
     private String currency;
 
     @NotBlank
-    @Size(max = 1024)
-    @Column(name = "source_file_name", nullable = false, length = 1024)
-    private String sourceFileName;
+    @Pattern(regexp = "^TRY$")
+    @Column(name = "converted_currency", nullable = false, length = 3)
+    private String convertedCurrency;
 
-    @NotBlank
-    @Pattern(regexp = "^[0-9a-f]{64}$")
-    @Column(name = "source_file_hash", nullable = false, length = 64)
-    private String sourceFileHash;
+    @NotNull
+    @DecimalMin("0.0000")
+    @Column(name = "list_price_try", nullable = false, precision = 19, scale = 4)
+    private BigDecimal listPriceTry;
+
+    @NotNull
+    @DecimalMin("0.0000")
+    @Column(name = "sale_price_try", nullable = false, precision = 19, scale = 4)
+    private BigDecimal salePriceTry;
+
+    @NotNull
+    @Column(name = "exchange_rate_date", nullable = false)
+    private LocalDate exchangeRateDate;
+
+    @NotNull
+    @DecimalMin(value = "0.0000000001")
+    @Column(name = "exchange_rate_value", nullable = false, precision = 20, scale = 10)
+    private BigDecimal exchangeRateValue;
 
     @NotNull
     @Positive
     @Column(name = "source_row_number", nullable = false)
     private Integer sourceRowNumber;
-
-    @NotEmpty
-    @JdbcTypeCode(SqlTypes.JSON)
-    @Column(name = "transformation_scenario", nullable = false, columnDefinition = "jsonb")
-    private Map<String, Object> transformationScenario;
 
     @Column(name = "imported_at", nullable = false, insertable = false, updatable = false)
     private OffsetDateTime importedAt;

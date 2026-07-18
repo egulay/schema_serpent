@@ -48,6 +48,13 @@ spring:
     show-sql: false
 
 schema-serpent:
+  tcmb:
+    source-url: https://www.tcmb.gov.tr/kurlar/today.xml
+    connect-timeout: 5s
+    read-timeout: 15s
+    time-zone: Europe/Istanbul
+    midnight-refresh-cron: "0 1 0 * * *"
+    afternoon-refresh-cron: "0 0 16 * * *"
   import-directory:
     path: ${IMPORT_DIRECTORY:./import}
     archive-path: ${IMPORT_ARCHIVE_DIRECTORY:./archive}
@@ -57,6 +64,8 @@ schema-serpent:
     parallelism: 8
     queue-capacity: 256
     chunk-size: 500
+    chunk-retry-attempts: 3
+    chunk-retry-delay: 1s
     stability-check-interval: 1s
     required-stable-checks: 2
   ai:

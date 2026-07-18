@@ -1,3 +1,8 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Emre Gülay
+ * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+ */
+
 package io.gulay.schemaserpent.data.service;
 
 import io.gulay.schemaserpent.data.model.VendorPriceModel;
@@ -10,6 +15,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -47,6 +53,11 @@ class VendorPriceReportServiceTest {
         @Override
         public int saveAll(List<VendorPriceModel> prices) {
             return prices.size();
+        }
+
+        @Override
+        public Set<Integer> findImportedSourceRows(String sourceFileHash, int firstRowNumber, int lastRowNumber) {
+            return Set.of();
         }
     }
 }

@@ -1,3 +1,8 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Emre Gülay
+ * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+ */
+
 package io.gulay.schemaserpent.data.repository;
 
 import io.gulay.schemaserpent.data.model.VendorPriceModel;
@@ -16,10 +21,13 @@ import tools.jackson.databind.ObjectMapper;
 import java.math.BigDecimal;
 import java.sql.Statement;
 import java.time.OffsetDateTime;
+import java.time.LocalDate;
 import java.util.UUID;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Stream;
+import java.util.stream.Collectors;
 
 import static java.util.stream.Collectors.joining;
 
@@ -43,15 +51,26 @@ public class JdbcVendorPriceReportRepository implements VendorPriceReportReposit
         }
         val sql = """
                 INSERT INTO schema_serpent.vendor_price (
-                    id, vendor_name, vendor_product_code, product_name, product_details, category,
-                    list_price, sale_price, vat_rate, currency, source_file_name, source_file_hash,
-                    source_row_number, transformation_scenario
-                ) VALUES (
-                    :id, :vendorName, :vendorProductCode, :productName, :productDetails, :category,
-                    :listPrice, :salePrice, :vatRate, :currency, :sourceFileName, :sourceFileHash,
-                    :sourceRowNumber, CAST(:transformationScenario AS jsonb)
-                ) ON CONFLICT (source_file_hash, source_row_number) DO NOTHING
+                    id, import_id, vendor_name, vendor_product_code, product_name, product_details, category,
+                    list_price, sale_price, vat_rate, currency, converted_currency, list_price_try, sale_price_try,
+                    exchange_rate_date, exchange_rate_value, source_row_number
+                ) SELECT
+                    :id, :importId, :vendorName, :vendorProductCode, :productName, :productDetails, :category,
+                    :listPrice, :salePrice, :vatRate, :currency, :convertedCurrency, :listPriceTry, :salePriceTry,
+                    :exchangeRateDate, :exchangeRateValue, :sourceRowNumber
+                WHERE NOT EXISTS (
+                    SELECT 1
+                    FROM schema_serpent.vendor_price existing_price
+                    JOIN schema_serpent.vendor_price_import existing_import
+                      ON existing_import.id = existing_price.import_id
+                    JOIN schema_serpent.vendor_price_import current_import
+                      ON current_import.id = :importId
+                    WHERE existing_import.source_file_hash = current_import.source_file_hash
+                      AND existing_price.source_row_number = :sourceRowNumber
+                )
+                ON CONFLICT (import_id, source_row_number) DO NOTHING
                 """;
+        lockSourceFile(prices.get(0).getImportId());
         val parameters = prices.stream().map(this::insertParameters).toArray(MapSqlParameterSource[]::new);
         return Arrays.stream(jdbcTemplate.batchUpdate(sql, parameters))
                 .map(updateCount -> updateCount == Statement.SUCCESS_NO_INFO ? 1 : Math.max(updateCount, 0))
@@ -61,6 +80,7 @@ public class JdbcVendorPriceReportRepository implements VendorPriceReportReposit
     private MapSqlParameterSource insertParameters(VendorPriceModel price) {
         return new MapSqlParameterSource()
                 .addValue("id", price.getId())
+                .addValue("importId", price.getImportId())
                 .addValue("vendorName", price.getVendorName())
                 .addValue("vendorProductCode", price.getVendorProductCode())
                 .addValue("productName", price.getProductName())
@@ -70,10 +90,43 @@ public class JdbcVendorPriceReportRepository implements VendorPriceReportReposit
                 .addValue("salePrice", price.getSalePrice())
                 .addValue("vatRate", price.getVatRate())
                 .addValue("currency", price.getCurrency())
-                .addValue("sourceFileName", price.getSourceFileName())
-                .addValue("sourceFileHash", price.getSourceFileHash())
-                .addValue("sourceRowNumber", price.getSourceRowNumber())
-                .addValue("transformationScenario", toJson(price.getTransformationScenario()));
+                .addValue("convertedCurrency", price.getConvertedCurrency())
+                .addValue("listPriceTry", price.getListPriceTry())
+                .addValue("salePriceTry", price.getSalePriceTry())
+                .addValue("exchangeRateDate", price.getExchangeRateDate())
+                .addValue("exchangeRateValue", price.getExchangeRateValue())
+                .addValue("sourceRowNumber", price.getSourceRowNumber());
+    }
+
+    private void lockSourceFile(UUID importId) {
+        val parameters = new MapSqlParameterSource("importId", importId);
+        jdbcTemplate.query("""
+                SELECT pg_advisory_xact_lock(hashtextextended(source_file_hash, 0))
+                FROM schema_serpent.vendor_price_import
+                WHERE id = :importId
+                """, parameters, resultSet -> {
+            resultSet.next();
+            return null;
+        });
+    }
+
+    @Override
+    public Set<Integer> findImportedSourceRows(
+            String sourceFileHash,
+            int firstRowNumber,
+            int lastRowNumber
+    ) {
+        val parameters = new MapSqlParameterSource()
+                .addValue("sourceFileHash", sourceFileHash)
+                .addValue("firstRowNumber", firstRowNumber)
+                .addValue("lastRowNumber", lastRowNumber);
+        return jdbcTemplate.queryForList("""
+                SELECT vp.source_row_number
+                FROM schema_serpent.vendor_price vp
+                JOIN schema_serpent.vendor_price_import vpi ON vpi.id = vp.import_id
+                WHERE vpi.source_file_hash = :sourceFileHash
+                  AND vp.source_row_number BETWEEN :firstRowNumber AND :lastRowNumber
+                """, parameters, Integer.class).stream().collect(Collectors.toUnmodifiableSet());
     }
 
     @Override
@@ -125,12 +178,14 @@ public class JdbcVendorPriceReportRepository implements VendorPriceReportReposit
 
     private String fromSql(RowMode rowMode) {
         if (rowMode == RowMode.ALL) {
-            return TABLE + " " + ALIAS;
+            return TABLE + " " + ALIAS + " JOIN schema_serpent.vendor_price_import vpi ON vpi.id = "
+                    + ALIAS + ".import_id";
         }
         return "(SELECT ranked.* FROM (SELECT source.*, ROW_NUMBER() OVER ("
                 + "PARTITION BY vendor_name, vendor_product_code "
                 + "ORDER BY imported_at DESC, id DESC) AS report_row_number FROM "
-                + TABLE + " source) ranked WHERE ranked.report_row_number = 1) " + ALIAS;
+                + TABLE + " source) ranked WHERE ranked.report_row_number = 1) " + ALIAS
+                + " JOIN schema_serpent.vendor_price_import vpi ON vpi.id = " + ALIAS + ".import_id";
     }
 
     private String filterSql(PlannedFilter filter, ReportQueryPlan plan, MapSqlParameterSource parameters,
@@ -230,8 +285,9 @@ public class JdbcVendorPriceReportRepository implements VendorPriceReportReposit
             return switch (valueType) {
                 case TEXT -> value.toString();
                 case UUID -> UUID.fromString(value.toString());
-                case INTEGER -> value instanceof Number number ? number.intValue() : Integer.valueOf(value.toString());
+                case INTEGER -> value instanceof Number number ? number.intValue() : Integer.parseInt(value.toString());
                 case DECIMAL -> value instanceof BigDecimal decimal ? decimal : new BigDecimal(value.toString());
+                case DATE -> LocalDate.parse(value.toString());
                 case TIMESTAMP -> OffsetDateTime.parse(value.toString());
                 case JSON -> toJson(value);
             };

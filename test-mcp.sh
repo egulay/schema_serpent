@@ -1,4 +1,7 @@
 #!/bin/bash
+# SPDX-FileCopyrightText: 2026 Emre Gülay
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+
 set -euo pipefail
 
 BASE_URL="${BASE_URL:-http://localhost:8080}"

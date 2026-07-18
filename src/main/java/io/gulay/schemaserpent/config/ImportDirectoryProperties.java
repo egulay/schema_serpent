@@ -1,3 +1,8 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Emre Gülay
+ * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+ */
+
 package io.gulay.schemaserpent.config;
 
 import jakarta.validation.constraints.Max;
@@ -20,7 +25,15 @@ public record ImportDirectoryProperties(
         @Min(1) @Max(8) int parallelism,
         @Min(1) int queueCapacity,
         @Min(1) @Max(5000) int chunkSize,
+        @Min(1) @Max(10) int chunkRetryAttempts,
+        @NotNull Duration chunkRetryDelay,
         @NotNull Duration stabilityCheckInterval,
         @Min(1) int requiredStableChecks
 ) {
+    public ImportDirectoryProperties {
+        if (chunkRetryDelay != null && (chunkRetryDelay.isNegative() || chunkRetryDelay.isZero())) {
+            throw new IllegalArgumentException("schema-serpent.import-directory.chunk-retry-delay "
+                    + "must be greater than zero");
+        }
+    }
 }

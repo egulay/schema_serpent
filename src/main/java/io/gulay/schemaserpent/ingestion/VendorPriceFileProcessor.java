@@ -1,23 +1,26 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Emre Gülay
+ * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+ */
+
 package io.gulay.schemaserpent.ingestion;
 
 import io.gulay.schemaserpent.config.ImportDirectoryProperties;
+import io.gulay.schemaserpent.config.TcmbExchangeRateProperties;
 import io.gulay.schemaserpent.data.model.VendorPriceModel;
 import io.gulay.schemaserpent.data.repository.VendorPriceReportRepository;
+import io.gulay.schemaserpent.data.service.TcmbExchangeRateService;
 import io.gulay.schemaserpent.ingestion.transformation.TransformationEngine;
 import io.gulay.schemaserpent.ingestion.transformation.TransformationRowResult;
 import io.gulay.schemaserpent.ingestion.transformation.TransformationScenario;
 import io.gulay.schemaserpent.ingestion.transformation.TransformationScenarioGenerator;
+import io.gulay.schemaserpent.util.CurrencyConversionCalculator;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
-import org.apache.commons.csv.CSVFormat;
-import org.apache.poi.ss.usermodel.DataFormatter;
-import org.apache.poi.ss.usermodel.Row;
-import org.apache.poi.ss.usermodel.WorkbookFactory;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.DigestInputStream;
@@ -25,16 +28,20 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.HexFormat;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
-import java.util.stream.IntStream;
+import java.time.LocalDate;
+import java.util.Optional;
 
 import tools.jackson.databind.ObjectMapper;
 
 import static io.gulay.schemaserpent.ingestion.VendorPriceFilePreview.FileFormat;
 import static io.gulay.schemaserpent.ingestion.VendorPriceFilePreview.SourceRow;
+import static io.gulay.schemaserpent.util.StackTraceFormatter.asString;
 
 @Slf4j
 @Service
@@ -42,6 +49,8 @@ import static io.gulay.schemaserpent.ingestion.VendorPriceFilePreview.SourceRow;
 public class VendorPriceFileProcessor {
     private static final int PREVIEW_ROW_LIMIT = 20;
     private static final int MAX_COLUMN_COUNT = 500;
+    private static final int MAX_CONSECUTIVE_FAILED_CHUNKS = 3;
+    private static final String CONVERTED_CURRENCY = "TRY";
 
     private final TransformationScenarioGenerator scenarioGenerator;
     private final TransformationEngine transformationEngine;
@@ -49,6 +58,11 @@ public class VendorPriceFileProcessor {
     private final ImportDirectoryProperties properties;
     private final ObjectMapper objectMapper;
     private final ImportAuditService auditService;
+    private final TcmbExchangeRateService exchangeRateService;
+    private final TcmbExchangeRateProperties exchangeRateProperties;
+    private final CurrencyConversionCalculator conversionCalculator;
+    private final StreamingTabularFileReader fileReader;
+    private final ImportRetryExecutor retryExecutor;
 
     public ImportResult process(Path file, ImportAuditService.ImportContext importContext) {
         val preview = readPreview(file);
@@ -58,6 +72,8 @@ public class VendorPriceFileProcessor {
         if (preview.rows().isEmpty()) {
             throw new IllegalArgumentException("Vendor price file contains no data rows: " + file);
         }
+        val sourceHash = sha256(file);
+        auditService.sourceMetadata(importContext, sourceHash, preview.format(), sourceFileSize(file));
 
         var scenario = scenarioGenerator.generate(preview);
         var previewResults = transformationEngine.transformPreview(
@@ -86,14 +102,19 @@ public class VendorPriceFileProcessor {
                     + preview.fileName() + ": " + rejectionDetails);
         }
 
-        val sourceHash = sha256(file);
         val scenarioMap = scenarioMap(scenario);
-        val statistics = importRows(file, preview, scenario, sourceHash, scenarioMap, importContext);
+        auditService.transformationScenario(importContext, scenarioMap);
+        val importDate = LocalDate.now(exchangeRateProperties.zoneId());
+        val effectiveRateDate = exchangeRateService.ensureRatesAvailable(importDate);
+        log.info("Exchange rates prepared for vendor price import: file={}, importDate={}, effectiveRateDate={}",
+                preview.fileName(), importDate, effectiveRateDate);
+        val rateCache = new HashMap<String, TcmbExchangeRateService.ExchangeRateQuote>();
+        val statistics = importRows(file, preview, scenario, sourceHash, importContext,
+                importDate, rateCache);
         log.info("Vendor price import completed: file={}, inserted={}, duplicates={}, rejected={}, skipped={}",
                 preview.fileName(), statistics.inserted, statistics.duplicates,
                 statistics.rejected, statistics.skipped);
-        return new ImportResult(sourceHash, statistics.totalRows, statistics.inserted,
-                statistics.duplicates, statistics.rejected, statistics.skipped);
+        return result(sourceHash, statistics);
     }
 
     private boolean previewFailed(List<TransformationRowResult> results) {
@@ -114,108 +135,98 @@ public class VendorPriceFileProcessor {
             VendorPriceFilePreview preview,
             TransformationScenario scenario,
             String sourceHash,
-            Map<String, Object> scenarioMap,
-            ImportAuditService.ImportContext importContext
+            ImportAuditService.ImportContext importContext,
+            LocalDate importDate,
+            Map<String, TcmbExchangeRateService.ExchangeRateQuote> rateCache
     ) {
+        val statistics = new ImportStatistics();
         try {
-            return switch (preview.format()) {
-                case CSV -> importDelimited(file, preview, scenario, sourceHash, scenarioMap, importContext, ',');
-                case TSV -> importDelimited(file, preview, scenario, sourceHash, scenarioMap, importContext, '\t');
-                case XLS, XLSX -> importWorkbook(file, preview, scenario, sourceHash, scenarioMap, importContext);
-            };
+            retryExecutor.executeIo("stream " + preview.fileName(), () -> {
+                log.info("Streaming vendor price source: file={}, resumeAfterRow={}",
+                        preview.fileName(), statistics.lastProcessedRow);
+                val chunk = new ArrayList<SourceRow>(properties.chunkSize());
+                fileReader.readRows(file, preview, statistics.lastProcessedRow, row -> {
+                    chunk.add(row);
+                    if (chunk.size() == properties.chunkSize()) {
+                        persistChunk(chunk, preview.fileName(), sourceHash, scenario,
+                                statistics, importContext, importDate, rateCache);
+                        chunk.clear();
+                    }
+                });
+                persistChunk(chunk, preview.fileName(), sourceHash, scenario, statistics,
+                        importContext, importDate, rateCache);
+                return null;
+            });
+            return statistics;
         } catch (IOException | RuntimeException exception) {
             throw new IllegalStateException("Cannot import vendor price file " + file, exception);
         }
-    }
-
-    private ImportStatistics importDelimited(
-            Path file,
-            VendorPriceFilePreview preview,
-            TransformationScenario scenario,
-            String sourceHash,
-            Map<String, Object> scenarioMap,
-            ImportAuditService.ImportContext importContext,
-            char delimiter
-    ) throws IOException {
-        val csvFormat = CSVFormat.DEFAULT.builder()
-                .setDelimiter(delimiter)
-                .setHeader()
-                .setSkipHeaderRecord(true)
-                .setIgnoreEmptyLines(true)
-                .get();
-        val statistics = new ImportStatistics();
-        val chunk = new ArrayList<SourceRow>(properties.chunkSize());
-        try (val reader = Files.newBufferedReader(file, StandardCharsets.UTF_8);
-             val parser = csvFormat.parse(reader)) {
-            parser.stream().forEach(record -> {
-                chunk.add(new SourceRow(
-                        record.getRecordNumber() + 1,
-                        IntStream.range(0, preview.headers().size())
-                                .mapToObj(index -> index < record.size() ? record.get(index) : "")
-                                .toList()));
-                if (chunk.size() == properties.chunkSize()) {
-                    persistChunk(chunk, preview.fileName(), sourceHash, scenarioMap, scenario,
-                            statistics, importContext);
-                    chunk.clear();
-                }
-            });
-            persistChunk(chunk, preview.fileName(), sourceHash, scenarioMap, scenario, statistics, importContext);
-        }
-        return statistics;
-    }
-
-    private ImportStatistics importWorkbook(
-            Path file,
-            VendorPriceFilePreview preview,
-            TransformationScenario scenario,
-            String sourceHash,
-            Map<String, Object> scenarioMap,
-            ImportAuditService.ImportContext importContext
-    ) throws IOException {
-        val statistics = new ImportStatistics();
-        val chunk = new ArrayList<SourceRow>(properties.chunkSize());
-        try (val inputStream = Files.newInputStream(file);
-             val workbook = WorkbookFactory.create(inputStream)) {
-            val sheet = workbook.getSheet(preview.sheetName());
-            if (sheet == null) {
-                throw new IllegalArgumentException("Scenario worksheet no longer exists: " + preview.sheetName());
-            }
-            val formatter = new DataFormatter(Locale.ROOT);
-            val evaluator = workbook.getCreationHelper().createFormulaEvaluator();
-            IntStream.range(Math.toIntExact(preview.headerRow()), sheet.getLastRowNum() + 1)
-                    .mapToObj(sheet::getRow)
-                    .filter(row -> !isEmpty(row, formatter, evaluator))
-                    .forEach(row -> {
-                        chunk.add(new SourceRow(
-                                row.getRowNum() + 1L,
-                                IntStream.range(0, preview.headers().size())
-                                        .mapToObj(index -> cellValue(row, index, formatter, evaluator))
-                                        .toList()));
-                        if (chunk.size() == properties.chunkSize()) {
-                            persistChunk(chunk, preview.fileName(), sourceHash, scenarioMap, scenario,
-                                    statistics, importContext);
-                            chunk.clear();
-                        }
-                    });
-            persistChunk(chunk, preview.fileName(), sourceHash, scenarioMap, scenario, statistics, importContext);
-        }
-        return statistics;
     }
 
     private void persistChunk(
             List<SourceRow> rows,
             String fileName,
             String sourceHash,
-            Map<String, Object> scenarioMap,
             TransformationScenario scenario,
             ImportStatistics statistics,
-            ImportAuditService.ImportContext importContext
+            ImportAuditService.ImportContext importContext,
+            LocalDate importDate,
+            Map<String, TcmbExchangeRateService.ExchangeRateQuote> rateCache
     ) {
         if (rows.isEmpty()) {
             return;
         }
-        val results = rows.stream().map(row -> transformationEngine.transform(scenario, row)).toList();
-        statistics.totalRows += results.size();
+        val firstRow = Math.toIntExact(rows.get(0).rowNumber());
+        val lastRow = Math.toIntExact(rows.get(rows.size() - 1).rowNumber());
+        statistics.totalRows += rows.size();
+        try {
+            val existing = importedRows(sourceHash, firstRow, lastRow);
+            statistics.duplicates += existing.size();
+            val pendingRows = rows.stream()
+                    .filter(row -> !existing.contains(Math.toIntExact(row.rowNumber())))
+                    .toList();
+            val results = pendingRows.stream()
+                    .map(row -> transformationEngine.transform(scenario, row))
+                    .toList();
+            recordTransformationOutcomes(results, fileName, statistics, importContext);
+            val models = results.stream()
+                    .filter(result -> result.status() == TransformationRowResult.Status.ACCEPTED)
+                    .map(result -> convertedModel(result, fileName, importDate,
+                            rateCache, statistics, importContext))
+                    .flatMap(Optional::stream)
+                    .toList();
+            try {
+                val inserted = retryExecutor.executeDatabase(
+                        "save " + fileName + " rows " + firstRow + "-" + lastRow,
+                        () -> repository.saveAll(models));
+                statistics.inserted += inserted;
+                statistics.duplicates += models.size() - inserted;
+                statistics.consecutiveFailedChunks = 0;
+            } catch (ImportRetryExecutor.ChunkRetryExhaustedException exception) {
+                rejectDatabaseChunk(models, fileName, importContext, statistics, exception);
+                abortAfterRepeatedChunkFailures(fileName, statistics);
+            }
+        } catch (ImportRetryExecutor.ChunkRetryExhaustedException exception) {
+            rejectSourceChunk(rows, fileName, importContext, statistics, exception);
+            abortAfterRepeatedChunkFailures(fileName, statistics);
+        } finally {
+            statistics.lastProcessedRow = Math.max(statistics.lastProcessedRow, rows.get(rows.size() - 1).rowNumber());
+            auditService.progress(importContext, result(sourceHash, statistics));
+        }
+    }
+
+    private Set<Integer> importedRows(String sourceHash, int firstRow, int lastRow) {
+        return retryExecutor.executeDatabase(
+                "resume lookup rows " + firstRow + "-" + lastRow,
+                () -> repository.findImportedSourceRows(sourceHash, firstRow, lastRow));
+    }
+
+    private void recordTransformationOutcomes(
+            List<TransformationRowResult> results,
+            String fileName,
+            ImportStatistics statistics,
+            ImportAuditService.ImportContext importContext
+    ) {
         statistics.rejected += results.stream()
                 .filter(result -> result.status() == TransformationRowResult.Status.REJECTED)
                 .count();
@@ -230,39 +241,109 @@ public class VendorPriceFileProcessor {
         results.stream()
                 .filter(result -> result.status() == TransformationRowResult.Status.REJECTED)
                 .forEach(result -> auditService.rejected(importContext, result));
-
-        val models = results.stream()
-                .filter(result -> result.status() == TransformationRowResult.Status.ACCEPTED)
-                .map(result -> model(result, fileName, sourceHash, scenarioMap))
-                .toList();
-        val inserted = repository.saveAll(models);
-        statistics.inserted += inserted;
-        statistics.duplicates += models.size() - inserted;
     }
 
-    private VendorPriceModel model(
+    private void rejectDatabaseChunk(
+            List<VendorPriceModel> models,
+            String fileName,
+            ImportAuditService.ImportContext importContext,
+            ImportStatistics statistics,
+            RuntimeException failure
+    ) {
+        statistics.consecutiveFailedChunks++;
+        models.stream()
+                .map(model -> rejectedChunkRow(model.getSourceRowNumber(), List.of(), failure))
+                .forEach(result -> {
+                    statistics.rejected++;
+                    auditService.rejected(importContext, result);
+                });
+        log.error("Vendor price database chunk rejected: file={}; action=continuing with next chunk\n{}",
+                fileName, asString(failure));
+    }
+
+    private void rejectSourceChunk(
+            List<SourceRow> rows,
+            String fileName,
+            ImportAuditService.ImportContext importContext,
+            ImportStatistics statistics,
+            RuntimeException failure
+    ) {
+        statistics.consecutiveFailedChunks++;
+        rows.stream()
+                .map(row -> rejectedChunkRow(row.rowNumber(), List.of(), failure))
+                .forEach(result -> {
+                    statistics.rejected++;
+                    auditService.rejected(importContext, result);
+                });
+        log.error("Vendor price resume lookup chunk rejected: file={}; action=continuing with next chunk\n{}",
+                fileName, asString(failure));
+    }
+
+    private void abortAfterRepeatedChunkFailures(String fileName, ImportStatistics statistics) {
+        if (statistics.consecutiveFailedChunks >= MAX_CONSECUTIVE_FAILED_CHUNKS) {
+            throw new IllegalStateException("Aborting " + fileName + " after "
+                    + statistics.consecutiveFailedChunks + " consecutive exhausted chunk failures; "
+                    + "successfully committed chunks remain resumable");
+        }
+    }
+
+    private TransformationRowResult rejectedChunkRow(
+            long rowNumber,
+            List<String> warnings,
+            RuntimeException failure
+    ) {
+        return new TransformationRowResult(
+                rowNumber,
+                TransformationRowResult.Status.REJECTED,
+                null,
+                List.of("Transient chunk operation failed after retries: " + failure.getMessage()),
+                warnings);
+    }
+
+    private Optional<VendorPriceModel> convertedModel(
             TransformationRowResult result,
             String fileName,
-            String sourceHash,
-            Map<String, Object> scenarioMap
+            LocalDate importDate,
+            Map<String, TcmbExchangeRateService.ExchangeRateQuote> rateCache,
+            ImportStatistics statistics,
+            ImportAuditService.ImportContext importContext
     ) {
         val draft = result.value();
-        return VendorPriceModel.builder()
-                .id(UUID.randomUUID())
-                .vendorName(draft.vendorName())
-                .vendorProductCode(draft.vendorProductCode())
-                .productName(draft.productName())
-                .productDetails(draft.productDetails())
-                .category(draft.category())
-                .listPrice(draft.listPrice())
-                .salePrice(draft.salePrice())
-                .vatRate(draft.vatRate())
-                .currency(draft.currency())
-                .sourceFileName(fileName)
-                .sourceFileHash(sourceHash)
-                .sourceRowNumber(Math.toIntExact(result.sourceRowNumber()))
-                .transformationScenario(scenarioMap)
-                .build();
+        try {
+            val quote = rateCache.computeIfAbsent(draft.currency(),
+                    currency -> exchangeRateService.getRate(currency, importDate));
+            return Optional.of(VendorPriceModel.builder()
+                    .id(UUID.randomUUID())
+                    .importId(importContext.importId())
+                    .vendorName(draft.vendorName())
+                    .vendorProductCode(draft.vendorProductCode())
+                    .productName(draft.productName())
+                    .productDetails(draft.productDetails())
+                    .category(draft.category())
+                    .listPrice(draft.listPrice())
+                    .salePrice(draft.salePrice())
+                    .vatRate(draft.vatRate())
+                    .currency(draft.currency())
+                    .convertedCurrency(CONVERTED_CURRENCY)
+                    .listPriceTry(conversionCalculator.toTry(draft.listPrice(), quote.normalizedTryRate()))
+                    .salePriceTry(conversionCalculator.toTry(draft.salePrice(), quote.normalizedTryRate()))
+                    .exchangeRateDate(quote.effectiveRateDate())
+                    .exchangeRateValue(quote.normalizedTryRate())
+                    .sourceRowNumber(Math.toIntExact(result.sourceRowNumber()))
+                    .build());
+        } catch (RuntimeException exception) {
+            statistics.rejected++;
+            val rejected = new TransformationRowResult(
+                    result.sourceRowNumber(),
+                    TransformationRowResult.Status.REJECTED,
+                    null,
+                    List.of("Currency conversion failed: " + exception.getMessage()),
+                    result.warnings());
+            log.warn("Vendor price row rejected during currency conversion: file={}, row={}\n{}",
+                    fileName, result.sourceRowNumber(), asString(exception));
+            auditService.rejected(importContext, rejected);
+            return Optional.empty();
+        }
     }
 
     @SuppressWarnings("unchecked")
@@ -272,14 +353,33 @@ public class VendorPriceFileProcessor {
 
     private String sha256(Path file) {
         try {
-            val digest = MessageDigest.getInstance("SHA-256");
-            try (val input = new DigestInputStream(Files.newInputStream(file), digest)) {
-                input.transferTo(java.io.OutputStream.nullOutputStream());
-            }
-            return HexFormat.of().formatHex(digest.digest());
-        } catch (IOException | NoSuchAlgorithmException exception) {
+            return retryExecutor.executeIo("calculate SHA-256 for " + file.getFileName(), () -> {
+                try {
+                    val digest = MessageDigest.getInstance("SHA-256");
+                    try (val input = new DigestInputStream(Files.newInputStream(file), digest)) {
+                        input.transferTo(java.io.OutputStream.nullOutputStream());
+                    }
+                    return HexFormat.of().formatHex(digest.digest());
+                } catch (NoSuchAlgorithmException exception) {
+                    throw new IllegalStateException("SHA-256 is unavailable", exception);
+                }
+            });
+        } catch (IOException exception) {
             throw new IllegalStateException("Cannot calculate source file hash for " + file, exception);
         }
+    }
+
+    private long sourceFileSize(Path file) {
+        try {
+            return retryExecutor.executeIo("read source size for " + file.getFileName(), () -> Files.size(file));
+        } catch (IOException exception) {
+            throw new IllegalStateException("Cannot read source file size for " + file, exception);
+        }
+    }
+
+    private ImportResult result(String sourceHash, ImportStatistics statistics) {
+        return new ImportResult(sourceHash, statistics.totalRows, statistics.inserted,
+                statistics.duplicates, statistics.rejected, statistics.skipped);
     }
 
     private static final class ImportStatistics {
@@ -288,126 +388,28 @@ public class VendorPriceFileProcessor {
         private long duplicates;
         private long rejected;
         private long skipped;
+        private long lastProcessedRow;
+        private int consecutiveFailedChunks;
     }
 
     public VendorPriceFilePreview readPreview(Path file) {
         validateFile(file);
         val format = format(file);
         try {
-            return switch (format) {
-                case CSV -> readDelimited(file, format, ',');
-                case TSV -> readDelimited(file, format, '\t');
-                case XLS, XLSX -> readWorkbook(file, format);
-            };
+            return retryExecutor.executeIo("read preview for " + file.getFileName(),
+                    () -> {
+                        if (!Files.isReadable(file)) {
+                            throw new IOException("Vendor price file is temporarily unreadable: " + file);
+                        }
+                        return fileReader.preview(file, format, PREVIEW_ROW_LIMIT, MAX_COLUMN_COUNT);
+                    });
         } catch (IOException | RuntimeException exception) {
             throw new IllegalStateException("Cannot open vendor price file " + file, exception);
         }
     }
 
-    private VendorPriceFilePreview readDelimited(Path file, FileFormat format, char delimiter) throws IOException {
-        val csvFormat = CSVFormat.DEFAULT.builder()
-                .setDelimiter(delimiter)
-                .setHeader()
-                .setSkipHeaderRecord(true)
-                .setIgnoreEmptyLines(true)
-                .get();
-
-        try (val reader = Files.newBufferedReader(file, StandardCharsets.UTF_8);
-             val parser = csvFormat.parse(reader)) {
-            val headers = cleanHeaders(parser.getHeaderNames());
-            validateHeaders(file, headers);
-            val rows = parser.stream()
-                    .limit(PREVIEW_ROW_LIMIT)
-                    .map(record -> new SourceRow(
-                            record.getRecordNumber() + 1,
-                            IntStream.range(0, headers.size())
-                                    .mapToObj(index -> index < record.size() ? record.get(index) : "")
-                                    .toList()))
-                    .toList();
-            return new VendorPriceFilePreview(
-                    file.getFileName().toString(), format, null, 1L, headers, rows);
-        }
-    }
-
-    private VendorPriceFilePreview readWorkbook(Path file, FileFormat format) throws IOException {
-        try (val inputStream = Files.newInputStream(file);
-             val workbook = WorkbookFactory.create(inputStream)) {
-            if (workbook.getNumberOfSheets() == 0) {
-                throw new IllegalArgumentException("Workbook contains no sheets: " + file);
-            }
-
-            val sheet = workbook.getSheetAt(0);
-            val formatter = new DataFormatter(Locale.ROOT);
-            val evaluator = workbook.getCreationHelper().createFormulaEvaluator();
-            val headerIndex = IntStream.rangeClosed(sheet.getFirstRowNum(), sheet.getLastRowNum())
-                    .filter(index -> !isEmpty(sheet.getRow(index), formatter, evaluator))
-                    .findFirst()
-                    .orElseThrow(() -> new IllegalArgumentException("Workbook sheet is empty: " + file));
-            val headerRow = sheet.getRow(headerIndex);
-            val columnCount = headerRow.getLastCellNum();
-            if (columnCount < 1 || columnCount > MAX_COLUMN_COUNT) {
-                throw new IllegalArgumentException("File must contain between 1 and "
-                        + MAX_COLUMN_COUNT + " columns: " + file);
-            }
-
-            val headers = cleanHeaders(IntStream.range(0, columnCount)
-                    .mapToObj(index -> cellValue(headerRow, index, formatter, evaluator))
-                    .toList());
-            validateHeaders(file, headers);
-            val rows = IntStream.range(headerIndex + 1, sheet.getLastRowNum() + 1)
-                    .mapToObj(sheet::getRow)
-                    .filter(row -> !isEmpty(row, formatter, evaluator))
-                    .limit(PREVIEW_ROW_LIMIT)
-                    .map(row -> new SourceRow(
-                            row.getRowNum() + 1L,
-                            IntStream.range(0, headers.size())
-                                    .mapToObj(index -> cellValue(row, index, formatter, evaluator))
-                                    .toList()))
-                    .toList();
-            return new VendorPriceFilePreview(
-                    file.getFileName().toString(), format, sheet.getSheetName(),
-                    headerIndex + 1L, headers, rows);
-        }
-    }
-
-    private boolean isEmpty(Row row, DataFormatter formatter,
-                            org.apache.poi.ss.usermodel.FormulaEvaluator evaluator) {
-        if (row == null || row.getLastCellNum() < 1) {
-            return true;
-        }
-        return IntStream.range(0, row.getLastCellNum())
-                .mapToObj(index -> cellValue(row, index, formatter, evaluator))
-                .allMatch(String::isBlank);
-    }
-
-    private String cellValue(Row row, int index, DataFormatter formatter,
-                             org.apache.poi.ss.usermodel.FormulaEvaluator evaluator) {
-        val cell = row.getCell(index, Row.MissingCellPolicy.RETURN_BLANK_AS_NULL);
-        return cell == null ? "" : formatter.formatCellValue(cell, evaluator).strip();
-    }
-
-    private List<String> cleanHeaders(List<String> headers) {
-        return IntStream.range(0, headers.size())
-                .mapToObj(index -> {
-                    var header = headers.get(index) == null ? "" : headers.get(index).strip();
-                    if (index == 0 && header.startsWith("\uFEFF")) {
-                        header = header.substring(1).strip();
-                    }
-                    return header;
-                })
-                .toList();
-    }
-
-    private void validateHeaders(Path file, List<String> headers) {
-        if (headers.isEmpty() || headers.size() > MAX_COLUMN_COUNT
-                || headers.stream().allMatch(String::isBlank)) {
-            throw new IllegalArgumentException("File must contain a non-empty header row with at most "
-                    + MAX_COLUMN_COUNT + " columns: " + file);
-        }
-    }
-
     private void validateFile(Path file) {
-        if (file == null || !Files.isRegularFile(file) || !Files.isReadable(file)) {
+        if (file == null || !Files.isRegularFile(file)) {
             throw new IllegalArgumentException("Vendor price file is not readable: " + file);
         }
     }

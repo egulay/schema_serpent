@@ -1,3 +1,8 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Emre Gülay
+ * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+ */
+
 package io.gulay.schemaserpent.data.report;
 
 import org.junit.jupiter.api.Test;
@@ -22,7 +27,15 @@ class ReportFieldTest {
     @EnumSource(ReportField.class)
     void resolvesEveryFieldByApiName(ReportField field) {
         assertSame(field, ReportField.fromApiName(field.apiName()));
-        assertTrue(field.sql("vp").startsWith("vp."));
+        assertTrue(field.sql("vp").startsWith("vp.") || field.sql("vp").startsWith("vpi."));
+    }
+
+    @Test
+    void resolvesImportMetadataThroughParentAlias() {
+        assertEquals("vpi.id", ReportField.IMPORT_ID.sql("vp"));
+        assertEquals("vpi.source_file_name", ReportField.SOURCE_FILE_NAME.sql("vp"));
+        assertEquals("vpi.transformation_scenario", ReportField.TRANSFORMATION_SCENARIO.sql("vp"));
+        assertEquals("vpi.source_file_hash", ReportField.SOURCE_FILE_HASH.sql("vp"));
     }
 
     @Test

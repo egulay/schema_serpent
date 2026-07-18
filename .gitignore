@@ -19,6 +19,10 @@ target/
 !/rejected/.gitkeep
 /logs/imports/*
 !/logs/imports/.gitkeep
+/test-data/heavy/*.csv
+/test-data/heavy/*.xlsx
+/test-data/heavy/*.tmp
+!/test-data/heavy/.gitkeep
 
 .apt_generated
 .classpath

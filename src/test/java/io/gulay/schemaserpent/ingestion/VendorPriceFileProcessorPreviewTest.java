@@ -1,5 +1,11 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Emre Gülay
+ * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
+ */
+
 package io.gulay.schemaserpent.ingestion;
 
+import io.gulay.schemaserpent.config.ImportDirectoryProperties;
 import lombok.val;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 import org.apache.poi.ss.usermodel.Workbook;
@@ -11,6 +17,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Duration;
 import java.util.stream.IntStream;
 
 import static io.gulay.schemaserpent.ingestion.VendorPriceFilePreview.FileFormat.CSV;
@@ -26,8 +33,12 @@ class VendorPriceFileProcessorPreviewTest {
     @TempDir
     Path temporaryDirectory;
 
+    private final ImportDirectoryProperties properties = new ImportDirectoryProperties(
+            Path.of("import"), Path.of("archive"), Path.of("error"), Path.of("logs"), Path.of("rejected"),
+            1, 10, 100, 3, Duration.ofMillis(1), Duration.ofMillis(1), 1);
     private final VendorPriceFileProcessor processor = new VendorPriceFileProcessor(
-            null, null, null, null, null, null);
+            null, null, null, properties, null, null, null, null, null,
+            new StreamingTabularFileReader(), new ImportRetryExecutor(properties));
 
     @Test
     void readsCsvHeadersQuotedValuesAndBom() throws Exception {
@@ -67,6 +78,7 @@ class VendorPriceFileProcessorPreviewTest {
             val data = sheet.createRow(2);
             data.createCell(0).setCellValue("Solgar");
             data.createCell(1).setCellFormula("40+2");
+            workbook.getCreationHelper().createFormulaEvaluator().evaluateFormulaCell(data.getCell(1));
             try (val output = Files.newOutputStream(file)) {
                 workbook.write(output);
             }
