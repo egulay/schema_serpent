@@ -958,7 +958,9 @@ If `npx` is directly available to Claude Desktop, `"command": "npx"` is sufficie
 
 Fully quit and reopen Claude Desktop. Open a conversation, click the **+** button, choose **Connectors**, and enable `schema-serpent`. Check Developer settings if the local server does not connect. Anthropic's local MCP guidance describes the Connectors menu and Developer logs: [Getting Started with Local MCP Servers on Claude Desktop](https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop).
 
-Example questions:
+### Small reporting prompt examples
+
+These short prompts are useful for testing the reporting tool without requesting a large result set:
 
 ```text
 Show the latest TRY prices for Vitamin C products.
@@ -970,13 +972,7 @@ Show the price history for product code VIT-000001.
 Which categories have the highest average sale price? Keep currencies separate.
 
 How many rows were imported from each source file?
-```
 
-### Small reporting prompt examples
-
-These short prompts are useful for testing the reporting tool without requesting a large result set:
-
-```text
 Show each vendor with its average sale price and product count. Return only 10 rows.
 
 Group products by currency and show product count and average list price. Return 10 rows.
